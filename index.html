@@ -54,11 +54,11 @@ footer{margin-top:30px;color:#8d96a3;font-size:13px}
 <a class="tile" href="17_Gesamtwerk.html#atlas"><div class="ic">🗺️</div><b>Teile-Atlas</b><span>Bereich antippen: 56 Teile mit Fotos, Einbauort und Aus- und Einbau.</span></a>
 <a class="tile" href="17_Gesamtwerk.html#zerlegt"><div class="ic">🧩</div><b>Einzelteile</b><span>Baugruppen zerlegen: 22 Baugruppen und Bereiche mit Regler, jedes Teil erklärt.</span></a>
 <a class="tile" href="17_Gesamtwerk.html#funktion"><div class="ic">⚙️</div><b>So funktioniert’s</b><span>10 Animationen: Viertakt, Kupplung, Bremse, Lenkung, Kreisläufe und mehr.</span></a>
+<a class="tile" href="17_Gesamtwerk.html#anleitungen"><div class="ic">🔧</div><b>Anleitungen</b><span>8 Schritt-für-Schritt-Anleitungen mit Animation und Video: Schaltknauf, Zündkerzen, Bremsbeläge und mehr.</span></a>
 <a class="tile" href="17_Gesamtwerk.html#kapitel"><div class="ic">📖</div><b>Kapitel</b><span>14 Kapitel mit Skizzen und Schritt-für-Schritt-Anleitungen.</span></a>
 <a class="tile" href="17_Gesamtwerk.html#quiz"><div class="ic">❓</div><b>Quiz</b><span>Teste dein Wissen in 4 Quiz-Arten.</span></a>
 <a class="tile" href="17_Gesamtwerk.html#videos"><div class="ic">🎬</div><b>Erklärvideos</b><span>11 Videos zu den Themen der Blätter 01 bis 11.</span></a>
 <a class="tile" href="17_Gesamtwerk.html#schrauberbuch"><div class="ic">📒</div><b>Schrauberbuch</b><span>Kfz-Datenbank zum Nachschlagen.</span></a>
-<a class="tile" href="17_Gesamtwerk.html#fortschritt"><div class="ic">📈</div><b>Fortschritt</b><span>Was du schon gelernt hast.</span></a>
 </div>
 
 <h2>Weitere Seiten</h2>
@@ -88,7 +88,7 @@ footer{margin-top:30px;color:#8d96a3;font-size:13px}
 <h2>Offline nutzen</h2>
 <div class="box">
 <p id="offst" class="st">Prüfe Offline-Speicher …</p>
-<p class="st">Die Seiten werden beim ersten Öffnen automatisch gespeichert. Die 11 Erklärvideos (ca. 41 MB) speicherst du nur, wenn du sie ohne Internet sehen willst.</p>
+<p class="st">Die Seiten werden beim ersten Öffnen automatisch gespeichert. Die 19 Erklärvideos (ca. 53 MB) speicherst du nur, wenn du sie ohne Internet sehen willst.</p>
 <div class="row"><button id="vdl">Videos offline speichern</button><button id="vdel" class="sec">Videos wieder löschen</button></div>
 <div class="bar"><i id="vbar"></i></div>
 <p id="vst" class="st"></p>
@@ -97,7 +97,7 @@ footer{margin-top:30px;color:#8d96a3;font-size:13px}
 </div>
 <script>
 {
-const VIDEOS=["Videos/01_Aufbau_des_Autos_Video.mp4", "Videos/02_Sicherheit_Video.mp4", "Videos/03_Werkzeug_Video.mp4", "Videos/04_Fluessigkeiten_pruefen_Video.mp4", "Videos/05_Reifen_und_Radwechsel_Video.mp4", "Videos/06_Oelwechsel_Video.mp4", "Videos/07_Batterie_und_Starthilfe_Video.mp4", "Videos/08_Lampen_und_Sicherungen_Video.mp4", "Videos/09_Wischer_und_Filter_Video.mp4", "Videos/10_Warnleuchten_Video.mp4", "Videos/11_Bremsen_Video.mp4"];
+const VIDEOS=["Videos/01_Aufbau_des_Autos_Video.mp4", "Videos/02_Sicherheit_Video.mp4", "Videos/03_Werkzeug_Video.mp4", "Videos/04_Fluessigkeiten_pruefen_Video.mp4", "Videos/05_Reifen_und_Radwechsel_Video.mp4", "Videos/06_Oelwechsel_Video.mp4", "Videos/07_Batterie_und_Starthilfe_Video.mp4", "Videos/08_Lampen_und_Sicherungen_Video.mp4", "Videos/09_Wischer_und_Filter_Video.mp4", "Videos/10_Warnleuchten_Video.mp4", "Videos/11_Bremsen_Video.mp4", "Videos/Anleitungen/bremsbelaege.mp4", "Videos/Anleitungen/gasfeder.mp4", "Videos/Anleitungen/koppelstange.mp4", "Videos/Anleitungen/lackstift.mp4", "Videos/Anleitungen/obd.mp4", "Videos/Anleitungen/schaltknauf.mp4", "Videos/Anleitungen/spiegelglas.mp4", "Videos/Anleitungen/zuendkerzen.mp4"];
 const $=id=>document.getElementById(id);
 const vst=$('vst'),vbar=$('vbar'),vdl=$('vdl'),vdel=$('vdel'),off=$('offst');
 async function countVideos(){

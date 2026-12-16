@@ -1,6 +1,6 @@
 // Offline-Speicher der Auto-Mechanik-App.
 // Bei jeder Änderung an den Dateien die Nummer in CACHE hochzählen, damit die App sich aktualisiert.
-const CACHE = 'mechanik-v2';
+const CACHE = 'mechanik-v3';
 const VIDEO_CACHE = 'mechanik-videos';   // wird nur über den Knopf auf der Startseite gefüllt
 const FONT_CACHE = 'mechanik-fonts';
 const PRECACHE = [
@@ -29,7 +29,15 @@ const PRECACHE = [
  "./icons/icon-192.png",
  "./icons/icon-512.png",
  "./icons/icon-maskable-192.png",
- "./icons/icon-maskable-512.png"
+ "./icons/icon-maskable-512.png",
+ "./Videos/Anleitungen/bremsbelaege.jpg",
+ "./Videos/Anleitungen/gasfeder.jpg",
+ "./Videos/Anleitungen/koppelstange.jpg",
+ "./Videos/Anleitungen/lackstift.jpg",
+ "./Videos/Anleitungen/obd.jpg",
+ "./Videos/Anleitungen/schaltknauf.jpg",
+ "./Videos/Anleitungen/spiegelglas.jpg",
+ "./Videos/Anleitungen/zuendkerzen.jpg"
 ];
 
 self.addEventListener('install', e => {
