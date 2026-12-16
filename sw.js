@@ -1,6 +1,6 @@
 // Offline-Speicher der Auto-Mechanik-App.
 // Bei jeder Änderung an den Dateien die Nummer in CACHE hochzählen, damit die App sich aktualisiert.
-const CACHE = 'mechanik-v1';
+const CACHE = 'mechanik-v2';
 const VIDEO_CACHE = 'mechanik-videos';   // wird nur über den Knopf auf der Startseite gefüllt
 const FONT_CACHE = 'mechanik-fonts';
 const PRECACHE = [
