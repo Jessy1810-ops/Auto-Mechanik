@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2 · Sicher schrauben</title><style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#1f2328;--muted:#5b6470;--accent:#1f6feb;--warn:#b42318;--warnbg:#fdecea;--tip:#1a7f37;--tipbg:#e8f5ec;--info:#9a6700;--infobg:#fff8e1;--line:#d0d7de}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+nav{max-width:860px;margin:0 auto;padding:12px 18px 0;font-size:15px}
+nav a{color:var(--accent);text-decoration:none;margin-right:14px}
+h1{font-size:30px;line-height:1.2;margin:10px 0 6px}
+h2{font-size:22px;margin:34px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:22px 0 6px}
+.lead{font-size:19px;color:var(--muted);margin-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.box{border-radius:10px;padding:12px 16px;margin:14px 0;border-left:6px solid}
+.warn{background:var(--warnbg);border-color:var(--warn)}
+.warn strong:first-child{color:var(--warn)}
+.tip{background:var(--tipbg);border-color:var(--tip)}
+.info{background:var(--infobg);border-color:var(--info)}
+figure{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--muted);margin-top:6px;text-align:center}
+table{border-collapse:collapse;width:100%;background:var(--card);margin:12px 0;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef1f4}
+ol.steps{counter-reset:s;list-style:none;padding-left:0}
+ol.steps>li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:10px}
+ol.steps>li::before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;text-align:center;line-height:28px}
+.check li{list-style:none;margin-left:-20px}
+.check li::before{content:"☐ ";font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:20px;background:#eef1f4;color:var(--muted);margin-right:4px}
+footer{margin-top:40px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+@media print{nav{display:none}body{background:#fff}.card,figure{break-inside:avoid}}
+</style><meta name="color-scheme" content="light"><style id="cs-fix">html{color-scheme:light !important}</style><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#15171b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Mechanik">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head><body><nav><a href="00_Lernpfad.html">⌂ Lernpfad</a> · <a href="Videos/02_Sicherheit_Video.mp4">🎬 Erklärvideo</a></nav><main><h1>2 · Sicher schrauben</h1>
+<p class="lead">Die meisten schweren Unfälle beim Schrauben passieren, weil ein Auto nur auf dem Wagenheber steht und herunterfällt. Dieses Blatt ist Pflicht, bevor du unter oder an ein Auto gehst.</p>
+
+<div class="box warn"><strong>Die goldene Regel:</strong> Ein Wagenheber ist nur zum <em>Anheben</em> da, nicht zum <em>Halten</em>. Leg dich niemals unter ein Auto, das nur auf einem Wagenheber steht. Immer zusätzlich auf <strong>Unterstellböcke</strong> absetzen.</div>
+
+<figure>
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="14">
+  <!-- falsch -->
+  <g>
+    <text x="190" y="24" text-anchor="middle" font-weight="700" fill="#b42318" font-size="17">✗ FALSCH</text>
+    <path d="M40,120 L340,95 L340,150 L40,175 Z" fill="#eef1f4" stroke="#57606a" stroke-width="3"/>
+    <circle cx="80" cy="200" r="30" fill="#24292f"/>
+    <path d="M250,150 l-15,0 l10,-15 l10,0 z" fill="#57606a"/>
+    <rect x="232" y="150" width="34" height="80" fill="#bf8700"/><rect x="220" y="230" width="60" height="12" fill="#57606a"/>
+    <!-- Person drunter -->
+    <circle cx="150" cy="232" r="11" fill="#ffb4a2" stroke="#24292f"/><rect x="160" y="226" width="60" height="14" rx="6" fill="#1f6feb"/>
+    <line x1="0" y1="242" x2="380" y2="242" stroke="#57606a" stroke-width="3"/>
+    <text x="190" y="275" text-anchor="middle">Nur Wagenheber – lebensgefährlich</text>
+  </g>
+  <!-- richtig -->
+  <g transform="translate(410,0)">
+    <text x="190" y="24" text-anchor="middle" font-weight="700" fill="#1a7f37" font-size="17">✓ RICHTIG</text>
+    <path d="M40,95 L340,95 L340,150 L40,150 Z" fill="#eef1f4" stroke="#57606a" stroke-width="3"/>
+    <circle cx="80" cy="190" r="30" fill="#24292f"/><circle cx="300" cy="190" r="30" fill="#24292f" opacity=".25"/>
+    <!-- Unterstellbock -->
+    <path d="M200,150 L180,242 L240,242 L220,150 Z" fill="#cf222e" stroke="#82071e" stroke-width="2"/>
+    <rect x="195" y="146" width="30" height="8" fill="#82071e"/>
+    <!-- Keil -->
+    <path d="M40,242 L60,242 L60,220 Z" fill="#bf8700"/>
+    <line x1="0" y1="242" x2="380" y2="242" stroke="#57606a" stroke-width="3"/>
+    <text x="210" y="275" text-anchor="middle">Unterstellbock + Unterlegkeil</text>
+  </g>
+</svg>
+<figcaption>Unterstellböcke tragen die Last sicher. Unterlegkeile verhindern das Wegrollen der Räder, die am Boden bleiben.</figcaption>
+</figure>
+
+<h2>Auto sicher anheben – Schritt für Schritt</h2>
+<ol class="steps">
+  <li><strong>Fester, ebener Untergrund.</strong> Beton oder Asphalt. Nicht auf Kies, Wiese, Erde oder abschüssiger Straße.</li>
+  <li><strong>Auto sichern:</strong> Feststellbremse fest, Schaltgetriebe in den 1. Gang oder Rückwärtsgang, Automatik auf „P“. Motor aus, Schlüssel abziehen.</li>
+  <li><strong>Unterlegkeile</strong> an die Räder, die am Boden bleiben (z.&nbsp;B. vorn anheben → Keile hinter die Hinterräder).</li>
+  <li><strong>Nur an den vorgesehenen Aufnahmepunkten</strong> anheben. Wo die sind, zeigt die Betriebsanleitung (oft Markierungen oder verstärkte Stellen am Schweller). An anderen Stellen kann sich das Blech verbiegen oder der Wagenheber abrutschen.</li>
+  <li>Langsam anheben, dabei schauen, ob alles gerade bleibt.</li>
+  <li><strong>Unterstellböcke</strong> an geeigneten, tragfähigen Punkten (laut Anleitung) platzieren und das Auto langsam darauf <strong>absenken</strong>.</li>
+  <li><strong>Wackeltest:</strong> Kräftig am Auto rütteln, <em>bevor</em> du darunter gehst. Wackelt etwas, wieder anheben und neu positionieren.</li>
+  <li>Den Wagenheber als zusätzliche Sicherung leicht unterstützend stehen lassen.</li>
+</ol>
+<div class="box info"><strong>Wagenheber aus dem Bordwerkzeug:</strong> Der ist nur für den Radwechsel im Notfall gedacht. Für Arbeiten unter dem Auto besser einen Rangierwagenheber und Unterstellböcke mit ausreichender Traglast verwenden (die Traglast steht auf dem Gerät).</div>
+
+
+<h2>Wo genau ansetzen? Die Aufnahmepunkte</h2>
+<figure>
+<svg viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="13">
+  <!-- Auto Seitenansicht -->
+  <path d="M60,200 L60,160 Q70,135 140,128 L250,120 Q300,65 360,60 L520,60 Q580,65 630,120 L730,132 Q770,140 770,170 L770,200 Z" fill="#eef1f4" stroke="#57606a" stroke-width="3"/>
+  <rect x="60" y="200" width="710" height="16" fill="#d0d7de" stroke="#57606a" stroke-width="2"/>
+  <circle cx="175" cy="225" r="42" fill="#24292f"/><circle cx="175" cy="225" r="22" fill="#afb8c1"/>
+  <circle cx="645" cy="225" r="42" fill="#24292f"/><circle cx="645" cy="225" r="22" fill="#afb8c1"/>
+  <!-- Markierungen -->
+  <g fill="#cf222e"><path d="M250,216 l-8,-10 l16,0 z"/><path d="M560,216 l-8,-10 l16,0 z"/></g>
+  <rect x="236" y="216" width="28" height="10" fill="#57606a"/><rect x="546" y="216" width="28" height="10" fill="#57606a"/>
+  <text x="250" y="290" text-anchor="middle" font-weight="700">vorderer Aufnahmepunkt</text>
+  <text x="560" y="290" text-anchor="middle" font-weight="700">hinterer Aufnahmepunkt</text>
+  <line x1="250" y1="230" x2="250" y2="272" stroke="#57606a"/><line x1="560" y1="230" x2="560" y2="272" stroke="#57606a"/>
+  <text x="415" y="240" text-anchor="middle" fill="#57606a">Schweller (unter den Türen)</text>
+  <text x="415" y="30" text-anchor="middle" font-size="13" fill="#57606a">Oft markiert durch Kerben, Dreiecke oder Ausschnitte in der Verkleidung</text>
+</svg>
+<figcaption>Typische Lage der Aufnahmepunkte am Schweller  – jeweils hinter dem Vorderrad und vor dem Hinterrad. Die genaue Lage zeigt die Betriebsanleitung.</figcaption>
+</figure>
+
+<figure>
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="13">
+  <!-- Schweller-Querschnitt mit Falz -->
+  <g transform="translate(40,20)">
+    <text x="150" y="0" text-anchor="middle" font-weight="700" font-size="14">Schweller mit Blechfalz (Querschnitt)</text>
+    <path d="M60,30 L240,30 L240,130 L160,130 L160,175 L140,175 L140,130 L60,130 Z" fill="#d0d7de" stroke="#57606a" stroke-width="3"/>
+    <!-- Gummiauflage mit Schlitz -->
+    <path d="M110,200 L190,200 L190,185 L155,185 L155,210 L145,210 L145,185 L110,185 Z" fill="#24292f"/>
+    <rect x="105" y="200" width="90" height="25" rx="4" fill="#6e7781"/>
+    <rect x="130" y="225" width="40" height="50" fill="#bf8700"/>
+    <text x="250" y="160">Falz</text><line x1="245" y1="155" x2="162" y2="160" stroke="#57606a"/>
+    <text x="210" y="215">Gummiauflage mit Schlitz:</text><text x="210" y="232">der Falz liegt im Schlitz und</text><text x="210" y="249">wird nicht plattgedrückt</text>
+    <text x="150" y="292" text-anchor="middle" fill="#57606a">Wagenheber</text>
+  </g>
+  <!-- Unterstellbock -->
+  <g transform="translate(500,20)">
+    <text x="130" y="0" text-anchor="middle" font-weight="700" font-size="14">Unterstellbock im Detail</text>
+    <path d="M70,270 L110,90 L150,90 L190,270 Z" fill="#cf222e" stroke="#82071e" stroke-width="2"/>
+    <path d="M90,270 L120,140 L140,140 L170,270" fill="#f6f8fa" stroke="#82071e"/>
+    <rect x="118" y="35" width="24" height="70" fill="#8c959f" stroke="#57606a"/>
+    <g stroke="#57606a" stroke-width="2"><line x1="118" y1="50" x2="142" y2="58"/><line x1="118" y1="62" x2="142" y2="70"/><line x1="118" y1="74" x2="142" y2="82"/><line x1="118" y1="86" x2="142" y2="94"/></g>
+    <path d="M105,35 L155,35 L150,25 L140,30 L120,30 L110,25 Z" fill="#57606a"/>
+    <path d="M150,100 L215,85" stroke="#24292f" stroke-width="6" stroke-linecap="round"/>
+    <text x="10" y="30">Auflage</text><line x1="50" y1="27" x2="105" y2="30" stroke="#57606a"/>
+    <text x="0" y="75">Rastsäule</text><line x1="60" y1="72" x2="117" y2="68" stroke="#57606a"/>
+    <text x="200" y="120">Sicherungs-</text><text x="200" y="136">hebel</text>
+    <text x="200" y="200">breiter Fuß</text><text x="200" y="216">für festen Stand</text>
+  </g>
+</svg>
+<figcaption>Links: Viele Autos werden an einem Blechfalz angehoben. Eine Auflage mit Schlitz schützt ihn. Rechts: Unterstellbock mit Rastsäule. Die Traglast steht auf dem Bock (pro Stück oder pro Paar – genau lesen).</figcaption>
+</figure>
+
+<h3>Unterstellbock richtig benutzen – Schritt für Schritt</h3>
+<ol class="steps">
+  <li><strong>Auto wie oben beschrieben anheben</strong>, etwas höher als die Höhe, auf der es später stehen soll.</li>
+  <li><strong>Bock auf die gleiche Höhe einstellen:</strong> Säule hochziehen, bis sie in der passenden Raste sitzt, Sicherungshebel bzw. Stift einrasten lassen. Beide Böcke auf <strong>dieselbe Raste</strong>, damit das Auto gerade steht.</li>
+  <li><strong>Bock unter einen tragfähigen Punkt stellen</strong> – laut Betriebsanleitung, häufig direkt neben dem Wagenheber-Punkt oder an einem Längsträger. Nie unter Ölwanne, Getriebe, Querlenker-Gummilager oder dünnes Blech.</li>
+  <li><strong>Langsam ablassen</strong>, bis das Auto vollständig auf dem Bock sitzt. Dabei schauen, ob der Bock senkrecht bleibt.</li>
+  <li><strong>Dasselbe auf der anderen Seite</strong>, wenn eine ganze Achse hoch soll.</li>
+  <li><strong>Wackeltest</strong> an der Karosserie. Erst dann darunter arbeiten.</li>
+  <li><strong>Zum Ablassen:</strong> Wagenheber ansetzen, Auto leicht anheben, Böcke herausnehmen, langsam ablassen. Werkzeug und Wanne vorher unter dem Auto herausholen.</li>
+</ol>
+
+<h2>Deine Schutzausrüstung</h2>
+<div class="grid">
+  <div class="card"><h3>🧤 Handschuhe</h3>Nitrilhandschuhe gegen Öl und Chemikalien. Für grobe Arbeiten zusätzlich Mechanikerhandschuhe.</div>
+  <div class="card"><h3>🥽 Schutzbrille</h3>Immer unter dem Auto und beim Umgang mit Bremsenreiniger, Batterien und Federn.</div>
+  <div class="card"><h3>👟 Feste Schuhe</h3>Am besten Sicherheitsschuhe – Räder und Werkzeug sind schwer.</div>
+  <div class="card"><h3>👕 Enge Kleidung</h3>Keine weiten Ärmel, keine Ketten, lange Haare zusammenbinden.</div>
+  <div class="card"><h3>🧯 Feuerlöscher</h3>In der Nähe haben. Ein kleiner Kfz-Feuerlöscher reicht für den Anfang.</div>
+  <div class="card"><h3>📱 Handy</h3>In Reichweite, aber nicht in der Hosentasche unter dem Auto. Sag jemandem Bescheid, wenn du allein schraubst.</div>
+</div>
+
+<h2>Sicherheits-Check vor jeder Arbeit</h2>
+<ul class="check">
+  <li>Ich habe eine Anleitung für genau diese Arbeit an meinem Modell.</li>
+  <li>Ich habe alle Teile und das richtige Werkzeug da.</li>
+  <li>Der Untergrund ist fest und eben, das Auto ist gesichert (Bremse, Gang/P, Keile).</li>
+  <li>Motor und Auspuff sind abgekühlt (wenn nötig).</li>
+  <li>Unterstellböcke stehen, Wackeltest gemacht.</li>
+  <li>Schutzbrille und Handschuhe liegen bereit.</li>
+  <li>Auffangwanne und Lappen liegen bereit.</li>
+  <li>Ich weiß, wohin Altöl und andere Abfälle kommen.</li>
+</ul>
+
+<h2>Erste Hilfe bei typischen Unfällen</h2>
+<table>
+<tr><th>Was ist passiert?</th><th>Sofort tun</th></tr>
+<tr><td>Spritzer (Batteriesäure, Bremsflüssigkeit, Kühlmittel) <strong>ins Auge</strong></td><td>Sofort mit viel sauberem Wasser ausspülen, Auge dabei offen halten, mindestens 10–15 Minuten. Danach ärztlich untersuchen lassen.</td></tr>
+<tr><td>Chemikalie <strong>auf der Haut</strong></td><td>Verschmutzte Kleidung ausziehen, Haut gründlich mit Wasser (und Seife) waschen.</td></tr>
+<tr><td><strong>Verbrennung</strong> (Auspuff, heißes Öl)</td><td>Mit handwarmem, fließendem Wasser kühlen (kein Eis). Bei größeren Flächen oder Blasen ärztliche Hilfe.</td></tr>
+<tr><td>Chemikalie <strong>verschluckt</strong></td><td>Nicht zum Erbrechen bringen. Sofort Giftnotruf oder Notruf 112 anrufen, Verpackung bereithalten.</td></tr>
+<tr><td>Person <strong>unter dem Auto eingeklemmt</strong></td><td>Notruf 112. Auto nur anheben, wenn es sicher geht, ohne sich selbst zu gefährden.</td></tr>
+</table>
+<p style="font-size:14px;color:#57606a">Das ersetzt keinen Erste-Hilfe-Kurs. Im Zweifel immer 112.</p>
+
+<h2>Weitere Gefahren</h2>
+<table>
+<tr><th>Gefahr</th><th>So schützt du dich</th></tr>
+<tr><td>🔥 <strong>Heiße Teile</strong> (Motor, Auspuff, Öl)</td><td>Nach der Fahrt abkühlen lassen. Öl kann beim Ölwechsel heiß sein → Handschuhe. Den <strong>Kühlmitteldeckel nie bei warmem Motor öffnen</strong>: Das System steht unter Druck, heiße Flüssigkeit kann herausspritzen.</td></tr>
+<tr><td>🌀 <strong>Lüfter &amp; Riemen</strong></td><td>Der elektrische Kühlerlüfter kann auch bei ausgeschaltetem Motor anspringen. Hände, Haare, Schals, Ketten weg. Bei laufendem Motor nicht in den Motorraum greifen.</td></tr>
+<tr><td>⚡ <strong>Batterie</strong></td><td>Kein Werkzeug über beide Pole legen (Kurzschluss, Funken). Beim Abklemmen zuerst Minus (−), beim Anklemmen zuletzt Minus. Batteriesäure ist ätzend → Schutzbrille.</td></tr>
+<tr><td>⚡ <strong>Hochvolt</strong> (E-Auto, Hybrid)</td><td>Orange Kabel und markierte Bauteile nie anfassen. Nur geschulte Fachkräfte.</td></tr>
+<tr><td>💥 <strong>Airbags</strong></td><td>Nicht an Lenkrad, Armaturenbrett oder Sitzen mit Airbag-Kennzeichnung arbeiten. Gehört in die Werkstatt.</td></tr>
+<tr><td>🧪 <strong>Chemikalien</strong></td><td>Altöl, Bremsflüssigkeit, Kühlmittel sind gesundheits- und umweltschädlich. Nitrilhandschuhe tragen. Kühlmittel schmeckt süßlich und ist giftig → nie offen stehen lassen (Kinder, Haustiere).</td></tr>
+<tr><td>👁 <strong>Augen</strong></td><td>Schutzbrille, sobald du unter dem Auto arbeitest – Dreck und Flüssigkeiten fallen nach unten.</td></tr>
+<tr><td>☠ <strong>Abgase</strong></td><td>Motor nie in geschlossenen Räumen laufen lassen (Kohlenmonoxid ist geruchlos und tödlich).</td></tr>
+</table>
+
+<h2>Altöl &amp; Co. richtig entsorgen</h2>
+<div class="box warn"><strong>Altöl gehört niemals in den Ausguss, in die Toilette, in den Gully, auf den Boden oder in den Hausmüll.</strong> Schon kleine Mengen verunreinigen sehr viel Wasser.</div>
+<ul>
+  <li><strong>Rücknahme beim Händler:</strong> In Deutschland muss, wer Motor- oder Getriebeöl gewerblich an Endverbraucher verkauft, eine Annahmestelle haben, die gebrauchtes Öl bis zur gekauften Menge <strong>kostenlos</strong> annimmt (Altölverordnung, § 8). Am Verkaufsort muss ein Schild auf die Annahmestelle hinweisen; Online-Shops nennen sie meist auf ihrer Seite. <strong>Kassenbon aufbewahren</strong> – damit kannst du die gekaufte Menge belegen.</li>
+  <li><strong>Ölfilter und ölverschmierte Lappen:</strong> Für Ölfilter und die beim Ölwechsel üblichen ölhaltigen Abfälle gilt diese Rücknahmepflicht ebenfalls (§ 8 Abs. 4). Am besten in einer Tüte zusammen mit dem Altöl abgeben.</li>
+  <li><strong>Bremsflüssigkeit, Kühlmittel, Batterien:</strong> Wertstoffhof/Schadstoffsammlung. Autobatterien nimmt der Handel beim Kauf einer neuen zurück.</li>
+  <li>Altöl in einem dicht verschließbaren Behälter transportieren (z.&nbsp;B. die leeren Kanister des neuen Öls). Nicht mit anderen Flüssigkeiten mischen.</li>
+</ul>
+
+<h2>Wo darf ich schrauben?</h2>
+<p>Ölwechsel und ähnliche Arbeiten auf öffentlichen Straßen oder Parkplätzen sind wegen des Gewässer- und Bodenschutzes vielerorts nicht erlaubt. Auch in Mietgaragen oder auf dem Grundstück eines Vermieters solltest du vorher fragen. Die sichere Wahl ist eine <strong>Selbsthilfewerkstatt</strong>: Dort gibt es Hebebühne, Ölauffanggeräte und eine geregelte Entsorgung.</p>
+
+<h2>Wann lieber in die Werkstatt?</h2>
+<ul>
+  <li>Bremsen, Lenkung, Achsteile – solange du keine Erfahrung hast oder dich niemand anleitet</li>
+  <li>Airbags, Gurtstraffer, Hochvolt-Systeme</li>
+  <li>Alles, wofür du keine Anleitung für dein Modell hast oder dir unsicher bist</li>
+  <li>Wenn eine rote Warnleuchte im Cockpit leuchtet: anhalten, sobald es sicher möglich ist, und in der Betriebsanleitung nachschlagen</li>
+</ul>
+<footer>Teil der Lernreihe „Auto-Mechanik selbst lernen“. Die Skizzen sind vereinfacht und nicht maßstabsgetreu. Fahrzeugspezifische Werte (Ölsorte, Füllmengen, Reifendruck, Drehmomente) stehen in der Betriebsanleitung deines Autos – diese hat immer Vorrang.</footer></main><a id="app-home" href="index.html" aria-label="Zur Startseite der App" style="display:none;position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147483000;width:44px;height:44px;opacity:.92;border-radius:50%;background:#15171b;color:#ffc21a;border:2px solid #ffc21a;box-shadow:0 2px 10px rgba(0,0,0,.35);font:700 21px/40px system-ui,sans-serif;text-align:center;text-decoration:none">⌂</a>
+<script>
+try{if(window.top===window&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone)){document.getElementById('app-home').style.display='block'}}catch(e){}
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+</script>
+</body></html>

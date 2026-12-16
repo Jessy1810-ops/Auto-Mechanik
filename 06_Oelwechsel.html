@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6 · Ölwechsel Schritt für Schritt</title><style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#1f2328;--muted:#5b6470;--accent:#1f6feb;--warn:#b42318;--warnbg:#fdecea;--tip:#1a7f37;--tipbg:#e8f5ec;--info:#9a6700;--infobg:#fff8e1;--line:#d0d7de}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+nav{max-width:860px;margin:0 auto;padding:12px 18px 0;font-size:15px}
+nav a{color:var(--accent);text-decoration:none;margin-right:14px}
+h1{font-size:30px;line-height:1.2;margin:10px 0 6px}
+h2{font-size:22px;margin:34px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:22px 0 6px}
+.lead{font-size:19px;color:var(--muted);margin-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.box{border-radius:10px;padding:12px 16px;margin:14px 0;border-left:6px solid}
+.warn{background:var(--warnbg);border-color:var(--warn)}
+.warn strong:first-child{color:var(--warn)}
+.tip{background:var(--tipbg);border-color:var(--tip)}
+.info{background:var(--infobg);border-color:var(--info)}
+figure{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--muted);margin-top:6px;text-align:center}
+table{border-collapse:collapse;width:100%;background:var(--card);margin:12px 0;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef1f4}
+ol.steps{counter-reset:s;list-style:none;padding-left:0}
+ol.steps>li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:10px}
+ol.steps>li::before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;text-align:center;line-height:28px}
+.check li{list-style:none;margin-left:-20px}
+.check li::before{content:"☐ ";font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:20px;background:#eef1f4;color:var(--muted);margin-right:4px}
+footer{margin-top:40px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+@media print{nav{display:none}body{background:#fff}.card,figure{break-inside:avoid}}
+</style><meta name="color-scheme" content="light"><style id="cs-fix">html{color-scheme:light !important}</style><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#15171b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Mechanik">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head><body><nav><a href="00_Lernpfad.html">⌂ Lernpfad</a> · <a href="Videos/06_Oelwechsel_Video.mp4">🎬 Erklärvideo</a></nav><main><h1>6 · Ölwechsel Schritt für Schritt</h1>
+<p class="lead">Der Klassiker für Einsteiger: Altes Öl raus, neuer Filter rein, frisches Öl drauf. Plane beim ersten Mal 1–2 Stunden ein.</p>
+
+<div class="box warn"><strong>Bevor du anfängst:</strong> Lies <a href="02_Sicherheit.html">Blatt 2 · Sicher schrauben</a>. Arbeite nie unter einem Auto, das nur auf dem Wagenheber steht. Öl kann heiß sein. Altöl kommt ausschließlich zur Annahmestelle.</div>
+
+<h2>Warum Ölwechsel?</h2>
+<p>Motoröl schmiert, kühlt, reinigt und schützt vor Korrosion. Mit der Zeit altert es und nimmt Schmutz und Verbrennungsrückstände auf. Wann gewechselt werden muss (nach Kilometern oder Zeit, was zuerst eintritt), legt der Hersteller fest. Manche Autos zeigen den Termin im Bordcomputer an („Serviceintervall“).</p>
+
+<h2>Wie das Öl im Motor läuft</h2>
+<figure>
+<svg viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="14">
+  <defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12z" fill="#9a6700"/></marker></defs>
+  <!-- Motorblock -->
+  <path d="M220,40 L580,40 L580,200 L220,200 Z" fill="#d0d7de" stroke="#57606a" stroke-width="3"/>
+  <text x="400" y="80" text-anchor="middle" font-weight="700" fill="#57606a">Motor</text>
+  <!-- Einfülldeckel -->
+  <rect x="300" y="22" width="44" height="20" rx="5" fill="#24292f"/><text x="322" y="14" text-anchor="middle" font-size="12">Einfülldeckel</text>
+  <!-- Messstab -->
+  <line x1="520" y1="10" x2="520" y2="230" stroke="#bf8700" stroke-width="4"/><circle cx="520" cy="10" r="8" fill="#f2cc60" stroke="#9a6700" stroke-width="2"/><text x="540" y="20" font-size="12">Messstab</text>
+  <!-- Ölwanne -->
+  <path d="M230,200 L570,200 L550,270 L250,270 Z" fill="#fff8e1" stroke="#57606a" stroke-width="3"/>
+  <rect x="252" y="235" width="296" height="33" fill="#c69026" opacity=".7"/>
+  <text x="400" y="225" text-anchor="middle" font-weight="700">Ölwanne</text>
+  <!-- Ablassschraube -->
+  <rect x="300" y="270" width="24" height="18" fill="#57606a"/><rect x="296" y="268" width="32" height="5" fill="#cf222e"/>
+  <line x1="312" y1="290" x2="250" y2="315" stroke="#24292f"/><text x="60" y="320">Ablassschraube + Dichtring (rot)</text>
+  <!-- Filter -->
+  <rect x="595" y="110" width="60" height="80" rx="10" fill="#1f6feb"/><text x="625" y="155" text-anchor="middle" fill="#fff" font-size="12">Filter</text>
+  <text x="680" y="140" font-size="13">Ölfilter (Patrone</text><text x="680" y="158" font-size="13">oder Einsatz)</text>
+  <!-- Kreislauf -->
+  <path d="M480,250 C620,250 640,220 625,195" fill="none" stroke="#9a6700" stroke-width="3" marker-end="url(#ar)"/>
+  <path d="M600,115 C590,70 520,60 460,95" fill="none" stroke="#9a6700" stroke-width="3" marker-end="url(#ar)"/>
+  <path d="M300,110 C270,140 270,180 300,230" fill="none" stroke="#9a6700" stroke-width="3" marker-end="url(#ar)"/>
+  <text x="15" y="110" font-size="13" fill="#9a6700">Ölpumpe saugt Öl an,</text><text x="15" y="128" font-size="13" fill="#9a6700">drückt es durch den Filter</text><text x="15" y="146" font-size="13" fill="#9a6700">zu den Lagern – und es</text><text x="15" y="164" font-size="13" fill="#9a6700">tropft zurück in die Wanne</text>
+</svg>
+<figcaption>Vereinfachter Ölkreislauf. Lage von Filter und Ablassschraube ist bei jedem Motor anders.</figcaption>
+</figure>
+
+<h2>Was du brauchst</h2>
+<div class="grid">
+<div class="card"><h3>Material</h3>
+<ul>
+  <li><strong>Motoröl</strong> – Spezifikation und Menge laut Betriebsanleitung (Viskosität, z.&nbsp;B. „0W-30“, <em>plus</em> Herstellerfreigabe/Norm). Beides muss passen.</li>
+  <li><strong>Ölfilter</strong> passend zu deinem Motor (über Fahrzeugschein-Daten oder Motorkennbuchstaben beim Teilehändler suchen)</li>
+  <li><strong>Neuer Dichtring</strong> für die Ablassschraube (oft beim Filter dabei)</li>
+  <li>Lappen, Pappe/Ölbindematte als Unterlage, Nitrilhandschuhe</li>
+</ul></div>
+<div class="card"><h3>Werkzeug</h3>
+<ul>
+  <li>Steckschlüssel/Ringschlüssel für die Ablassschraube</li>
+  <li>Ölfilterschlüssel passend zum Filter</li>
+  <li>Drehmomentschlüssel</li>
+  <li>Ölauffangwanne, Trichter, leere Kanister fürs Altöl</li>
+  <li>Wagenheber + Unterstellböcke + Unterlegkeile (oder Hebebühne in einer Selbsthilfewerkstatt)</li>
+  <li>Schutzbrille</li>
+</ul></div>
+</div>
+
+<div class="box info"><strong>Diese Angaben findest du in der Betriebsanleitung bzw. im Reparaturleitfaden deines Autos, nicht hier:</strong> Ölsorte und Freigabe · Füllmenge mit und ohne Filterwechsel · Anzugsdrehmoment der Ablassschraube · Anzugsvorgabe für den Ölfilter bzw. Filterdeckel · Wechselintervall.</div>
+
+
+<h2>Das Öl-Etikett lesen</h2>
+<figure>
+<svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="13">
+  <defs><linearGradient id="kan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f3b5c"/><stop offset=".5" stop-color="#2f5d8f"/><stop offset="1" stop-color="#1f3b5c"/></linearGradient></defs>
+  <!-- Kanister -->
+  <path d="M60,80 L60,310 Q60,325 75,325 L265,325 Q280,325 280,310 L280,110 L240,60 L180,60 L180,80 Z" fill="url(#kan)" stroke="#0a1f33" stroke-width="2"/>
+  <rect x="190" y="30" width="40" height="32" rx="6" fill="#d4a72c" stroke="#9a6700"/>
+  <path d="M75,80 L75,60 Q75,45 95,45 L150,45 Q165,45 165,60 L165,80" fill="none" stroke="#0a1f33" stroke-width="12"/>
+  <rect x="80" y="110" width="180" height="195" rx="6" fill="#f6f8fa"/>
+  <text x="170" y="138" text-anchor="middle" font-weight="700" font-size="14">MOTORÖL</text>
+  <rect x="100" y="150" width="140" height="40" rx="4" fill="#ffd8b5"/><text x="170" y="178" text-anchor="middle" font-weight="700" font-size="22">5W-30</text>
+  <text x="170" y="210" text-anchor="middle" font-size="12">ACEA C3 · API SP</text>
+  <rect x="95" y="222" width="150" height="40" rx="4" fill="#ddf4ff"/>
+  <text x="170" y="238" text-anchor="middle" font-size="11">Herstellerfreigaben:</text>
+  <text x="170" y="254" text-anchor="middle" font-size="11">„Freigabe A“, „Freigabe B“</text>
+  <text x="170" y="290" text-anchor="middle" font-weight="700">1 L</text>
+  <!-- Erklärungen -->
+  <g font-size="14">
+    <line x1="240" y1="170" x2="330" y2="80" stroke="#bc4c00"/>
+    <text x="335" y="60" font-weight="700" fill="#bc4c00">① Viskosität (SAE-Klasse), hier 5W-30</text>
+    <text x="335" y="80">„5W“: Wie gut das Öl bei Kälte fließt (W = Winter).</text>
+    <text x="335" y="98">Je kleiner, desto dünnflüssiger beim Kaltstart.</text>
+    <text x="335" y="116">„30“: Zähigkeit bei Betriebstemperatur.</text>
+    <line x1="230" y1="206" x2="330" y2="160" stroke="#57606a"/>
+    <text x="335" y="160" font-weight="700">② Allgemeine Normen (ACEA, API)</text>
+    <text x="335" y="180">Beschreiben Qualitätsstufen. Hilfreich, reichen</text>
+    <text x="335" y="198">aber oft nicht allein.</text>
+    <line x1="245" y1="242" x2="330" y2="240" stroke="#1f6feb"/>
+    <text x="335" y="238" font-weight="700" fill="#1f6feb">③ Herstellerfreigabe – am wichtigsten</text>
+    <text x="335" y="258">Die Freigabe, die in deiner Betriebsanleitung</text>
+    <text x="335" y="276">steht, muss genau so auf dem Kanister stehen.</text>
+    <text x="335" y="306" fill="#57606a">Alle Angaben auf diesem Kanister sind nur Beispiele.</text>
+  </g>
+</svg>
+<figcaption>So liest du einen Ölkanister. Stimmen Viskosität <em>und</em> Herstellerfreigabe mit der Betriebsanleitung überein, passt das Öl.</figcaption>
+</figure>
+
+<h2>Vorbereitung – Schritt für Schritt</h2>
+<ol class="steps">
+  <li><strong>Fahrzeugdaten bereitlegen</strong> (Blatt 1: Fahrzeugschein, HSN/TSN, Motorkennbuchstaben).</li>
+  <li><strong>In der Betriebsanleitung nachschlagen:</strong> Ölsorte/Freigabe, Füllmenge <em>mit</em> Filterwechsel, Wechselintervall.</li>
+  <li><strong>Ölfilter und Dichtring</strong> passend zu deinem Motor kaufen. Beim Teilehändler mit HSN/TSN oder FIN suchen und Abbildung mit dem eingebauten Filter vergleichen.</li>
+  <li><strong>Anzugsdrehmomente</strong> für Ablassschraube und Filter bzw. Filterdeckel heraussuchen (Reparaturleitfaden, Werkstatt oder Angabe auf dem Filter).</li>
+  <li><strong>Lage von Ablassschraube und Filter</strong> herausfinden – Video oder Anleitung für dein Modell. Sitzt der Filter oben (von der Motorhaube aus erreichbar) oder unten?</li>
+  <li><strong>Schlüsselgrößen prüfen:</strong> Welche Nuss passt auf die Ablassschraube (manchmal auch Innensechskant oder Torx)? Welcher Ölfilterschlüssel passt?</li>
+  <li><strong>Ort klären:</strong> Selbsthilfewerkstatt oder ein Platz, an dem du darfst (Blatt 2).</li>
+  <li><strong>Annahmestelle fürs Altöl</strong> notieren und leere Kanister bereithalten.</li>
+</ol>
+
+<h2>Unter dem Auto: Was ist was?</h2>
+<figure>
+<svg viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="13">
+  <!-- Rahmen: Blick von unten -->
+  <rect x="140" y="28" width="520" height="332" rx="40" fill="#eef1f4" stroke="#8c959f" stroke-width="2"/>
+  <text x="400" y="18" text-anchor="middle" fill="#57606a">Blick von unten auf den vorderen Bereich (Beispiel Frontantrieb, Motor quer eingebaut)</text>
+  <!-- Räder -->
+  <rect x="110" y="70" width="40" height="90" rx="8" fill="#24292f"/><rect x="650" y="70" width="40" height="90" rx="8" fill="#24292f"/>
+  <!-- Motor-Ölwanne -->
+  <rect x="200" y="140" width="230" height="120" rx="10" fill="#c3cad1" stroke="#57606a" stroke-width="3"/>
+  <g stroke="#9aa4ad" stroke-width="2"><line x1="215" y1="165" x2="415" y2="165"/><line x1="215" y1="185" x2="415" y2="185"/><line x1="215" y1="205" x2="415" y2="205"/><line x1="215" y1="225" x2="415" y2="225"/></g>
+  <circle cx="300" cy="245" r="11" fill="#57606a" stroke="#24292f" stroke-width="2"/><polygon points="300,237 307,241 307,249 300,253 293,249 293,241" fill="#8c959f"/>
+  <!-- Getriebe -->
+  <rect x="440" y="120" width="150" height="130" rx="16" fill="#d8c3f0" stroke="#8250df" stroke-width="3"/>
+  <circle cx="540" cy="225" r="10" fill="#57606a" stroke="#24292f" stroke-width="2"/>
+  <!-- Ölfilter -->
+  <rect x="215" y="85" width="44" height="44" rx="8" fill="#1f6feb"/>
+  <!-- Antriebswellen -->
+  <line x1="150" y1="115" x2="440" y2="170" stroke="#57606a" stroke-width="7"/><line x1="590" y1="170" x2="650" y2="115" stroke="#57606a" stroke-width="7"/>
+  <!-- Auspuff -->
+  <path d="M330,140 L330,110 L380,90 L380,30" fill="none" stroke="#8c959f" stroke-width="12" opacity=".5"/>
+  <path d="M370,260 L370,360" stroke="#8c959f" stroke-width="14"/>
+  <!-- Labels -->
+  <g>
+    <line x1="300" y1="256" x2="230" y2="320" stroke="#24292f"/><text x="150" y="335" font-weight="700" fill="#1a7f37">✓ Motoröl-Ablassschraube</text><text x="150" y="352">an der Motor-Ölwanne</text>
+    <line x1="540" y1="235" x2="560" y2="300" stroke="#24292f"/><text x="480" y="315" font-weight="700" fill="#b42318">✗ Getriebe-Ablassschraube</text><text x="480" y="332">NICHT öffnen!</text>
+    <line x1="237" y1="85" x2="200" y2="70" stroke="#1f6feb"/><text x="150" y="66" font-weight="700" fill="#1f6feb">Ölfilter</text>
+    <text x="315" y="200" text-anchor="middle" font-weight="700">Ölwanne</text>
+    <text x="515" y="185" text-anchor="middle" font-weight="700">Getriebe</text>
+    <text x="395" y="355" fill="#57606a">Auspuff (heiß!)</text>
+  </g>
+</svg>
+<figcaption>Die Motor-Ölwanne sitzt direkt unter dem Motor. Das Getriebe sitzt seitlich daneben und hat eine eigene Ablassschraube. Bei deinem Auto kann das anders aussehen.</figcaption>
+</figure>
+
+<h2>Zwei Arten von Ölfiltern</h2>
+<figure>
+<svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="13">
+  <defs><linearGradient id="fil" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a3069"/><stop offset=".5" stop-color="#2f6fd0"/><stop offset="1" stop-color="#0a3069"/></linearGradient></defs>
+  <!-- Patrone -->
+  <g transform="translate(80,30)">
+    <text x="90" y="0" text-anchor="middle" font-weight="700" font-size="15">Wechselfilter (Patrone)</text>
+    <rect x="30" y="20" width="120" height="170" rx="16" fill="url(#fil)"/>
+    <g stroke="#0a3069" stroke-width="3"><line x1="40" y1="30" x2="40" y2="60"/><line x1="60" y1="25" x2="60" y2="55"/><line x1="80" y1="22" x2="80" y2="52"/><line x1="100" y1="22" x2="100" y2="52"/><line x1="120" y1="25" x2="120" y2="55"/><line x1="140" y1="30" x2="140" y2="60"/></g>
+    <rect x="25" y="190" width="130" height="18" rx="4" fill="#57606a"/>
+    <rect x="35" y="208" width="110" height="10" rx="5" fill="#24292f"/>
+    <circle cx="90" cy="199" r="12" fill="#c3cad1" stroke="#24292f"/>
+    <text x="175" y="215">Gummidichtring:</text><text x="175" y="232">dünn mit Öl benetzen</text>
+    <text x="90" y="255" text-anchor="middle">Wird komplett abgeschraubt</text><text x="90" y="272" text-anchor="middle">und als Ganzes ersetzt.</text>
+  </g>
+  <!-- Einsatz -->
+  <g transform="translate(470,30)">
+    <text x="110" y="0" text-anchor="middle" font-weight="700" font-size="15">Filtereinsatz im Gehäuse</text>
+    <rect x="20" y="20" width="80" height="50" rx="8" fill="#24292f"/><rect x="30" y="70" width="60" height="8" fill="#57606a"/>
+    <rect x="40" y="88" width="40" height="110" fill="#f5e6b8" stroke="#9a6700" stroke-width="2"/>
+    <g stroke="#c69026" stroke-width="1.5"><line x1="40" y1="100" x2="80" y2="100"/><line x1="40" y1="115" x2="80" y2="115"/><line x1="40" y1="130" x2="80" y2="130"/><line x1="40" y1="145" x2="80" y2="145"/><line x1="40" y1="160" x2="80" y2="160"/><line x1="40" y1="175" x2="80" y2="175"/><line x1="40" y1="190" x2="80" y2="190"/></g>
+    <rect x="22" y="74" width="76" height="6" rx="3" fill="#cf222e"/>
+    <text x="110" y="45">Deckel (wird abgeschraubt)</text>
+    <text x="110" y="82" fill="#cf222e">Dichtring(e) erneuern</text>
+    <text x="110" y="140">Papiereinsatz:</text><text x="110" y="157">wird getauscht</text>
+    <text x="110" y="255" text-anchor="middle">Gehäuse bleibt am Motor.</text><text x="110" y="272" text-anchor="middle">Drehmoment für den Deckel beachten.</text>
+  </g>
+</svg>
+<figcaption>Welche Art dein Motor hat, siehst du am Filter selbst oder am passenden Ersatzteil.</figcaption>
+</figure>
+
+
+<h2>Ablauf</h2>
+<ol class="steps">
+  <li><strong>Motor kurz warmfahren</strong> (ein paar Minuten). Warmes Öl fließt besser ab. Danach Motor aus und kurz abkühlen lassen – das Öl darf warm sein, aber nicht heiß. Handschuhe!</li>
+  <li><strong>Auto sicher aufbocken</strong> (oder auf die Hebebühne). Unterlegkeile, Unterstellböcke, Wackeltest – siehe Blatt 2. Am besten so, dass das Auto möglichst waagerecht steht.</li>
+  <li><strong>Öleinfülldeckel oben öffnen.</strong> So kann Luft nachströmen und das Öl läuft gleichmäßiger ab. Ggf. eine Motor-Unterbodenabdeckung abschrauben.</li>
+  <li><strong>Ablassschraube finden</strong> – an der tiefsten Stelle der Ölwanne. <em>Nicht verwechseln</em> mit der Ablassschraube des Getriebes! Im Zweifel in der Anleitung für dein Modell nachsehen.</li>
+  <li><strong>Auffangwanne darunterstellen</strong>, etwas versetzt: Das Öl kommt zuerst schräg im Bogen heraus.</li>
+  <li><strong>Ablassschraube lösen</strong>, die letzten Umdrehungen von Hand, dann schnell wegziehen. Öl ablaufen lassen, bis nur noch langsam einzelne Tropfen kommen.</li>
+  <li><strong>Ölfilter wechseln:</strong> Wanne unter den Filter. Alten Filter mit dem Ölfilterschlüssel lösen (es läuft noch Öl nach). Prüfen, dass der alte Dichtring nicht am Motor kleben geblieben ist. Beim <em>Patronenfilter</em> den Gummiring des neuen Filters dünn mit frischem Öl benetzen und nach Herstellerangabe anziehen (meist steht die Vorgabe auf dem Filter). Beim <em>Filtereinsatz</em> im Gehäuse auch die Dichtringe des Deckels erneuern und den Deckel mit dem vorgeschriebenen Drehmoment anziehen.</li>
+  <li><strong>Ablassschraube einsetzen:</strong> Gewinde und Dichtfläche sauber wischen, <strong>neuen Dichtring</strong> drauf, von Hand eindrehen, dann mit dem Drehmomentschlüssel nach Herstellerwert anziehen. Die Ölwanne kann aus Aluminium sein – zu fest anziehen kann das Gewinde zerstören.</li>
+  <li><strong>Auto ablassen</strong>, damit es beim Einfüllen und Messen waagerecht steht.</li>
+  <li><strong>Neues Öl einfüllen</strong> mit Trichter. Zuerst etwas weniger als die angegebene Menge, dann Ölstand messen und in kleinen Schritten bis zur richtigen Marke auffüllen. Deckel schließen.</li>
+  <li><strong>Motor starten</strong> und im Leerlauf laufen lassen. Die Ölkontrollleuchte muss nach wenigen Sekunden ausgehen – sonst Motor sofort abstellen und die Ursache suchen. Unter dem Auto nach Tropfen an Filter und Ablassschraube schauen.</li>
+  <li><strong>Motor aus, ein paar Minuten warten, Ölstand erneut prüfen</strong> und bei Bedarf nachfüllen. Der Filter hat sich mit Öl gefüllt, daher sinkt der Stand oft etwas.</li>
+  <li><strong>Serviceanzeige zurücksetzen</strong>, falls dein Auto eine hat (Vorgehen laut Betriebsanleitung).</li>
+  <li><strong>Notieren:</strong> Datum, km-Stand, Ölsorte, Filter. Nach den ersten Fahrten noch einmal auf Undichtigkeiten schauen.</li>
+</ol>
+
+<h2>Altöl entsorgen</h2>
+<div class="box warn">Altöl, alten Filter und ölige Lappen in dichten Behältern zur <strong>Annahmestelle des Händlers</strong> bringen, bei dem du das Öl gekauft hast (kostenlos bis zur gekauften Menge, Kassenbon mitnehmen). Nie in Ausguss, Gully, Boden oder Restmüll. Details auf <a href="02_Sicherheit.html">Blatt 2</a>.</div>
+
+<h2>Typische Anfängerfehler</h2>
+<table>
+<tr><th>Fehler</th><th>Folge</th><th>So vermeidest du ihn</th></tr>
+<tr><td>Getriebe- statt Motoröl abgelassen</td><td>Getriebe leer, Motor überfüllt</td><td>Ablassschraube vorher anhand der Anleitung eindeutig identifizieren</td></tr>
+<tr><td>Alter Filter-Dichtring klebt noch am Motor</td><td>Doppelte Dichtung, Öl spritzt beim Start heraus</td><td>Dichtfläche nach dem Abschrauben kontrollieren</td></tr>
+<tr><td>Ablassschraube zu fest angezogen</td><td>Gewinde in der Ölwanne beschädigt</td><td>Drehmomentschlüssel benutzen</td></tr>
+<tr><td>Alten Dichtring wiederverwendet</td><td>Ablassschraube tropft</td><td>Immer einen neuen Dichtring verwenden</td></tr>
+<tr><td>Falsches Öl</td><td>Mögliche Motorschäden, Garantieprobleme</td><td>Freigabe aus der Betriebsanleitung mit dem Kanister vergleichen</td></tr>
+<tr><td>Zu viel Öl eingefüllt</td><td>Kann Motor und Katalysator schaden</td><td>In Schritten auffüllen und messen</td></tr>
+</table>
+
+<div class="box tip"><strong>Tipp für das erste Mal:</strong> Mach den Ölwechsel in einer Selbsthilfewerkstatt. Hebebühne statt Wagenheber, Altöl-Absaugung vor Ort, und meist ist jemand da, den du fragen kannst.</div>
+
+<h2>Zeitplan für das erste Mal</h2>
+<table>
+<tr><th>Schritt</th><th>ca. Dauer</th></tr>
+<tr><td>Warmfahren, Werkzeug und Teile bereitlegen</td><td>15 Min.</td></tr>
+<tr><td>Auto sicher aufbocken bzw. auf Hebebühne</td><td>15 Min.</td></tr>
+<tr><td>Öl ablassen (inkl. Abtropfen)</td><td>15–20 Min.</td></tr>
+<tr><td>Ölfilter wechseln</td><td>10–20 Min.</td></tr>
+<tr><td>Ablassschraube einsetzen, ablassen, Öl einfüllen</td><td>15 Min.</td></tr>
+<tr><td>Probelauf, Dichtheit, Ölstand, Aufräumen</td><td>15 Min.</td></tr>
+</table>
+<p style="font-size:14px;color:#57606a">Grobe Richtwerte zur Planung – beim ersten Mal lieber mehr Zeit einplanen.</p>
+
+<h2>Dein Ölwechsel-Protokoll</h2>
+<table>
+<tr><th>Datum</th><th>km-Stand</th><th>Öl (Sorte, Freigabe, Menge)</th><th>Filter (Hersteller/Nr.)</th><th>Nächster Wechsel</th></tr>
+<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+</table>
+<footer>Teil der Lernreihe „Auto-Mechanik selbst lernen“. Die Skizzen sind vereinfacht und nicht maßstabsgetreu. Fahrzeugspezifische Werte (Ölsorte, Füllmengen, Reifendruck, Drehmomente) stehen in der Betriebsanleitung deines Autos – diese hat immer Vorrang.</footer></main><a id="app-home" href="index.html" aria-label="Zur Startseite der App" style="display:none;position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147483000;width:44px;height:44px;opacity:.92;border-radius:50%;background:#15171b;color:#ffc21a;border:2px solid #ffc21a;box-shadow:0 2px 10px rgba(0,0,0,.35);font:700 21px/40px system-ui,sans-serif;text-align:center;text-decoration:none">⌂</a>
+<script>
+try{if(window.top===window&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone)){document.getElementById('app-home').style.display='block'}}catch(e){}
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+</script>
+</body></html>

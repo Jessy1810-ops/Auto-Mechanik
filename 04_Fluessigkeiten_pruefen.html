@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>4 · Flüssigkeiten prüfen</title><style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#1f2328;--muted:#5b6470;--accent:#1f6feb;--warn:#b42318;--warnbg:#fdecea;--tip:#1a7f37;--tipbg:#e8f5ec;--info:#9a6700;--infobg:#fff8e1;--line:#d0d7de}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+nav{max-width:860px;margin:0 auto;padding:12px 18px 0;font-size:15px}
+nav a{color:var(--accent);text-decoration:none;margin-right:14px}
+h1{font-size:30px;line-height:1.2;margin:10px 0 6px}
+h2{font-size:22px;margin:34px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:22px 0 6px}
+.lead{font-size:19px;color:var(--muted);margin-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.box{border-radius:10px;padding:12px 16px;margin:14px 0;border-left:6px solid}
+.warn{background:var(--warnbg);border-color:var(--warn)}
+.warn strong:first-child{color:var(--warn)}
+.tip{background:var(--tipbg);border-color:var(--tip)}
+.info{background:var(--infobg);border-color:var(--info)}
+figure{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--muted);margin-top:6px;text-align:center}
+table{border-collapse:collapse;width:100%;background:var(--card);margin:12px 0;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef1f4}
+ol.steps{counter-reset:s;list-style:none;padding-left:0}
+ol.steps>li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:10px}
+ol.steps>li::before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;text-align:center;line-height:28px}
+.check li{list-style:none;margin-left:-20px}
+.check li::before{content:"☐ ";font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:20px;background:#eef1f4;color:var(--muted);margin-right:4px}
+footer{margin-top:40px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+@media print{nav{display:none}body{background:#fff}.card,figure{break-inside:avoid}}
+</style><meta name="color-scheme" content="light"><style id="cs-fix">html{color-scheme:light !important}</style><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#15171b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Mechanik">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head><body><nav><a href="00_Lernpfad.html">⌂ Lernpfad</a> · <a href="Videos/04_Fluessigkeiten_pruefen_Video.mp4">🎬 Erklärvideo</a></nav><main><h1>4 · Flüssigkeiten prüfen</h1>
+<p class="lead">Dein erster Schritt als Schrauber: In 15 Minuten prüfst du die wichtigsten Füllstände. Das kannst du ruhig einmal im Monat und vor langen Fahrten machen.</p>
+
+<div class="box info"><strong>Vorher:</strong> Auto auf ebener Fläche abstellen, Motor aus. Ob der Ölstand kalt oder warm gemessen werden soll, sagt die Betriebsanleitung – die Hersteller handhaben das unterschiedlich. Manche neueren Autos haben <strong>keinen Ölmessstab</strong> mehr; dann wird der Ölstand im Bordcomputer angezeigt.</div>
+
+<figure>
+<svg viewBox="0 0 800 290" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="14">
+  <rect x="20" y="20" width="760" height="250" rx="20" fill="#f6f8fa" stroke="#8c959f" stroke-width="2"/>
+  <text x="400" y="45" text-anchor="middle" fill="#57606a">Blick in den Motorraum (Beispiel – die Anordnung ist bei jedem Auto anders)</text>
+  <rect x="280" y="80" width="240" height="140" rx="14" fill="#d0d7de" stroke="#57606a" stroke-width="2"/><text x="400" y="155" text-anchor="middle" fill="#57606a" font-weight="700">Motor</text>
+  <!-- Öldeckel -->
+  <circle cx="340" cy="105" r="15" fill="#24292f"/><text x="340" y="110" text-anchor="middle" fill="#fff" font-size="12">🛢</text>
+  <text x="340" y="72" text-anchor="middle" font-size="12">Öleinfüllung</text>
+  <!-- Messstab -->
+  <circle cx="470" cy="195" r="10" fill="#f2cc60" stroke="#9a6700" stroke-width="3"/><text x="470" y="240" text-anchor="middle" font-size="12">Ölmessstab (gelb)</text>
+  <!-- Kühlmittel -->
+  <rect x="580" y="80" width="80" height="70" rx="10" fill="#ffd1e0" stroke="#bf3989" stroke-width="2"/><text x="620" y="120" text-anchor="middle" font-size="12">Kühlmittel</text>
+  <!-- Bremsflüssigkeit -->
+  <rect x="120" y="80" width="70" height="55" rx="10" fill="#fff8c5" stroke="#9a6700" stroke-width="2"/><text x="155" y="112" text-anchor="middle" font-size="12">Brems-</text><text x="155" y="126" text-anchor="middle" font-size="12">flüssigkeit</text>
+  <!-- Wischwasser -->
+  <rect x="580" y="170" width="80" height="60" rx="10" fill="#ddf4ff" stroke="#1f6feb" stroke-width="2"/><text x="620" y="198" text-anchor="middle" font-size="12">Wisch-</text><text x="620" y="212" text-anchor="middle" font-size="12">wasser</text>
+  <!-- Batterie -->
+  <rect x="100" y="160" width="110" height="70" rx="6" fill="#57606a"/><text x="155" y="200" text-anchor="middle" fill="#fff">Batterie</text>
+  <circle cx="120" cy="155" r="7" fill="#cf222e"/><circle cx="190" cy="155" r="7" fill="#24292f"/>
+</svg>
+<figcaption>Die Behälter erkennst du an ihren Symbolen auf dem Deckel. Im Zweifel: Bild in der Betriebsanleitung.</figcaption>
+</figure>
+
+<h2>1 · Motoröl</h2>
+<figure>
+<svg viewBox="0 0 800 120" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="14">
+  <rect x="40" y="50" width="660" height="14" rx="7" fill="#d0d7de"/>
+  <rect x="700" y="40" width="60" height="34" rx="8" fill="#f2cc60" stroke="#9a6700" stroke-width="2"/>
+  <rect x="40" y="50" width="225" height="14" rx="7" fill="#9a6700" opacity=".75"/>
+  <line x1="150" y1="35" x2="150" y2="80" stroke="#b42318" stroke-width="3"/><text x="150" y="100" text-anchor="middle" fill="#b42318" font-weight="700">MIN</text>
+  <line x1="330" y1="35" x2="330" y2="80" stroke="#1a7f37" stroke-width="3"/><text x="330" y="100" text-anchor="middle" fill="#1a7f37" font-weight="700">MAX</text>
+  <path d="M150,30 L330,30" stroke="#1a7f37" stroke-width="2"/><text x="240" y="24" text-anchor="middle" fill="#1a7f37">✓ Ölspur endet hier: alles gut</text>
+  <text x="40" y="100" fill="#57606a">Spitze</text>
+</svg>
+<figcaption>Ölmessstab: Der Ölfilm muss zwischen MIN und MAX enden (Markierungen können Kerben, Punkte oder ein schraffiertes Feld sein).</figcaption>
+</figure>
+<ol class="steps">
+  <li>Messstab herausziehen und mit einem fusselfreien Tuch abwischen.</li>
+  <li>Ganz hineinstecken, wieder herausziehen und waagerecht halten.</li>
+  <li>Ablesen: Der Ölfilm sollte zwischen MIN und MAX enden.</li>
+  <li><strong>Zu wenig?</strong> Nur das Öl nachfüllen, das in der Betriebsanleitung freigegeben ist (Viskosität wie z.&nbsp;B. „5W-30“ <em>und</em> Herstellerfreigabe/Norm). Lieber in kleinen Schritten nachfüllen, kurz warten, neu messen.</li>
+  <li><strong>Nicht über MAX</strong> füllen – zu viel Öl kann dem Motor ebenfalls schaden.</li>
+</ol>
+<div class="box warn"><strong>Ölkontrollleuchte (rote Ölkanne) leuchtet während der Fahrt?</strong> Das bedeutet in der Regel zu wenig Öldruck. Sobald es sicher geht anhalten, Motor aus, Ölstand prüfen, Betriebsanleitung lesen. Mit zu wenig Öldruck weiterzufahren kann den Motor zerstören.</div>
+<p><strong>Was die Farbe verrät:</strong> Frisches Öl ist meist goldbraun, gebrauchtes dunkel – das ist normal, besonders beim Diesel. Auffällig sind dagegen ein milchig-heller, schaumiger Belag am Öldeckel oder Metallflitter. Dann lieber eine Werkstatt draufschauen lassen.</p>
+
+
+<h3>Motoröl nachfüllen – Schritt für Schritt</h3>
+<ol class="steps">
+  <li><strong>Richtiges Öl besorgen:</strong> Viskosität und Herstellerfreigabe aus der Betriebsanleitung mit dem Etikett vergleichen (siehe Blatt 6). Für unterwegs reicht ein 1-Liter-Gebinde.</li>
+  <li><strong>Öleinfülldeckel aufdrehen</strong> (oben auf dem Motor, Ölkannen-Symbol). <em>Nicht</em> den Messstab-Schacht zum Einfüllen nehmen, außer die Anleitung sagt das.</li>
+  <li><strong>Trichter einsetzen</strong> und einen Lappen um die Öffnung legen.</li>
+  <li><strong>Wenig auf einmal einfüllen</strong> – eine Faustregel: Viele Messstäbe zeigen zwischen MIN und MAX etwa einen Liter Unterschied, das ist aber je nach Motor verschieden. Darum lieber kleine Mengen.</li>
+  <li><strong>Zwei bis drei Minuten warten</strong>, bis das Öl in die Ölwanne gelaufen ist, dann neu messen.</li>
+  <li>Wiederholen, bis der Stand zwischen MIN und MAX liegt, eher im oberen Bereich – aber <strong>nicht über MAX</strong>.</li>
+  <li><strong>Deckel fest zudrehen</strong>, verschüttetes Öl abwischen (es kann auf heißen Teilen qualmen und stinken).</li>
+</ol>
+
+
+<h2>2 · Kühlmittel</h2>
+<div class="box warn"><strong>Nur bei kaltem Motor öffnen!</strong> Das Kühlsystem steht bei warmem Motor unter Druck. Heißes Kühlmittel kann herausspritzen und schwere Verbrühungen verursachen.</div>
+<ul>
+  <li>Der Stand im durchsichtigen Ausgleichsbehälter sollte bei kaltem Motor zwischen MIN und MAX liegen.</li>
+  <li>Nachfüllen nur mit dem Kühlmittel, das der Hersteller freigibt. Unterschiedliche Kühlmitteltypen sollte man nicht einfach mischen.</li>
+  <li>Kühlmittel enthält Frostschutz und Korrosionsschutz. Reines Wasser ist nur eine Notlösung (z.&nbsp;B. Frostgefahr im Winter).</li>
+  <li>Muss häufig nachgefüllt werden, gibt es vermutlich ein Leck → Werkstatt.</li>
+</ul>
+
+
+<h3>Wie sieht ein Kühlmittel-Ausgleichsbehälter aus?</h3>
+<figure>
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="13">
+  <defs><linearGradient id="kb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6f8fa" stop-opacity=".9"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".6"/><stop offset="1" stop-color="#e6eaee" stop-opacity=".9"/></linearGradient></defs>
+  <!-- Behälter -->
+  <path d="M150,70 L370,70 Q390,70 390,90 L390,250 Q390,270 370,270 L150,270 Q130,270 130,250 L130,90 Q130,70 150,70 Z" fill="url(#kb)" stroke="#8c959f" stroke-width="3"/>
+  <rect x="133" y="165" width="254" height="102" fill="#ff8cc6" opacity=".55"/>
+  <!-- Markierungen -->
+  <line x1="320" y1="140" x2="385" y2="140" stroke="#24292f" stroke-width="2"/><text x="335" y="134" font-weight="700">MAX</text>
+  <line x1="320" y1="200" x2="385" y2="200" stroke="#24292f" stroke-width="2"/><text x="335" y="194" font-weight="700">MIN</text>
+  <!-- Deckel -->
+  <rect x="190" y="35" width="80" height="38" rx="8" fill="#24292f"/>
+  <g stroke="#57606a" stroke-width="2"><line x1="200" y1="38" x2="200" y2="70"/><line x1="212" y1="38" x2="212" y2="70"/><line x1="248" y1="38" x2="248" y2="70"/><line x1="260" y1="38" x2="260" y2="70"/></g>
+  <path d="M222,50 l8,-8 l8,8 M230,42 L230,62" stroke="#f2cc0c" stroke-width="2" fill="none"/>
+  <!-- Schlauch -->
+  <path d="M130,240 Q90,240 80,280" fill="none" stroke="#24292f" stroke-width="12"/>
+  <g>
+    <line x1="270" y1="50" x2="440" y2="45" stroke="#57606a"/><text x="445" y="40" font-weight="700">Verschlussdeckel mit Überdruckventil</text><text x="445" y="58">oft Warnsymbol: nicht heiß öffnen</text>
+    <line x1="385" y1="170" x2="445" y2="150" stroke="#57606a"/><text x="450" y="150" font-weight="700">Stand bei kaltem Motor:</text><text x="450" y="168">zwischen MIN und MAX</text>
+    <line x1="330" y1="240" x2="450" y2="230" stroke="#bf3989"/><text x="455" y="228" font-weight="700" fill="#bf3989">Kühlmittel</text><text x="455" y="246">Farbe je nach Typ (rosa, lila, grün, blau …)</text>
+  </g>
+</svg>
+<figcaption>Ausgleichsbehälter des Kühlsystems (durchscheinender Kunststoff). Die Farbe des Kühlmittels sagt nichts Verlässliches über den Typ aus – maßgeblich ist die Herstellerfreigabe.</figcaption>
+</figure>
+
+<h3>Kühlmittel nachfüllen – Schritt für Schritt</h3>
+<ol class="steps">
+  <li><strong>Motor vollständig abkühlen lassen</strong> – am besten mehrere Stunden bzw. über Nacht.</li>
+  <li><strong>Passendes Kühlmittel besorgen</strong> (Freigabe laut Betriebsanleitung). Es gibt Konzentrat (muss mit destilliertem bzw. entmineralisiertem Wasser gemischt werden, Mischverhältnis auf der Flasche) und fertig gemischtes Kühlmittel.</li>
+  <li><strong>Lappen über den Deckel legen</strong> und ihn <strong>langsam</strong> eine Viertelumdrehung öffnen, damit eventueller Restdruck entweichen kann. Dann ganz abschrauben.</li>
+  <li><strong>Bis knapp unter MAX auffüllen</strong>, nicht darüber – warmes Kühlmittel dehnt sich aus.</li>
+  <li><strong>Deckel fest zuschrauben</strong>, Verschüttetes mit Wasser abwischen (giftig, süßlich – Haustiere!).</li>
+  <li><strong>In den nächsten Tagen kontrollieren.</strong> Sinkt der Stand wieder, ist irgendwo ein Leck → Werkstatt.</li>
+</ol>
+
+
+<h2>3 · Bremsflüssigkeit</h2>
+<ul>
+  <li>Nur <strong>anschauen</strong>: Stand zwischen MIN und MAX am Behälter.</li>
+  <li>Der Stand sinkt langsam, wenn die Bremsbeläge verschleißen – das ist normal. Sinkt er deutlich oder plötzlich, kann ein Leck vorliegen → <strong>sofort Werkstatt</strong>, das ist sicherheitsrelevant.</li>
+  <li>Bremsflüssigkeit zieht mit der Zeit Wasser an, dadurch sinkt ihr Siedepunkt. Deshalb wird sie regelmäßig gewechselt; das Intervall steht im Wartungsplan (häufig alle 2 Jahre).</li>
+  <li>Sie ist giftig und greift Lack an. Deckel nicht ohne Grund öffnen.</li>
+</ul>
+
+<h2>4 · Scheibenwaschwasser</h2>
+<ul>
+  <li>Einfachster Punkt: auffüllen, bis der Behälter voll ist.</li>
+  <li>Im Winter Scheibenreiniger mit Frostschutz verwenden und dabei auf das Mischverhältnis auf der Flasche achten.</li>
+  <li>Kein Spülmittel verwenden – es kann Schlieren bilden und Dichtungen angreifen.</li>
+</ul>
+
+
+<h3>Scheibenwaschwasser auffüllen – Schritt für Schritt</h3>
+<ol class="steps">
+  <li>Behälter mit dem <strong>Scheiben-Symbol</strong> (Scheibe mit Wasserfontäne) finden. Nicht mit dem Kühlmittel verwechseln!</li>
+  <li>Deckel öffnen, Trichter einsetzen.</li>
+  <li>Scheibenreiniger nach Mischverhältnis auf der Flasche einfüllen (im Winter mit Frostschutz bis zur nötigen Temperatur), Rest mit Wasser auffüllen.</li>
+  <li>Deckel schließen, Wischwasser einmal testen. Bei Autos mit Scheinwerfer-Reinigung wird oft derselbe Behälter genutzt.</li>
+</ol>
+
+
+<h2>5 · Weitere (eher für später)</h2>
+<ul>
+  <li><strong>Servolenkungsöl:</strong> Nur bei hydraulischer Servolenkung. Viele neuere Autos haben eine elektrische Lenkung ohne Öl.</li>
+  <li><strong>Getriebeöl:</strong> Wird meist nicht vom Laien geprüft; Intervalle laut Wartungsplan.</li>
+  <li><strong>AdBlue</strong> (manche Diesel): eigener Tank mit blauem Deckel, meist neben dem Tankdeckel. Niemals in den Dieseltank füllen.</li>
+</ul>
+
+
+<h2>Flecken unter dem Auto deuten</h2>
+<p>Ein guter Trick: Lege über Nacht ein großes Stück weißen Karton unter den Motorraum. Am nächsten Morgen siehst du, ob, wo und was tropft.</p>
+<figure>
+<svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="12" text-anchor="middle">
+  <g transform="translate(82,70)"><path d="M0,-40 C30,-35 45,-5 35,20 C25,45 -25,45 -35,20 C-48,-8 -30,-38 0,-40 Z" fill="#3d2b1f"/><text y="75" font-weight="700">Dunkelbraun/schwarz,</text><text y="92" font-weight="700">ölig</text><text y="112" fill="#57606a">Motoröl</text></g>
+  <g transform="translate(225,70)"><path d="M0,-40 C30,-35 45,-5 35,20 C25,45 -25,45 -35,20 C-48,-8 -30,-38 0,-40 Z" fill="#ff8cc6"/><text y="75" font-weight="700">Rosa, grün, blau,</text><text y="92" font-weight="700">süßlicher Geruch</text><text y="112" fill="#57606a">Kühlmittel</text></g>
+  <g transform="translate(385,70)"><path d="M0,-40 C30,-35 45,-5 35,20 C25,45 -25,45 -35,20 C-48,-8 -30,-38 0,-40 Z" fill="#c2412d"/><text y="75" font-weight="700">Rötlich, ölig</text><text y="112" fill="#57606a">oft Automatikgetriebe-</text><text y="129" fill="#57606a">oder Servoöl</text></g>
+  <g transform="translate(545,70)"><path d="M0,-40 C30,-35 45,-5 35,20 C25,45 -25,45 -35,20 C-48,-8 -30,-38 0,-40 Z" fill="#e9d38a"/><text y="75" font-weight="700">Klar bis gelblich,</text><text y="92" font-weight="700">leicht ölig, nahe Rad</text><text y="112" fill="#57606a">möglicherweise</text><text y="129" fill="#57606a">Bremsflüssigkeit ⛔</text></g>
+  <g transform="translate(712,70)"><path d="M0,-40 C30,-35 45,-5 35,20 C25,45 -25,45 -35,20 C-48,-8 -30,-38 0,-40 Z" fill="#ddf4ff" stroke="#8c959f"/><text y="75" font-weight="700">Klares Wasser,</text><text y="92" font-weight="700">geruchlos</text><text y="112" fill="#57606a">meist Kondenswasser</text><text y="129" fill="#57606a">der Klimaanlage (normal)</text></g>
+</svg>
+<figcaption>Häufige Zuordnungen. Farben können je nach Hersteller und Alter der Flüssigkeit abweichen – im Zweifel Werkstatt.</figcaption>
+</figure>
+<div class="box warn">Ein Fleck, der nach <strong>Bremsflüssigkeit</strong> aussieht (besonders an der Innenseite eines Rades) oder eine große Pfütze egal welcher Art: <strong>nicht fahren</strong>, sondern erst prüfen lassen.</div>
+
+<h2>Deine 10-Minuten-Monatsroutine</h2>
+<ol class="steps">
+  <li>Auto eben abstellen, Motor aus (Ölstand je nach Anleitung kalt oder warm messen).</li>
+  <li><strong>Ölstand</strong> messen.</li>
+  <li><strong>Kühlmittel</strong> anschauen (kalt).</li>
+  <li><strong>Bremsflüssigkeit</strong> anschauen.</li>
+  <li><strong>Wischwasser</strong> auffüllen.</li>
+  <li><strong>Reifendruck</strong> prüfen (Blatt 5).</li>
+  <li><strong>Einmal ums Auto:</strong> Alle Lichter an (Abblend-, Fern-, Brems-, Blinklicht, Rückfahrlicht – eine zweite Person oder eine Spiegelung in einem Schaufenster bzw. an einer Garagenwand hilft).</li>
+  <li><strong>Unter das Auto schauen:</strong> Flecken, herunterhängende Teile?</li>
+  <li><strong>In die Tabelle unten eintragen.</strong></li>
+</ol>
+
+
+<h2>Checkliste zum Ausdrucken</h2>
+<table>
+<tr><th>Datum</th><th>km-Stand</th><th>Öl</th><th>Kühlmittel</th><th>Bremsfl.</th><th>Wischwasser</th><th>Bemerkung</th></tr>
+<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+<footer>Teil der Lernreihe „Auto-Mechanik selbst lernen“. Die Skizzen sind vereinfacht und nicht maßstabsgetreu. Fahrzeugspezifische Werte (Ölsorte, Füllmengen, Reifendruck, Drehmomente) stehen in der Betriebsanleitung deines Autos – diese hat immer Vorrang.</footer></main><a id="app-home" href="index.html" aria-label="Zur Startseite der App" style="display:none;position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147483000;width:44px;height:44px;opacity:.92;border-radius:50%;background:#15171b;color:#ffc21a;border:2px solid #ffc21a;box-shadow:0 2px 10px rgba(0,0,0,.35);font:700 21px/40px system-ui,sans-serif;text-align:center;text-decoration:none">⌂</a>
+<script>
+try{if(window.top===window&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone)){document.getElementById('app-home').style.display='block'}}catch(e){}
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+</script>
+</body></html>

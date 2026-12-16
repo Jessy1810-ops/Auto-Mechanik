@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>11 · Bremsen verstehen und prüfen</title><style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#1f2328;--muted:#5b6470;--accent:#1f6feb;--warn:#b42318;--warnbg:#fdecea;--tip:#1a7f37;--tipbg:#e8f5ec;--info:#9a6700;--infobg:#fff8e1;--line:#d0d7de}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+nav{max-width:860px;margin:0 auto;padding:12px 18px 0;font-size:15px}
+nav a{color:var(--accent);text-decoration:none;margin-right:14px}
+h1{font-size:30px;line-height:1.2;margin:10px 0 6px}
+h2{font-size:22px;margin:34px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:22px 0 6px}
+.lead{font-size:19px;color:var(--muted);margin-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.box{border-radius:10px;padding:12px 16px;margin:14px 0;border-left:6px solid}
+.warn{background:var(--warnbg);border-color:var(--warn)}
+.warn strong:first-child{color:var(--warn)}
+.tip{background:var(--tipbg);border-color:var(--tip)}
+.info{background:var(--infobg);border-color:var(--info)}
+figure{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--muted);margin-top:6px;text-align:center}
+table{border-collapse:collapse;width:100%;background:var(--card);margin:12px 0;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef1f4}
+ol.steps{counter-reset:s;list-style:none;padding-left:0}
+ol.steps>li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:10px}
+ol.steps>li::before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;text-align:center;line-height:28px}
+.check li{list-style:none;margin-left:-20px}
+.check li::before{content:"☐ ";font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:20px;background:#eef1f4;color:var(--muted);margin-right:4px}
+footer{margin-top:40px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+@media print{nav{display:none}body{background:#fff}.card,figure{break-inside:avoid}}
+</style><meta name="color-scheme" content="light"><style id="cs-fix">html{color-scheme:light !important}</style><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#15171b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Mechanik">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head><body><nav><a href="00_Lernpfad.html">⌂ Lernpfad</a> · <a href="Videos/11_Bremsen_Video.mp4">🎬 Erklärvideo</a></nav><main><h1>11 · Bremsen verstehen und prüfen</h1>
+<p class="lead">Die Bremse ist das wichtigste Sicherheitsbauteil. Hier lernst du, wie sie funktioniert, wie du Verschleiß erkennst und wann du sofort handeln musst.</p>
+
+<div class="box warn"><strong>Sicherheitskritisch:</strong> Prüfen und beobachten kannst du selbst. Den <strong>Wechsel</strong> von Belägen und Scheiben solltest du als Anfänger nur unter Anleitung einer erfahrenen Person machen oder einer Werkstatt überlassen. Ein Fehler hier kann lebensgefährlich sein.</div>
+
+<h2>Wie funktioniert die Bremse?</h2>
+<p>Die Autobremse arbeitet <strong>hydraulisch</strong>: Du drückst mit dem Fuß auf das Pedal, ein Bremskraftverstärker vervielfacht die Kraft, und die Bremsflüssigkeit überträgt den Druck durch dünne Leitungen zu allen vier Rädern. Weil Flüssigkeit sich praktisch nicht zusammendrücken lässt, kommt der Druck sofort an.</p>
+<figure>
+<svg viewBox="0 0 800 250" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="13">
+  <!-- Pedal -->
+  <path d="M60,40 L60,170" stroke="#57606a" stroke-width="8" stroke-linecap="round"/><rect x="35" y="160" width="50" height="16" rx="4" fill="#24292f"/>
+  <circle cx="60" cy="40" r="8" fill="#57606a"/>
+  <text x="60" y="205" text-anchor="middle" font-weight="700">Bremspedal</text>
+  <line x1="60" y1="80" x2="140" y2="80" stroke="#57606a" stroke-width="6"/>
+  <!-- BKV -->
+  <ellipse cx="185" cy="80" rx="45" ry="55" fill="#d0d7de" stroke="#57606a" stroke-width="2"/>
+  <text x="185" y="76" text-anchor="middle" font-size="12">Brems-</text><text x="185" y="91" text-anchor="middle" font-size="12">kraftverst.</text>
+  <!-- HBZ -->
+  <rect x="230" y="65" width="100" height="30" rx="5" fill="#afb8c1" stroke="#57606a" stroke-width="2"/>
+  <rect x="255" y="30" width="55" height="35" rx="5" fill="#fff8c5" stroke="#9a6700" stroke-width="2"/>
+  <text x="282" y="52" text-anchor="middle" font-size="11">Behälter</text>
+  <text x="280" y="120" text-anchor="middle" font-weight="700">Hauptbrems-</text><text x="280" y="136" text-anchor="middle" font-weight="700">zylinder</text>
+  <!-- Leitungen -->
+  <g fill="none" stroke="#bf8700" stroke-width="4">
+    <path d="M330,75 L440,75 L440,40 L600,40"/>
+    <path d="M330,85 L460,85 L460,200 L600,200"/>
+    <path d="M440,40 L440,40"/>
+  </g>
+  <text x="520" y="30" text-anchor="middle" fill="#9a6700">Bremsleitung (mit Bremsflüssigkeit)</text>
+  <!-- Räder -->
+  <g transform="translate(600,10)"><circle cx="60" cy="30" r="28" fill="#24292f"/><circle cx="60" cy="30" r="16" fill="#afb8c1"/><rect x="40" y="10" width="16" height="22" rx="3" fill="#cf222e"/></g>
+  <g transform="translate(600,170)"><circle cx="60" cy="30" r="28" fill="#24292f"/><circle cx="60" cy="30" r="16" fill="#afb8c1"/><rect x="40" y="10" width="16" height="22" rx="3" fill="#cf222e"/></g>
+  <text x="720" y="45">Bremssattel</text><text x="720" y="205">Bremssattel</text>
+  <text x="400" y="240" text-anchor="middle" fill="#57606a">Vereinfacht: zwei von vier Rädern gezeigt. Echte Anlagen haben zwei getrennte Bremskreise.</text>
+</svg>
+<figcaption>Vom Pedal bis zum Rad: Der Druck der Bremsflüssigkeit drückt im Bremssattel die Beläge gegen die Scheibe.</figcaption>
+</figure>
+
+<h2>Die Scheibenbremse im Detail</h2>
+<figure>
+<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="13">
+  <defs>
+    <radialGradient id="disc" cx=".5" cy=".5" r=".5"><stop offset=".3" stop-color="#8c959f"/><stop offset=".85" stop-color="#c3cad1"/><stop offset="1" stop-color="#8c959f"/></radialGradient>
+    <linearGradient id="cal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5534b"/><stop offset="1" stop-color="#a40e26"/></linearGradient>
+  </defs>
+  <!-- Ansicht von der Seite: Scheibe -->
+  <circle cx="220" cy="200" r="150" fill="url(#disc)" stroke="#57606a" stroke-width="2"/>
+  <circle cx="220" cy="200" r="150" fill="none" stroke="#6e7781" stroke-width="10" opacity=".35"/>
+  <!-- Riefen -->
+  <g fill="none" stroke="#9aa4ad" stroke-width="1"><circle cx="220" cy="200" r="110"/><circle cx="220" cy="200" r="122"/><circle cx="220" cy="200" r="134"/></g>
+  <!-- Topf / Nabe -->
+  <circle cx="220" cy="200" r="72" fill="#6e7781" stroke="#57606a" stroke-width="2"/>
+  <circle cx="220" cy="200" r="28" fill="#24292f"/>
+  <g fill="#c8ced4"><circle cx="220" cy="150" r="9"/><circle cx="268" cy="185" r="9"/><circle cx="250" cy="241" r="9"/><circle cx="190" cy="241" r="9"/><circle cx="172" cy="185" r="9"/></g>
+  <!-- Sattel -->
+  <g transform="translate(300,120) rotate(45)">
+    <rect x="-70" y="-34" width="140" height="62" rx="16" fill="url(#cal)" stroke="#82071e" stroke-width="2"/>
+    <rect x="-56" y="-24" width="112" height="14" rx="6" fill="#fff" opacity=".18"/>
+    <circle cx="-52" cy="18" r="6" fill="#57606a"/><circle cx="52" cy="18" r="6" fill="#57606a"/>
+    <text x="0" y="10" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">SATTEL</text>
+  </g>
+  <!-- Querschnitt rechts -->
+  <g transform="translate(470,60)">
+    <text x="130" y="0" text-anchor="middle" font-weight="700" font-size="14">Querschnitt durch den Sattel</text>
+    <!-- Sattelgehäuse: Kolbenseite, Brücke, Finger -->
+    <rect x="20" y="30" width="80" height="200" rx="8" fill="url(#cal)" stroke="#82071e" stroke-width="2"/>
+    <rect x="20" y="30" width="200" height="32" rx="8" fill="url(#cal)" stroke="#82071e" stroke-width="2"/>
+    <rect x="172" y="30" width="48" height="200" rx="8" fill="url(#cal)" stroke="#82071e" stroke-width="2"/>
+    <!-- Bohrung mit Bremsflüssigkeit -->
+    <rect x="45" y="95" width="56" height="90" fill="#f2cc60"/>
+    <!-- Kolben -->
+    <rect x="62" y="100" width="38" height="80" rx="4" fill="#d8dde2" stroke="#57606a" stroke-width="2"/>
+    <!-- Beläge -->
+    <rect x="100" y="90" width="8" height="100" fill="#57606a"/><rect x="108" y="90" width="15" height="100" fill="#5a3e2b"/>
+    <rect x="149" y="90" width="15" height="100" fill="#5a3e2b"/><rect x="164" y="90" width="8" height="100" fill="#57606a"/>
+    <!-- Scheibe -->
+    <rect x="124" y="72" width="24" height="200" fill="#afb8c1" stroke="#57606a"/>
+    <!-- Pfeile Druck -->
+    <path d="M50,140 L52,140" stroke="#bf8700" stroke-width="4"/>
+    <!-- Labels -->
+    <g font-size="12">
+      <line x1="80" y1="175" x2="70" y2="290" stroke="#57606a"/><text x="40" y="305">Kolben</text>
+      <line x1="115" y1="190" x2="105" y2="290" stroke="#57606a"/><text x="70" y="320">Bremsbelag (Reibmaterial)</text>
+      <line x1="140" y1="265" x2="200" y2="290" stroke="#57606a"/><text x="180" y="305">Bremsscheibe</text><line x1="200" y1="45" x2="270" y2="45" stroke="#57606a"/><text x="230" y="38">Sattel</text>
+      <line x1="50" y1="185" x2="0" y2="250" stroke="#9a6700"/><text x="-30" y="265" fill="#9a6700">Bremsflüssigkeit</text>
+    </g>
+  </g>
+</svg>
+<figcaption>Links: Bremsscheibe mit Bremssattel (Seitenansicht). Rechts: Schnitt durch einen Schwimmsattel. Der Kolben drückt den inneren Belag an die Scheibe, der Sattel zieht den äußeren Belag von der anderen Seite heran.</figcaption>
+</figure>
+<p>Beim Bremsen reiben die Beläge an der Scheibe und verwandeln die Bewegungsenergie in <strong>Wärme</strong>. Dabei nutzen sich Beläge und Scheiben ab. Hinten haben manche Autos statt Scheiben noch <strong>Trommelbremsen</strong>: Dort drücken Bremsbacken von innen gegen eine Trommel.</p>
+
+<h2>Bremsen selbst prüfen – Schritt für Schritt</h2>
+<ol class="steps">
+  <li><strong>Bremsflüssigkeit:</strong> Stand im Behälter zwischen MIN und MAX (Blatt 4). Langsam sinkend ist durch Belagverschleiß normal, plötzlich sinkend ist ein Alarmsignal.</li>
+  <li><strong>Sichtprüfung durch die Felge:</strong> Mit einer Taschenlampe durch die Speichen schauen. Du siehst die Scheibe und den Sattel. Beim Belag siehst du von außen oft die Kante: Wie dick ist das Reibmaterial noch im Vergleich zur Metall-Trägerplatte? Ist es sehr dünn, sollte bald eine Werkstatt nachmessen. Die Mindeststärke gibt der Hersteller vor.</li>
+  <li><strong>Scheibenrand:</strong> Ein deutlicher Grat (Kante) am äußeren Rand der Scheibe zeigt, dass sie schon abgenutzt ist. Tiefe Riefen oder starker Rost auf der Reibfläche sind ebenfalls ein Grund für eine Prüfung.</li>
+  <li><strong>Pedalgefühl:</strong> Das Pedal soll sich bei stehendem Auto fest anfühlen und nicht langsam zum Boden sinken.</li>
+  <li><strong>Probefahrt auf freier Strecke:</strong> Zieht das Auto beim Bremsen zu einer Seite? Gibt es Geräusche oder Vibrationen? (Tabelle unten)</li>
+</ol>
+
+<h2>Was dir deine Bremse sagen will</h2>
+<table>
+<tr><th>Symptom</th><th>Mögliche Ursache</th><th>Wie dringend?</th></tr>
+<tr><td>Kurzes Quietschen nach Regen oder morgens, verschwindet nach ein paar Bremsungen</td><td>Flugrost auf der Scheibe</td><td>✓ normal</td></tr>
+<tr><td>Dauerhaftes hohes Quietschen oder Pfeifen</td><td>Bei manchen Autos ein mechanischer Verschleißanzeiger; auch Schmutz oder Belagglasur möglich</td><td>⚠ bald prüfen lassen</td></tr>
+<tr><td>Bremsbelag-Warnleuchte im Cockpit</td><td>Elektrischer Verschleißkontakt meldet abgenutzte Beläge</td><td>⚠ bald wechseln lassen</td></tr>
+<tr><td>Metallisches Schleifen oder Kratzen</td><td>Belag womöglich bis aufs Metall abgefahren</td><td>⛔ sofort Werkstatt</td></tr>
+<tr><td>Pedal oder Lenkrad vibriert/rubbelt beim Bremsen</td><td>Häufig ungleichmäßig abgenutzte Bremsscheiben</td><td>⚠ prüfen lassen</td></tr>
+<tr><td>Auto zieht beim Bremsen zur Seite</td><td>z.&nbsp;B. festsitzender Sattel, ungleicher Verschleiß, Reifendruck</td><td>⚠ zeitnah prüfen</td></tr>
+<tr><td>Pedal weich, schwammig oder sinkt durch</td><td>Luft im System, Leck, Flüssigkeitsproblem</td><td>⛔ nicht weiterfahren</td></tr>
+<tr><td>Brandgeruch, ein Rad sehr heiß nach normaler Fahrt</td><td>Bremse löst nicht richtig (Sattel/Feststellbremse)</td><td>⛔ anhalten, Werkstatt</td></tr>
+</table>
+<div class="box info">Die Ursachen in der Tabelle sind häufige Möglichkeiten, keine sichere Diagnose. Bei allem, was nicht „normal“ ist, gilt: lieber einmal zu oft prüfen lassen.</div>
+
+<h2>Gut zu wissen</h2>
+<ul>
+  <li><strong>Beläge immer achsweise wechseln</strong> (beide Räder einer Achse zusammen), damit beide Seiten gleich bremsen.</li>
+  <li><strong>Neue Beläge und Scheiben müssen sich einbremsen.</strong> Die ersten Kilometer danach schonend und ohne Vollbremsungen fahren, wenn möglich.</li>
+  <li><strong>Bremsflüssigkeit</strong> wird nach Wartungsplan gewechselt (oft alle 2 Jahre), weil sie mit der Zeit Wasser aufnimmt.</li>
+  <li>Bei vielen neueren Autos ist die <strong>Feststellbremse elektrisch</strong>. Für Arbeiten an der Hinterachse muss sie dann oft per Diagnosegerät in eine Servicestellung gefahren werden – noch ein Grund, das der Werkstatt zu überlassen.</li>
+</ul>
+<footer>Teil der Lernreihe „Auto-Mechanik selbst lernen“. Die Skizzen sind vereinfacht und nicht maßstabsgetreu. Fahrzeugspezifische Werte (Ölsorte, Füllmengen, Reifendruck, Drehmomente) stehen in der Betriebsanleitung deines Autos – diese hat immer Vorrang.</footer></main><a id="app-home" href="index.html" aria-label="Zur Startseite der App" style="display:none;position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147483000;width:44px;height:44px;opacity:.92;border-radius:50%;background:#15171b;color:#ffc21a;border:2px solid #ffc21a;box-shadow:0 2px 10px rgba(0,0,0,.35);font:700 21px/40px system-ui,sans-serif;text-align:center;text-decoration:none">⌂</a>
+<script>
+try{if(window.top===window&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone)){document.getElementById('app-home').style.display='block'}}catch(e){}
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+</script>
+</body></html>

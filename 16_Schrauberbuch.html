@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schrauberbuch – Kfz-Datenbank</title>
+<meta name="claude:search" content="Eine Kfz-Datenbank zum Nachschlagen mit Bauteil-Lexikon, OBD-II-Fehlercodes, Kontrollleuchten und Wartungsübersicht, durchsuchbar über ein Suchfeld. Dazu schematische Explosionszeichnungen (Scheibenbremse, Federbein, Ölwechsel), ein Verzeichnis offizieller Hersteller-Reparaturportale und ein eigener Bereich für das eigene Auto mit Fahrzeugdaten, Wartungsbuch, Erinnerungen und hochgeladenen Zeichnungen mit Drehmomenten. Blaue Werkstatt-Optik mit animiertem Viertaktmotor im Kopfbereich. Ähnlich einem Werkstatthandbuch oder einer Reparatur-Datenbank.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1420);--ink:light-dark(#111a28,#e7edf6);--mute:light-dark(#566275,#9aa7ba);--blue:light-dark(#1446a0,#173f86);--soft:light-dark(#eef2f8,#16202e);--line:light-dark(#d5dce7,#263347);--red:#e1251b;--card:light-dark(#fff,#111b2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#15171b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Mechanik">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body>
+
+<style>
+.hero{background:var(--blue);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center;padding-block:36px 30px}
+.hero h1{font-size:clamp(36px,6vw,54px)}
+.hero p{color:#d6e2f7;max-width:34em;margin:12px 0 22px}
+.sbox{display:flex;gap:8px;background:#fff;border-radius:10px;padding:6px}
+.sbox input{flex:1;border:0;background:transparent;color:#111a28;padding:10px 12px;outline:none}
+.sbox button{border:0;background:var(--red);color:#fff;border-radius:7px;padding:0 18px;min-height:44px;font-weight:600;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:99px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:14px}
+.engine{width:100%;max-height:360px}
+.engine text{font:600 13px Barlow,sans-serif;fill:#fff}
+.engine .lbl{cursor:pointer}
+.engine .lbl:hover text{fill:#ffd2cf}
+.takt{font:700 20px "Barlow Condensed",sans-serif!important}
+@media(max-width:780px){.hero .wrap{grid-template-columns:1fr}.engine{max-height:280px}}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Schrauberbuch</h1>
+   <p>Deine Kfz-Datenbank: Was macht welches Teil, was bedeutet ein Fehlercode, welche Leuchte ist ernst und wann ist was fällig. Dazu ein Wartungsbuch für dein eigenes Auto.</p>
+   <form class="sbox" id="sform" role="search">
+    <input id="q" type="search" placeholder="Suche: P0420, Zündkerze, Öldruck …" aria-label="Datenbank durchsuchen" autocomplete="off">
+    <button type="submit">Suchen</button>
+   </form>
+   <div class="chips" id="chips"></div>
+  </div>
+  <svg class="engine" id="eng" viewBox="0 0 330 300" role="img" aria-label="Animierter Viertaktmotor mit Kolben, Pleuel, Kurbelwelle, Ventilen und Zündkerze">
+   <rect x="104" y="30" width="112" height="14" fill="#0e2f6e"/>
+   <rect x="104" y="44" width="6" height="170" fill="#0e2f6e"/><rect x="210" y="44" width="6" height="170" fill="#0e2f6e"/>
+   <rect x="110" y="44" width="100" height="170" fill="#ffffff" opacity=".06"/>
+   <rect x="156" y="6" width="8" height="30" rx="2" fill="#c9d6ec"/>
+   <circle id="spark" cx="160" cy="48" r="7" fill="#ffd24a" opacity="0"/>
+   <g id="vin"><line x1="134" y1="0" x2="134" y2="44" stroke="#c9d6ec" stroke-width="4"/><rect x="122" y="42" width="24" height="5" rx="2" fill="#c9d6ec"/></g>
+   <g id="vex"><line x1="186" y1="0" x2="186" y2="44" stroke="#c9d6ec" stroke-width="4"/><rect x="174" y="42" width="24" height="5" rx="2" fill="#c9d6ec"/></g>
+   <rect id="gas" x="110" y="47" width="100" height="0" fill="#e1251b" opacity=".35"/>
+   <g id="pis"><rect x="112" y="0" width="96" height="40" rx="3" fill="#dfe7f3"/><line x1="112" y1="8" x2="208" y2="8" stroke="#8fa3c2" stroke-width="2"/><line x1="112" y1="14" x2="208" y2="14" stroke="#8fa3c2" stroke-width="2"/></g>
+   <line id="rod" stroke="#f1f4f9" stroke-width="10" stroke-linecap="round"/>
+   <circle cx="160" cy="250" r="42" fill="#0e2f6e"/>
+   <circle id="pin" r="7" fill="#e1251b"/>
+   <circle cx="160" cy="250" r="6" fill="#c9d6ec"/>
+   <text class="takt" id="takt" x="0" y="20">Ansaugen</text>
+   <g class="lbl" data-go="Zündkerze"><line x1="166" y1="12" x2="230" y2="12" stroke="#fff" opacity=".5"/><text x="234" y="16">Zündkerze</text></g>
+   <g class="lbl" data-go="Ventile"><line x1="198" y1="44" x2="230" y2="44" stroke="#fff" opacity=".5"/><text x="234" y="48">Ventile</text></g>
+   <g class="lbl" data-go="Kolben &amp; Kolbenringe"><line x1="210" y1="120" x2="234" y2="120" stroke="#fff" opacity=".5"/><text x="238" y="124">Kolben</text></g>
+   <g class="lbl" data-go="Pleuel"><line x1="96" y1="185" x2="60" y2="185" stroke="#fff" opacity=".5"/><text x="14" y="189">Pleuel</text></g>
+   <g class="lbl" data-go="Kurbelwelle"><line x1="204" y1="250" x2="234" y2="250" stroke="#fff" opacity=".5"/><text x="238" y="254">Kurbelwelle</text></g>
+  </svg>
+ </div>
+</header>
+
+<style>
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+nav.tabs a{flex:none;padding:14px 14px 12px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;min-height:44px}
+nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--red)}
+main{padding-block:28px 60px}
+section.view{display:none}section.view.on{display:block}
+.vh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}
+.vh h2{font-size:clamp(30px,4vw,42px)}
+.vh p{margin:6px 0 0;color:var(--mute);max-width:44em}
+.flt{display:flex;flex-wrap:wrap;gap:6px}
+.flt button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;min-height:40px;cursor:pointer}
+.flt button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{font-size:24px;margin-bottom:4px}
+.card .grp{font-size:13px;color:var(--mute)}
+.card dl{margin:10px 0 0}.card dt{font-weight:600;font-size:14px;margin-top:8px}.card dd{margin:0}
+.diy{display:inline-flex;align-items:center;gap:6px;font-size:13px;margin-top:10px;color:var(--mute)}
+.dots{letter-spacing:2px;color:var(--red)}
+.hl{outline:3px solid var(--red);outline-offset:2px}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+.fig{margin:-16px -18px 12px;background:var(--soft);border-radius:11px 11px 0 0;display:grid;place-items:center;padding:12px}
+.ill{width:100%;max-width:240px;height:120px;color:light-dark(#1446a0,#8fb3f0);stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ill .a{fill:var(--red);stroke:none}.ill .r{stroke:var(--red)}.ill .f{fill:currentColor;stroke:none}
+.ill .t{fill:currentColor;stroke:none;font:600 12px Barlow,sans-serif}
+.sym{width:64px;height:64px;flex:none;border-radius:12px;background:#111a28;padding:6px;fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.sym .f{fill:currentColor;stroke:none}.sym .t{fill:currentColor;stroke:none;font:700 13px Barlow,sans-serif}
+.lh{display:flex;gap:14px;align-items:center}
+.wi{width:72px;height:46px;color:light-dark(#1446a0,#8fb3f0);stroke:currentColor;fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.wi .a{fill:var(--red);stroke:none}.wi .r{stroke:var(--red)}.wi .f{fill:currentColor;stroke:none}.wi .t{fill:currentColor;stroke:none;font:700 22px Barlow,sans-serif}
+</style>
+<nav class="tabs" aria-label="Bereiche"><div class="wrap" id="tabs"></div></nav>
+
+<main class="wrap">
+
+<section class="view" id="v-suche">
+ <div class="vh"><div><h2 id="sh">Suchergebnisse</h2><p id="sp"></p></div></div>
+ <div id="sres"></div>
+</section>
+
+<section class="view" id="v-bauteile">
+ <div class="vh"><div><h2>Bauteil-Lexikon</h2><p>Was jedes Teil macht, woran du einen Defekt merkst und ob du es selbst machen kannst. Die Punkte zeigen den Schwierigkeitsgrad: ● selbst machbar, ●● mit Erfahrung, ●●● Werkstatt.</p></div><div class="flt" id="bf"></div></div>
+ <div class="grid" id="bl"></div>
+ <p class="note">Bremsen, Lenkung und Fahrwerk sind sicherheitsrelevant. Arbeiten daran gehören in eine Fachwerkstatt.</p>
+</section>
+
+<style>
+.dec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;margin-bottom:24px}
+.dec .in{display:flex;gap:8px;margin-top:10px}
+.dec input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg);text-transform:uppercase}
+.pos{display:flex;gap:6px;margin:6px 0 12px}
+.pos span{width:46px;height:56px;display:grid;place-items:center;font:700 30px "Barlow Condensed",sans-serif;border-radius:8px;background:var(--soft)}
+.pos span.on{background:var(--red);color:#fff}
+.parts{margin:0;padding:0;list-style:none}.parts li{padding:6px 0;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mute);font-weight:600}
+td b{font-family:"Barlow Condensed",sans-serif;font-size:19px}
+@media(max-width:780px){.dec{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-fehlercodes">
+ <div class="vh"><div><h2>OBD-II-Fehlercodes</h2><p>Fehlercodes liest du mit einem OBD-II-Adapter an der Diagnosebuchse aus, meist unter dem Lenkrad. Gib einen Code ein, um ihn zu entschlüsseln.</p></div></div>
+ <div class="dec">
+  <div class="card">
+   <h3>Code entschlüsseln</h3>
+   <form class="in" id="cform"><input id="cin" maxlength="5" placeholder="z. B. P0301" aria-label="Fehlercode"><button class="btn" type="submit">Prüfen</button></form>
+   <div id="cout" style="margin-top:14px"></div>
+  </div>
+  <div class="card">
+   <h3>So ist ein Code aufgebaut</h3>
+   <div class="pos" aria-hidden="true"><span>P</span><span>0</span><span>3</span><span>0</span><span>1</span></div>
+   <ul class="parts">
+    <li><b>1. Zeichen, System:</b> P = Antrieb (Motor, Getriebe), B = Karosserie, C = Fahrwerk, U = Netzwerk/Kommunikation</li>
+    <li><b>2. Zeichen:</b> 0 und 2 = generisch (bei allen Herstellern gleich), 1 = herstellerspezifisch, 3 = gemischt</li>
+    <li><b>3. Zeichen (bei P), Baugruppe:</b> 1–2 Kraftstoff und Luft, 3 Zündung/Zündaussetzer, 4 Abgasnachbehandlung, 5 Geschwindigkeit/Leerlauf, 6 Steuergerät, 7–8 Getriebe</li>
+    <li><b>4. und 5. Zeichen:</b> der konkrete Fehler</li>
+   </ul>
+  </div>
+ </div>
+ <h3 style="font-size:26px;margin-bottom:8px">Häufige generische Codes</h3>
+ <table class="stack"><thead><tr><th>Code</th><th>Bedeutung</th><th>Häufige Ursachen</th></tr></thead><tbody id="ctb"></tbody></table>
+ <p class="note">Ein Code zeigt, wo das Steuergerät ein Problem erkennt, nicht unbedingt welches Teil kaputt ist. Herstellerspezifische Codes (2. Zeichen = 1) schlägst du in den Unterlagen deines Herstellers nach.</p>
+</section>
+
+<section class="view" id="v-leuchten">
+ <div class="vh"><div><h2>Kontrollleuchten</h2><p>Rot heißt: sicher anhalten und Motor aus. Gelb oder orange heißt: bald prüfen lassen. Grün und blau sind nur Hinweise. Symbole und Bedeutung können je nach Hersteller abweichen, das Bordbuch gilt.</p></div></div>
+ <div class="grid" id="ll"></div>
+</section>
+
+<section class="view" id="v-wartung">
+ <div class="vh"><div><h2>Wartung</h2><p>Was regelmäßig gemacht werden muss. Die genauen Intervalle stehen im Serviceheft deines Autos und unterscheiden sich je nach Hersteller und Motor. Trag sie im Bereich „Mein Auto“ als Erinnerung ein.</p></div></div>
+ <table class="stack"><thead><tr><th>Was</th><th>Warum</th><th>Wann</th><th>Selbst?</th></tr></thead><tbody id="wtb"></tbody></table>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;align-items:start}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.form label{display:grid;gap:3px;font-size:14px;color:var(--mute)}
+.form .w{grid-column:1/-1}
+.form input,.form textarea,.form select{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:var(--bg);color:var(--ink);min-height:44px}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:0 16px;min-height:44px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{min-height:36px;padding:0 10px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.stat{display:flex;flex-wrap:wrap;gap:24px;margin:14px 0}
+.stat div b{display:block;font:700 34px "Barlow Condensed",sans-serif}
+.stat div span{font-size:14px;color:var(--mute)}
+.due{display:grid;gap:8px;margin-top:10px}
+.due div{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:8px;background:var(--soft)}
+.due .over{background:var(--red);color:#fff}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;display:none;gap:12px;align-items:center;z-index:9}
+.toast.on{display:flex}.toast button{background:none;border:0;color:var(--red);font-weight:700;cursor:pointer;min-height:36px}
+details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+textarea.io{width:100%;min-height:120px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);font:13px ui-monospace,monospace}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+@media(max-width:480px){.form{grid-template-columns:1fr}}
+</style>
+<style>
+.xv{width:100%;height:auto;color:light-dark(#1446a0,#8fb3f0);stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.xv .a{fill:var(--red);stroke:none}.xv .r{stroke:var(--red)}.xv .f{fill:currentColor;stroke:none}
+.xv .cl{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:14 4 3 4}
+.xv .n circle{fill:var(--red);stroke:none}.xv .n text{fill:#fff;stroke:none;font:700 13px Barlow,sans-serif;text-anchor:middle}
+.xgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.xbox{background:var(--soft);border-radius:12px;padding:14px}
+.plist{margin:0;padding:0;list-style:none;counter-reset:p}
+.plist li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.plist li::before{counter-increment:p;content:counter(p);flex:none;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font:700 13px/24px Barlow,sans-serif;text-align:center}
+.warn{border-left:5px solid var(--red);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin-top:12px}
+.xsel{margin-bottom:16px}
+@media(max-width:860px){.xgrid{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-explosion">
+ <div class="vh"><div><h2>Explosionszeichnungen</h2><p>So hängen die Teile einer Baugruppe zusammen. Die Zeichnungen sind schematisch: Der genaue Aufbau und alle Anzugsdrehmomente hängen von deinem Modell ab und stehen in den Werkstattinfos des Herstellers.</p></div></div>
+ <div class="flt xsel" id="xf"></div>
+ <div id="xo"></div>
+</section>
+
+<style>
+.pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.pl a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;min-height:56px}
+.pl a:hover{border-color:var(--blue)}
+.pl a b{font:700 20px "Barlow Condensed",sans-serif}
+.pl a span{font-size:13px;color:var(--mute);overflow-wrap:anywhere;text-align:right}
+.pin{display:flex;gap:8px;max-width:420px;margin-bottom:14px}
+.pin input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg)}
+</style>
+<section class="view" id="v-portale">
+ <div class="vh"><div><h2>Offizielle Werkstattinfos der Hersteller</h2><p>Hier bekommst du die echten Explosionszeichnungen, Anzugsdrehmomente, Schaltpläne und Reparaturanleitungen für dein Modell. Die EU-Verordnung (EU) 2018/858 verpflichtet die Hersteller, diese Informationen auch außerhalb ihrer Vertragswerkstätten anzubieten.</p></div></div>
+ <div class="pin"><input id="pq" type="search" placeholder="Marke suchen …" aria-label="Marke suchen"></div>
+ <div class="pl" id="pl"></div>
+ <div class="warn"><b>Gut zu wissen:</b> Preise, Registrierung und ob Privatpersonen Zugang bekommen, legt jeder Hersteller selbst fest. Oft gibt es Zugänge für kurze Zeiträume. Die Liste stammt aus der Übersicht des Zentralverbands Deutsches Kraftfahrzeuggewerbe (ZDK), Stand Februar 2026. Marken, die dort nicht stehen, zum Beispiel Kia oder Mazda, findest du über die Service-Seite des Herstellers.</div>
+ <div class="card" style="margin-top:18px"><h3>Günstigere Alternative: Reparaturbücher</h3><p style="margin:6px 0 0">Für viele Modelle gibt es Reparaturbücher wie „So wird's gemacht“ (Delius Klasing) oder „Jetzt helfe ich mir selbst“ (Motorbuch Verlag). Sie enthalten Explosionszeichnungen und Anzugsdrehmomente und kosten nur einmal etwas. Seiten daraus kannst du unter „Mein Auto“ als eigene Zeichnung speichern.</p></div>
+</section>
+
+<section class="view" id="v-mein-auto">
+ <div class="vh"><div><h2 id="carh">Mein Auto</h2><p>Deine Daten werden nur in diesem Browser auf diesem Gerät gespeichert. Sichere sie ab und zu über „Daten sichern“.</p></div></div>
+ <div class="two">
+  <div class="card">
+   <h3>Fahrzeugdaten</h3>
+   <form class="form" id="carf" style="margin-top:10px">
+    <label>Marke<input name="marke"></label>
+    <label>Modell<input name="modell"></label>
+    <label>Baujahr<input name="baujahr" inputmode="numeric"></label>
+    <label>Motor / Leistung<input name="motor"></label>
+    <label>Kraftstoff<select name="kraftstoff"><option></option><option>Benzin</option><option>Diesel</option><option>Hybrid</option><option>Elektro</option><option>Autogas</option></select></label>
+    <label>Motorkennbuchstaben<input name="mkb"></label>
+    <label>HSN / TSN<input name="hsn"></label>
+    <label>Kennzeichen<input name="kz"></label>
+    <label>Ölspezifikation<input name="oel"></label>
+    <label>Ölmenge mit Filter<input name="oelmenge"></label>
+    <label>Reifengröße<input name="reifen"></label>
+    <label>Reifendruck vorne / hinten<input name="druck"></label>
+    <label class="w">Notizen<textarea name="notiz" rows="3"></textarea></label>
+   </form>
+   <p class="note" style="margin-top:8px">HSN/TSN stehen im Fahrzeugschein (Feld 2.1 und 2.2). Ölspezifikation, Füllmengen und Reifendruck findest du im Bordbuch, der Reifendruck steht oft auch im Tankdeckel oder in der Fahrertür. Alles wird beim Tippen gespeichert.</p>
+   <div class="portal" id="myportal" hidden></div>
+  </div>
+  <div>
+   <div class="card">
+    <h3>Wartungsbuch</h3>
+    <div class="stat"><div><b id="skm">–</b><span>Letzter Kilometerstand</span></div><div><b id="scnt">0</b><span>Einträge</span></div><div><b id="ssum">0 €</b><span>Kosten gesamt</span></div></div>
+    <form class="form" id="logf">
+     <label>Datum<input name="d" type="date" required></label>
+     <label>Kilometerstand<input name="km" type="number" min="0" inputmode="numeric"></label>
+     <label class="w">Arbeit<input name="a" required placeholder="z. B. Ölwechsel mit Filter"></label>
+     <label>Kosten (€)<input name="k" type="number" min="0" step="0.01" inputmode="decimal"></label>
+     <label>Wer<select name="w"><option>Selbst</option><option>Werkstatt</option></select></label>
+     <label class="w">Notiz<input name="n"></label>
+     <div class="w"><button class="btn" type="submit">Eintrag speichern</button></div>
+    </form>
+    <div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Datum</th><th>km</th><th>Arbeit</th><th>Kosten</th><th></th></tr></thead><tbody id="ltb"></tbody></table></div>
+   </div>
+   <div class="card" style="margin-top:14px">
+    <h3>Erinnerungen</h3>
+    <p class="note" style="margin-top:4px">Trag ein, wann laut Serviceheft etwas fällig ist. Überfälliges wird rot.</p>
+    <form class="form" id="remf">
+     <label class="w">Was<input name="t" required placeholder="z. B. Bremsflüssigkeit wechseln"></label>
+     <label>Fällig am<input name="d" type="date"></label>
+     <label>Fällig bei km<input name="km" type="number" min="0" inputmode="numeric"></label>
+     <div class="w"><button class="btn" type="submit">Erinnerung hinzufügen</button></div>
+    </form>
+    <div class="due" id="due"></div>
+   </div>
+  </div>
+ </div>
+<style>
+.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+.dg img{width:100%;max-height:220px;object-fit:contain;background:#fff;border-radius:8px;cursor:zoom-in;display:block}
+.tq{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto auto;gap:6px;align-items:center;margin-top:6px}
+.tq input[type=text]{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:var(--bg);min-height:44px}
+.tq label{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--mute);white-space:nowrap}
+.ren{color:var(--red);font-weight:600}
+dialog{border:0;border-radius:12px;padding:0;max-width:96vw;max-height:92vh;background:var(--card);color:var(--ink)}
+dialog img{max-width:96vw;max-height:84vh;display:block;background:#fff}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+.portal{margin-top:10px;padding:10px 12px;background:var(--soft);border-radius:8px;font-size:15px}
+@media(max-width:480px){.tq{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+ <div class="card" style="margin-top:18px" id="own">
+  <h3>Eigene Zeichnungen und Drehmomente</h3>
+  <p class="note" style="margin-top:4px">Speichere Seiten aus deinem Reparaturbuch oder dem Herstellerportal: Foto oder Screenshot hochladen, Drehmomente dazuschreiben. Die Bilder bleiben nur in diesem Browser.</p>
+  <form class="form" id="drf">
+   <label>Titel<input name="t" required placeholder="z. B. Bremse vorne"></label>
+   <label>Baugruppe<select name="g" id="drg"></select></label>
+   <label class="w">Bild<input name="img" type="file" accept="image/*" required></label>
+   <label class="w">Quelle<input name="q" placeholder="z. B. Reparaturbuch S. 112 oder Herstellerportal"></label>
+   <div class="w"><b style="font-size:14px">Anzugsdrehmomente</b><div id="tqs"></div><button class="btn ghost sm" type="button" id="tqadd" style="margin-top:6px">Zeile hinzufügen</button></div>
+   <label class="w">Notiz<textarea name="n" rows="2"></textarea></label>
+   <div class="w"><button class="btn" type="submit">Zeichnung speichern</button> <span id="drmsg" class="note"></span></div>
+  </form>
+  <div class="dg" id="dgl"></div>
+ </div>
+ <dialog id="dlg"><img id="dlgi" alt=""><div class="row" style="padding:0 12px 12px"><button class="btn" type="button" id="dlgc">Schließen</button></div></dialog>
+ <details>
+  <summary>Daten sichern oder wiederherstellen</summary>
+  <p class="note">Kopiere den Text und speichere ihn irgendwo, zum Beispiel in einer Notiz. Zum Wiederherstellen fügst du ihn hier ein und tippst auf „Laden“.</p>
+  <textarea class="io" id="io" aria-label="Gesicherte Daten"></textarea>
+  <div class="row"><button class="btn" type="button" id="cp">Kopieren</button><button class="btn ghost" type="button" id="ld">Laden</button><span id="iomsg" class="note" style="margin:0"></span></div>
+ </details>
+</section>
+
+</main>
+<div class="toast" id="toast" role="status"><span id="tmsg"></span><button type="button" id="undo">Rückgängig</button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dots=n=>'●'.repeat(n)+'<span style="opacity:.25">'+'●'.repeat(3-n)+'</span>';
+const lvl=['','Selbst machbar','Mit Erfahrung','Werkstatt'];
+
+const B=[
+['Kurbelwelle','Motor','Wandelt das Auf und Ab der Kolben über die Pleuel in eine Drehbewegung um, die das Auto antreibt.','Tiefes Klopfen aus dem Motorblock, meist Lagerschaden durch Ölmangel.',3],
+['Pleuel','Motor','Verbindet den Kolben mit der Kurbelwelle und überträgt die Kraft der Verbrennung.','Klopfendes Geräusch, das mit der Drehzahl schneller wird. Kann zum Motorschaden führen.',3],
+['Kolben & Kolbenringe','Motor','Der Kolben nimmt den Druck der Verbrennung auf. Die Ringe dichten den Brennraum ab und streifen Öl von der Zylinderwand.','Hoher Ölverbrauch, bläulicher Rauch, weniger Leistung durch Kompressionsverlust.',3],
+['Nockenwelle','Motor','Öffnet über ihre Nocken die Ventile im richtigen Takt. Beim Viertakter dreht sie halb so schnell wie die Kurbelwelle.','Klappern oder Tickern, Leistungsverlust, Fehlercode P0016 oder P0340.',3],
+['Ventile','Motor','Einlassventile lassen Luft bzw. Gemisch in den Zylinder, Auslassventile lassen das Abgas hinaus.','Leistungsverlust, unrunder Lauf, Tickern bei falschem Ventilspiel.',3],
+['Zahnriemen / Steuerkette','Motor','Verbinden Kurbel- und Nockenwelle, damit Kolben und Ventile genau zusammenpassen.','Kette: Rasseln beim Kaltstart. Riemen: reißt oft ohne Vorwarnung, bei vielen Motoren treffen dann Ventile auf Kolben. Wechsel streng nach Herstellerintervall.',3],
+['Zylinderkopfdichtung','Motor','Dichtet zwischen Motorblock und Zylinderkopf Brennraum, Öl- und Kühlkreislauf gegeneinander ab.','Kühlmittelverlust ohne sichtbares Leck, weißer Rauch, Öl im Kühlwasser, Überhitzung.',3],
+['Ölpumpe','Motor','Pumpt das Motoröl unter Druck zu Lagern, Nockenwelle und Turbolader.','Öldruckleuchte leuchtet. Sofort anhalten und Motor aus.',3],
+['Ölfilter','Motor','Filtert Abrieb und Schmutz aus dem Motoröl. Wird bei jedem Ölwechsel mitgetauscht.','Wird nicht direkt bemerkt, darum immer beim Ölwechsel wechseln.',2],
+['Luftfilter','Motor','Hält Staub aus der Ansaugluft fern.','Bei starker Verschmutzung etwas weniger Leistung und mehr Verbrauch.',1],
+['Zündkerze','Zündung','Erzeugt beim Benziner den Funken, der das Gemisch im Zylinder entzündet.','Ruckeln, Zündaussetzer, schlechter Start, Fehlercode P0300 bis P0308.',2],
+['Zündspule','Zündung','Wandelt die 12 V des Bordnetzes in die Hochspannung für die Zündkerze um.','Zündaussetzer auf einem Zylinder, Motorkontrollleuchte, oft blinkend.',2],
+['Glühkerze','Zündung','Heizt beim Diesel den Brennraum vor, damit der Motor kalt sicher anspringt.','Schlechter Kaltstart, Vorglühleuchte blinkt.',3],
+['Einspritzdüse (Injektor)','Kraftstoff','Spritzt den Kraftstoff genau dosiert in den Zylinder oder das Saugrohr.','Unrunder Lauf, Rauch, höherer Verbrauch, Zündaussetzer.',3],
+['Drosselklappe','Kraftstoff','Regelt beim Benziner, wie viel Luft der Motor ansaugt, also wie viel Gas du gibst.','Unruhiger oder schwankender Leerlauf, Absterben.',2],
+['Luftmassenmesser','Kraftstoff','Misst, wie viel Luft angesaugt wird, damit das Steuergerät die passende Kraftstoffmenge berechnet.','Leistungsverlust, Ruckeln, Fehlercode P0101 oder P0102.',2],
+['Turbolader','Kraftstoff','Das Abgas treibt eine Turbine an, die über einen Verdichter mehr Luft in den Motor drückt. Mehr Luft bedeutet mehr Leistung.','Pfeifen, Leistungsverlust, blauer Rauch, Fehlercode P0299.',3],
+['Wasserpumpe','Kühlung','Pumpt das Kühlmittel durch Motor und Kühler. Wird oft vom Zahnriemen angetrieben und dann mitgetauscht.','Kühlmittelverlust, Überhitzung, Geräusche.',3],
+['Thermostat','Kühlung','Öffnet den Weg zum Kühler erst, wenn der Motor warm ist, damit er schnell auf Betriebstemperatur kommt.','Hängt offen: Motor wird nicht warm, Heizung bleibt lau, P0128. Hängt zu: Überhitzung.',2],
+['Kühler','Kühlung','Gibt die Wärme des Kühlmittels an den Fahrtwind ab.','Überhitzung, Kühlmittelverlust, grünliche oder rosa Flecken unter dem Auto.',2],
+['Batterie','Elektrik','Liefert Strom zum Starten und versorgt die Elektrik bei stehendem Motor.','Anlasser dreht langsam, Klicken, Elektrik fällt aus. Im Winter häufiger.',1],
+['Lichtmaschine','Elektrik','Erzeugt bei laufendem Motor Strom und lädt die Batterie.','Batterieleuchte leuchtet während der Fahrt, Batterie wird leer, Fehlercode P0562.',2],
+['Anlasser','Elektrik','Elektromotor, der den Verbrennungsmotor beim Starten andreht.','Nur Klicken beim Starten, Motor dreht nicht oder es kreischt.',2],
+['Lambdasonde','Abgas','Misst den Restsauerstoff im Abgas. Damit regelt das Steuergerät das Gemisch.','Mehrverbrauch, Motorkontrollleuchte, Codes im Bereich P0130 bis P0167.',2],
+['Katalysator','Abgas','Wandelt giftige Abgasbestandteile in weniger schädliche Stoffe um.','Motorkontrollleuchte mit P0420, Leistungsverlust, Klappern im Auspuff.',3],
+['Dieselpartikelfilter','Abgas','Sammelt Ruß aus dem Dieselabgas und brennt ihn bei längeren Fahrten frei (Regeneration).','DPF-Leuchte, Notlauf. Viele Kurzstrecken verhindern die Regeneration.',3],
+['AGR-Ventil','Abgas','Leitet einen Teil des Abgases zurück in den Ansaugtrakt, um Stickoxide zu senken.','Verkokt: Leistungsverlust, Ruckeln, Fehlercode P0401.',3],
+['Kupplung','Antrieb','Trennt beim Schaltgetriebe den Motor vom Getriebe, damit du schalten und anfahren kannst.','Rutscht: Drehzahl steigt, Auto beschleunigt kaum. Kupplungspunkt sehr weit oben.',3],
+['Zweimassenschwungrad','Antrieb','Dämpft die Drehschwingungen des Motors, bevor sie ins Getriebe gelangen.','Klappern oder Rasseln im Leerlauf, Vibrationen beim Anfahren.',3],
+['Differenzial','Antrieb','Lässt das linke und rechte Rad in Kurven unterschiedlich schnell drehen.','Heulen oder Brummen, das von der Geschwindigkeit abhängt.',3],
+['Antriebswelle','Antrieb','Überträgt die Kraft vom Getriebe zu den Rädern. Die Gelenke erlauben Lenken und Einfedern.','Knacken bei vollem Lenkeinschlag: Gelenk verschlissen, oft durch eine gerissene Manschette.',3],
+['Stoßdämpfer','Fahrwerk','Bremst das Nachschwingen der Federn, damit die Räder Bodenkontakt halten.','Auto schaukelt nach, längerer Bremsweg, ungleich abgefahrene Reifen.',3],
+['Fahrwerksfeder','Fahrwerk','Trägt das Gewicht des Autos und federt Unebenheiten ab.','Gebrochen: Klappern, Auto steht schief.',3],
+['Querlenker','Fahrwerk','Führt das Rad und verbindet es mit der Karosserie.','Poltern über Unebenheiten, ungenaue Lenkung, ungleicher Reifenverschleiß.',3],
+['Koppelstange','Fahrwerk','Verbindet den Stabilisator mit dem Fahrwerk und reduziert die Seitenneigung in Kurven.','Klappern über Unebenheiten, meist bei langsamer Fahrt.',3],
+['Spurstange','Lenkung','Überträgt die Bewegung der Lenkung auf die Räder.','Spiel in der Lenkung, Auto läuft nicht geradeaus, Reifen innen oder außen abgefahren.',3],
+['Radlager','Fahrwerk','Lässt das Rad leicht drehen und trägt dabei das Gewicht.','Brummen, das mit der Geschwindigkeit lauter wird und sich in Kurven verändert.',3],
+['Bremsbelag','Bremse','Wird beim Bremsen gegen die Bremsscheibe gedrückt und erzeugt die Reibung.','Quietschen oder Schleifen, Verschleißanzeige leuchtet.',3],
+['Bremsscheibe','Bremse','Dreht sich mit dem Rad, die Beläge bremsen sie ab.','Rubbeln oder Vibrieren im Lenkrad beim Bremsen, Rand an der Scheibe.',3],
+['Bremssattel','Bremse','Drückt die Beläge mit Hydraulikdruck gegen die Scheibe.','Auto zieht beim Bremsen zur Seite, ein Rad wird sehr heiß.',3],
+['Bremsflüssigkeit','Bremse','Überträgt die Kraft vom Bremspedal zu den Bremssätteln. Sie zieht mit der Zeit Wasser, dadurch sinkt ihr Siedepunkt.','Weiches Pedal, Bremswarnleuchte bei zu niedrigem Stand.',3],
+['Reifen','Fahrwerk','Einzige Verbindung zur Straße. Gesetzliches Mindestprofil in Deutschland: 1,6 mm.','Wenig Profil, Risse, Beulen, ungleichmäßiger Verschleiß.',1]
+];
+const C=[
+['P0016','Kurbelwelle und Nockenwelle passen nicht zusammen (Bank 1, Sensor A)','Gelängte Steuerkette, übersprungener Zahnriemen, Nockenwellenversteller, Sensor'],
+['P0101','Luftmassenmesser: Wert unplausibel','Verschmutzter Luftmassenmesser, Falschluft durch undichten Schlauch'],
+['P0102','Luftmassenmesser: Signal zu niedrig','Stecker, Kabel oder Luftmassenmesser defekt'],
+['P0113','Ansauglufttemperatur-Sensor: Signal zu hoch','Sensor oder Stecker defekt, Kabelbruch'],
+['P0128','Kühlmitteltemperatur bleibt unter Thermostat-Regeltemperatur','Thermostat hängt offen, Temperatursensor'],
+['P0135','Heizung der Lambdasonde gestört (Bank 1, Sensor 1)','Lambdasonde, Sicherung, Kabel'],
+['P0171','Gemisch zu mager (Bank 1)','Falschluft, verschmutzter Luftmassenmesser, zu wenig Kraftstoffdruck'],
+['P0172','Gemisch zu fett (Bank 1)','Luftmassenmesser, undichte Einspritzdüse, Lambdasonde'],
+['P0299','Ladedruck zu niedrig','Undichter Ladeluftschlauch, Turbolader, Ladedruckregelung'],
+['P0300','Zufällige oder mehrere Zündaussetzer','Zündkerzen, Zündspulen, Falschluft, Kraftstoffversorgung'],
+['P0301','Zündaussetzer Zylinder 1 (P0302 bis P0308 entsprechend Zylinder 2 bis 8)','Zündkerze oder Zündspule dieses Zylinders, Einspritzdüse, Kompression'],
+['P0335','Kurbelwellensensor A: Stromkreis gestört','Sensor, Stecker, Kabel'],
+['P0340','Nockenwellensensor A: Stromkreis gestört (Bank 1)','Sensor, Stecker, Kabel'],
+['P0401','Abgasrückführung: Durchfluss zu gering','Verkoktes AGR-Ventil oder verkokte Leitungen'],
+['P0420','Katalysator: Wirkungsgrad zu gering (Bank 1)','Gealterter Katalysator, Lambdasonde hinter dem Kat, Undichtigkeit im Auspuff'],
+['P0442','Tankentlüftung: kleines Leck','Tankdeckel schließt nicht dicht, rissiger Schlauch'],
+['P0455','Tankentlüftung: großes Leck','Tankdeckel offen oder fehlt, abgerutschter Schlauch'],
+['P0500','Geschwindigkeitssensor gestört','Sensor, Kabel, Raddrehzahlsignal'],
+['P0505','Leerlaufregelung gestört','Verschmutzte Drosselklappe, Leerlaufsteller, Falschluft'],
+['P0562','Bordspannung zu niedrig','Schwache Batterie, Lichtmaschine lädt nicht, Massekabel'],
+['P0700','Getriebesteuerung meldet einen Fehler','Den genauen Fehler im Getriebesteuergerät auslesen'],
+['U0100','Keine Kommunikation mit dem Motorsteuergerät','Stromversorgung des Steuergeräts, CAN-Bus-Leitung, Stecker']
+];
+const L=[
+['Öldruck','rot','Kanne mit Tropfen','Zu wenig Öldruck. Sofort sicher anhalten, Motor aus, Ölstand prüfen. Nicht weiterfahren, sonst droht ein Motorschaden.'],
+['Kühlmitteltemperatur','rot','Thermometer in Wellen','Motor überhitzt. Anhalten, Motor aus und abkühlen lassen. Den Kühlerdeckel nie bei heißem Motor öffnen.'],
+['Ladekontrolle','rot','Batterie','Die Batterie wird nicht geladen, meist Lichtmaschine oder Keilrippenriemen. Du fährst nur noch auf Batterie, also direkt in die Werkstatt.'],
+['Bremse','rot','Kreis mit Ausrufezeichen','Handbremse angezogen oder Bremsflüssigkeit zu niedrig. Leuchtet sie bei gelöster Handbremse, nicht weiterfahren.'],
+['Airbag','rot oder gelb','Person mit Kreis','Das Airbagsystem ist gestört und löst im Ernstfall eventuell nicht aus. Bald prüfen lassen.'],
+['Motorkontrollleuchte','gelb','Motorblock','Das Steuergerät hat einen Fehler gespeichert. Fehlerspeicher auslesen. Blinkt sie, gibt es starke Zündaussetzer: Gas wegnehmen, sanft weiterfahren oder anhalten, sonst kann der Katalysator Schaden nehmen.'],
+['ABS','gelb','Schriftzug ABS','Die normale Bremse funktioniert weiter, das Antiblockiersystem aber nicht. Vorsichtig fahren und prüfen lassen.'],
+['Reifendruck','gelb','Reifenquerschnitt mit Ausrufezeichen','Ein Reifen hat zu wenig Druck. Alle Reifen prüfen, auch auf Beschädigungen.'],
+['Vorglühen (Diesel)','gelb','Spirale','Leuchtet beim Starten kurz: normal, warten bis sie ausgeht. Blinkt sie während der Fahrt: Fehler im Motorsystem.'],
+['Dieselpartikelfilter','gelb','Kasten mit Punkten','Der Filter ist voll und muss regenerieren. Was zu tun ist, steht im Bordbuch, oft eine längere Fahrt mit gleichmäßiger Drehzahl.'],
+['Fernlicht','blau','Scheinwerfer mit geraden Strahlen','Nur ein Hinweis: Das Fernlicht ist an.'],
+['Blinker','grün','Pfeile','Nur ein Hinweis. Blinkt er doppelt so schnell, ist meist eine Blinkerbirne defekt.']
+];
+const W=[
+['Motoröl und Ölfilter','Öl schmiert, kühlt und reinigt. Altes Öl schützt schlechter.','Nach Serviceplan, oft nach Kilometern oder spätestens nach einer festen Zeit. Den Ölstand zwischendurch selbst prüfen.',2],
+['Ölstand prüfen','Zu wenig Öl kann den Motor zerstören.','Regelmäßig, zum Beispiel vor längeren Fahrten. Auto eben, Motor ein paar Minuten aus.',1],
+['Bremsflüssigkeit','Nimmt mit der Zeit Wasser auf, der Siedepunkt sinkt.','Bei vielen Herstellern alle 2 Jahre, Serviceheft prüfen.',3],
+['Zahnriemen (und meist Wasserpumpe)','Reißt er, droht bei vielen Motoren ein schwerer Motorschaden.','Nach Kilometern oder Jahren laut Hersteller, je nachdem, was zuerst kommt.',3],
+['Zündkerzen (Benziner)','Abgenutzte Kerzen zünden schlechter.','Nach Serviceplan.',2],
+['Luftfilter','Saubere Luft für den Motor.','Nach Serviceplan, bei viel Staub öfter.',1],
+['Innenraumfilter','Filtert Pollen und Staub aus der Luft im Innenraum.','Oft jährlich, Serviceheft prüfen.',1],
+['Kühlmittel / Frostschutz','Schützt vor Einfrieren, Überhitzung und Korrosion.','Stand regelmäßig prüfen, Frostschutz vor dem Winter.',1],
+['Reifen','Profil, Druck und Alter entscheiden über die Haftung.','Druck regelmäßig prüfen. Faustregel für Winterreifen: von Oktober bis Ostern.',1],
+['Wischerblätter','Schlieren mindern die Sicht.','Wenn sie schmieren oder rattern.',1],
+['Batterie','Schwache Batterien fallen im Winter oft aus.','Vor dem Winter prüfen lassen, besonders bei älteren Batterien.',1],
+['Hauptuntersuchung (TÜV)','Gesetzliche Prüfung der Verkehrssicherheit.','Bei Pkw in Deutschland alle 2 Jahre, beim Neuwagen erstmals nach 3 Jahren.',3]
+];
+
+/* Zeichnungen (schematisch), viewBox 0 0 160 100 */
+const boot='<path d="M6 34h10l4 6 4-6 4 6 4-6 4 6 4-6h4v32h-4l-4-6-4 6-4-6-4 6-4-6-4 6H6z"/>';
+const IMG={
+'Kurbelwelle':'<rect x="2" y="40" width="8" height="20"/><path d="M10 50h16V26h20v24h20v24h20V50h20V26h20v24h24"/><rect x="150" y="30" width="8" height="40"/><circle class="a" cx="36" cy="26" r="4"/><circle class="a" cx="76" cy="74" r="4"/><circle class="a" cx="116" cy="26" r="4"/>',
+'Pleuel':'<circle cx="80" cy="18" r="9"/><circle cx="80" cy="76" r="17"/><circle class="a" cx="80" cy="76" r="7"/><path d="M74 26 66 60M86 26 94 60"/><path d="M58 76h-6M102 76h6"/>',
+'Kolben & Kolbenringe':'<path d="M48 18h64v66H48z"/><path class="r" d="M48 28h64M48 35h64"/><path d="M48 42h64"/><circle cx="80" cy="64" r="9"/>',
+'Nockenwelle':'<path d="M4 50h152"/><ellipse cx="32" cy="44" rx="10" ry="16"/><ellipse cx="64" cy="56" rx="10" ry="16"/><ellipse cx="96" cy="44" rx="10" ry="16"/><ellipse cx="128" cy="56" rx="10" ry="16"/><circle class="a" cx="32" cy="31" r="3"/><circle class="a" cx="64" cy="69" r="3"/><circle class="a" cx="96" cy="31" r="3"/><circle class="a" cx="128" cy="69" r="3"/>',
+'Ventile':'<path d="M50 4v66M38 70h24l8 10H30z"/><path class="r" d="M42 14l16 5-16 5 16 5-16 5 16 5"/><path d="M110 4v66M98 70h24l8 10h-40z"/><path class="r" d="M102 14l16 5-16 5 16 5-16 5 16 5"/>',
+'Zahnriemen / Steuerkette':'<circle cx="44" cy="24" r="16"/><circle cx="116" cy="24" r="16"/><circle cx="80" cy="80" r="12"/><path stroke-dasharray="5 4" d="M44 8h72M132 24 92 80M28 24l40 56"/><circle class="a" cx="80" cy="44" r="6"/>',
+'Zylinderkopfdichtung':'<rect x="6" y="22" width="148" height="56" rx="6"/><circle cx="32" cy="50" r="13"/><circle cx="64" cy="50" r="13"/><circle cx="96" cy="50" r="13"/><circle cx="128" cy="50" r="13"/><circle class="f" cx="16" cy="30" r="2.5"/><circle class="f" cx="48" cy="30" r="2.5"/><circle class="f" cx="80" cy="70" r="2.5"/><circle class="f" cx="112" cy="30" r="2.5"/><circle class="f" cx="144" cy="70" r="2.5"/>',
+'Ölpumpe':'<circle cx="60" cy="50" r="24" stroke-dasharray="5 4"/><circle cx="60" cy="50" r="18"/><circle cx="102" cy="50" r="24" stroke-dasharray="5 4"/><circle cx="102" cy="50" r="18"/><circle class="a" cx="60" cy="50" r="4"/><circle class="a" cx="102" cy="50" r="4"/>',
+'Ölfilter':'<rect x="50" y="20" width="60" height="70" rx="8"/><path d="M50 32h60M62 42v38M74 42v38M86 42v38M98 42v38"/><rect class="a" x="58" y="10" width="44" height="8" rx="2"/>',
+'Luftfilter':'<rect x="14" y="22" width="132" height="56" rx="4"/><path d="M22 70 30 30l8 40 8-40 8 40 8-40 8 40 8-40 8 40 8-40 8 40 8-40 8 40 8-40 8 40"/>',
+'Zündkerze':'<path d="M6 50h14"/><path d="M20 42h46l6 4v8l-6 4H20z"/><path d="M32 42v16M44 42v16"/><path d="M72 36h22v28H72z"/><path d="M94 44h34v12H94z"/><path d="M102 44v12M110 44v12M118 44v12"/><path d="M128 50h8v-8h8"/><circle class="a" cx="146" cy="50" r="4"/>',
+'Zündspule':'<rect x="60" y="6" width="40" height="22" rx="3"/><path d="M70 28h20v54H70z"/><path d="M72 82h16l-2 12h-12z"/><rect class="a" x="96" y="12" width="14" height="10"/>',
+'Glühkerze':'<path d="M8 50h22"/><path d="M30 38h26v24H30z"/><path d="M56 44h60v12H56z"/><path d="M116 48h22"/><rect class="a" x="136" y="44" width="16" height="12" rx="3"/>',
+'Einspritzdüse (Injektor)':'<rect x="56" y="6" width="44" height="18" rx="3"/><path d="M66 24h24v40l-6 12H72l-6-12z"/><path d="M78 76v6"/><path class="r" d="M78 84 64 98M78 84v14M78 84l14 14"/>',
+'Drosselklappe':'<circle cx="80" cy="50" r="42"/><circle cx="80" cy="50" r="34"/><path class="r" d="M58 70 102 30"/><circle class="f" cx="80" cy="50" r="4"/>',
+'Luftmassenmesser':'<path d="M8 36h144M8 64h144M8 36v28M152 36v28"/><rect x="68" y="12" width="24" height="24"/><path class="r" d="M80 36v18"/><path d="M24 50h22M40 44l6 6-6 6M114 50h22M130 44l6 6-6 6"/>',
+'Turbolader':'<circle cx="48" cy="54" r="28"/><circle cx="48" cy="54" r="10"/><path d="M48 26H18v14"/><circle cx="112" cy="54" r="28"/><circle class="a" cx="112" cy="54" r="10"/><path d="M112 26h30v14M76 54h8"/>',
+'Wasserpumpe':'<circle cx="80" cy="50" r="40"/><path d="M80 40C76 30 70 24 64 16M90 50c10-4 16-10 24-16M80 60c4 10 10 16 16 24M70 50c-10 4-16 10-24 16"/><circle class="a" cx="80" cy="50" r="8"/>',
+'Thermostat':'<ellipse cx="80" cy="28" rx="46" ry="9"/><path d="M68 28v32h24V28"/><path class="r" d="M70 60l20 5-20 5 20 5"/><rect class="a" x="74" y="80" width="12" height="14" rx="3"/>',
+'Kühler':'<rect x="18" y="10" width="14" height="80" rx="3"/><rect x="128" y="10" width="14" height="80" rx="3"/><path d="M32 18h96M32 82h96M44 18v64M56 18v64M68 18v64M80 18v64M92 18v64M104 18v64M116 18v64"/><path class="r" d="M142 20h14M4 80h14"/>',
+'Batterie':'<rect x="22" y="28" width="116" height="60" rx="4"/><rect x="38" y="18" width="18" height="10"/><rect x="104" y="18" width="18" height="10"/><path class="r" d="M40 52h14M47 45v14M106 52h14"/>',
+'Lichtmaschine':'<circle cx="92" cy="50" r="38"/><path d="M72 22v56M82 14v72M92 12v76M102 14v72M112 22v56"/><rect class="a" x="16" y="38" width="16" height="24" rx="2"/><path d="M32 50h22"/>',
+'Anlasser':'<rect x="26" y="46" width="84" height="38" rx="6"/><rect x="36" y="12" width="64" height="28" rx="5"/><path d="M110 65h22"/><circle class="a" cx="140" cy="65" r="10"/>',
+'Lambdasonde':'<path d="M4 30c20 0 24 20 44 20"/><rect x="48" y="38" width="24" height="24"/><path d="M72 42h18v16H72z"/><path d="M90 44h44v12H90z"/><path class="r" d="M102 44v12M114 44v12M126 44v12"/>',
+'Katalysator':'<path d="M4 50h28M128 50h28"/><path d="M32 40l14-12h68l14 12v20l-14 12H46L32 60z"/><path class="r" d="M58 34v32M70 34v32M82 34v32M94 34v32M106 34v32"/>',
+'Dieselpartikelfilter':'<path d="M4 50h28M128 50h28"/><path d="M32 40l14-12h68l14 12v20l-14 12H46L32 60z"/><g class="f"><circle cx="58" cy="40" r="3"/><circle cx="74" cy="40" r="3"/><circle cx="90" cy="40" r="3"/><circle cx="106" cy="40" r="3"/><circle cx="66" cy="52" r="3"/><circle cx="82" cy="52" r="3"/><circle cx="98" cy="52" r="3"/><circle cx="58" cy="62" r="3"/><circle cx="74" cy="62" r="3"/><circle cx="90" cy="62" r="3"/><circle cx="106" cy="62" r="3"/></g>',
+'AGR-Ventil':'<path d="M6 60h148M6 84h148M70 60V38M90 60V38"/><rect x="54" y="10" width="52" height="28" rx="4"/><path class="r" d="M68 68h24"/><path d="M20 72h20M34 66l6 6-6 6"/>',
+'Kupplung':'<circle cx="80" cy="50" r="44"/><circle class="r" cx="80" cy="50" r="36"/><circle cx="80" cy="50" r="12"/><circle class="a" cx="80" cy="50" r="5"/><rect x="74" y="20" width="12" height="9"/><rect x="74" y="71" width="12" height="9"/><rect x="50" y="44" width="9" height="12"/><rect x="101" y="44" width="9" height="12"/>',
+'Zweimassenschwungrad':'<circle cx="80" cy="50" r="46" stroke-dasharray="3 3"/><circle cx="80" cy="50" r="40"/><path class="r" d="M50 38a32 32 0 0 1 60 0M50 62a32 32 0 0 0 60 0"/><circle cx="80" cy="50" r="12"/>',
+'Differenzial':'<circle cx="74" cy="50" r="38" stroke-dasharray="4 3"/><circle cx="74" cy="50" r="30"/><path d="M4 50h40M104 50h52"/><path class="r" d="M60 36h28v28H60z"/><path d="M74 4v8"/>',
+'Antriebswelle':boot+'<path d="M44 50h72"/><g transform="translate(160 0) scale(-1 1)">'+boot+'</g>',
+'Stoßdämpfer':'<circle cx="80" cy="10" r="6"/><path d="M80 16v24"/><rect x="68" y="40" width="24" height="46" rx="3"/><rect class="a" x="64" y="38" width="32" height="5"/><circle cx="80" cy="92" r="6"/>',
+'Fahrwerksfeder':'<path d="M52 12h56M52 88h56"/><path class="r" d="M52 12l56 10-56 10 56 10-56 10 56 10-56 10 56 10-56 6"/>',
+'Querlenker':'<path d="M22 28 130 50 22 74"/><circle cx="22" cy="28" r="9"/><circle cx="22" cy="74" r="9"/><circle class="a" cx="136" cy="50" r="10"/>',
+'Koppelstange':'<path d="M36 50h88"/><circle class="a" cx="26" cy="50" r="10"/><circle class="a" cx="134" cy="50" r="10"/><path d="M26 40V16M134 60v24"/>',
+'Spurstange':'<path d="M6 50h102"/><path d="M88 44v12M95 44v12M102 44v12"/><rect x="108" y="40" width="22" height="20" rx="4"/><circle class="a" cx="142" cy="50" r="9"/>',
+'Radlager':'<circle cx="80" cy="50" r="44"/><circle cx="80" cy="50" r="19"/><g class="a"><circle cx="111" cy="50" r="6"/><circle cx="102" cy="72" r="6"/><circle cx="80" cy="81" r="6"/><circle cx="58" cy="72" r="6"/><circle cx="49" cy="50" r="6"/><circle cx="58" cy="28" r="6"/><circle cx="80" cy="19" r="6"/><circle cx="102" cy="28" r="6"/></g>',
+'Bremsbelag':'<path d="M18 28h124v14H18z"/><path class="a" d="M28 42h104v22a10 10 0 0 1-10 10H38a10 10 0 0 1-10-10z"/>',
+'Bremsscheibe':'<circle cx="80" cy="50" r="46"/><circle cx="80" cy="50" r="18"/><g class="f"><circle cx="80" cy="39" r="2.5"/><circle cx="90.5" cy="46.6" r="2.5"/><circle cx="86.5" cy="58.9" r="2.5"/><circle cx="73.5" cy="58.9" r="2.5"/><circle cx="69.5" cy="46.6" r="2.5"/></g><g class="r"><circle cx="80" cy="18" r="2"/><circle cx="112" cy="50" r="2"/><circle cx="80" cy="82" r="2"/><circle cx="48" cy="50" r="2"/><circle cx="103" cy="27" r="2"/><circle cx="57" cy="73" r="2"/></g>',
+'Bremssattel':'<path d="M14 98a66 66 0 0 1 132 0"/><path d="M38 98a42 42 0 0 1 84 0"/><path class="a" d="M48 12h64l12 32H36z"/>',
+'Bremsflüssigkeit':'<rect class="a" x="52" y="52" width="56" height="32" rx="6" opacity=".35"/><rect x="50" y="24" width="60" height="64" rx="8"/><rect x="62" y="10" width="36" height="14" rx="3"/><path d="M58 42h10M58 70h10"/><text class="t" x="72" y="46">MAX</text><text class="t" x="72" y="74">MIN</text>',
+'Reifen':'<circle cx="80" cy="50" r="46"/><circle class="r" cx="80" cy="50" r="40" stroke-dasharray="4 6"/><circle cx="80" cy="50" r="32"/><circle cx="80" cy="50" r="16"/>'
+};
+const ill=(n,c='ill',vb='0 0 160 100')=>IMG[n]?`<svg class="${c}" viewBox="${vb}" aria-hidden="true">${IMG[n]}</svg>`:'';
+const SYM={
+'Öldruck':'<path d="M8 36h28l16-10v4L40 44H12z"/><path d="M22 36v-6h8v6M36 36l8-8"/><path class="f" d="M54 40c-3 6-3 9 0 9s3-3 0-9z"/>',
+'Kühlmitteltemperatur':'<path d="M32 6v28"/><circle cx="32" cy="40" r="7"/><path d="M36 12h6M36 20h6M36 28h6"/><path d="M6 54c6-4 10 4 16 0s10 4 16 0 10 4 16 0"/>',
+'Ladekontrolle':'<rect x="8" y="20" width="48" height="32" rx="2"/><path d="M16 14h8v6M40 14h8v6M16 34h8M44 30v8M40 34h8"/>',
+'Bremse':'<circle cx="32" cy="32" r="16"/><path d="M12 18a24 24 0 0 0 0 28M52 18a24 24 0 0 1 0 28M32 23v11"/><circle class="f" cx="32" cy="40" r="2.5"/>',
+'Airbag':'<circle cx="18" cy="12" r="5"/><path d="M18 20l-2 16h12l6 16M16 36l-6 16"/><circle cx="44" cy="30" r="12"/>',
+'Motorkontrollleuchte':'<path d="M8 26h6v-6h22v6h8l6 6h4v-6h4v20h-4v-6h-4l-6 10H22l-6-6H8z"/>',
+'ABS':'<circle cx="32" cy="32" r="18"/><path d="M8 18a28 28 0 0 0 0 28M56 18a28 28 0 0 1 0 28"/><text class="t" x="32" y="37" text-anchor="middle">ABS</text>',
+'Reifendruck':'<path d="M14 48c-6-10-6-22 0-32M50 48c6-10 6-22 0-32M14 48h36M18 54h4M28 54h8M42 54h4M32 22v14"/><circle class="f" cx="32" cy="42" r="2.5"/>',
+'Vorglühen (Diesel)':'<path d="M6 32c4-12 8-12 10 0s6 12 10 0 6-12 10 0 6 12 10 0 6-12 10 0"/>',
+'Dieselpartikelfilter':'<rect x="12" y="18" width="40" height="28"/><path d="M4 32h8M52 32h8"/><g class="f"><circle cx="22" cy="26" r="2.5"/><circle cx="32" cy="26" r="2.5"/><circle cx="42" cy="26" r="2.5"/><circle cx="27" cy="38" r="2.5"/><circle cx="37" cy="38" r="2.5"/></g>',
+'Fernlicht':'<path d="M28 14c-14 0-14 36 0 36 6 0 6-36 0-36z"/><path d="M38 18h20M38 27h20M38 36h20M38 45h20"/>',
+'Blinker':'<path class="f" d="M26 18 8 32l18 14zM38 18l18 14-18 14z"/>'
+};
+const WI={'Motoröl und Ölfilter':'Ölfilter','Bremsflüssigkeit':'Bremsflüssigkeit','Zahnriemen (und meist Wasserpumpe)':'Zahnriemen / Steuerkette','Zündkerzen (Benziner)':'Zündkerze','Luftfilter':'Luftfilter','Innenraumfilter':'Luftfilter','Kühlmittel / Frostschutz':'Kühler','Reifen':'Reifen','Batterie':'Batterie'};
+IMG['_peil']='<path d="M20 50h110"/><path class="a" d="M130 44h20v12h-20z"/><path class="r" d="M40 44v12M60 44v12"/>';
+IMG['_wisch']='<path d="M30 86 130 20"/><path class="a" d="M100 26l40-6-4 10-40 6z"/><circle class="f" cx="30" cy="86" r="6"/>';
+IMG['_hu']='<circle cx="80" cy="50" r="40"/><text class="t" x="80" y="60" text-anchor="middle" style="font-size:30px">HU</text>';
+Object.assign(WI,{'Ölstand prüfen':'_peil','Wischerblätter':'_wisch','Hauptuntersuchung (TÜV)':'_hu'});
+
+/* Tabs + routing */
+const T=[['bauteile','Bauteile'],['explosion','Explosionszeichnungen'],['fehlercodes','Fehlercodes'],['leuchten','Kontrollleuchten'],['wartung','Wartung'],['portale','Werkstattinfos'],['mein-auto','Mein Auto']];
+$('#tabs').innerHTML=T.map(([k,n])=>`<a href="#${k}" data-k="${k}">${n}</a>`).join('');
+function show(k){
+ if(!document.getElementById('v-'+k))k='bauteile';
+ document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+k));
+ document.querySelectorAll('#tabs a').forEach(a=>{if(a.dataset.k===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+}
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* Bauteile */
+const groups=['Alle',...new Set(B.map(b=>b[1]))];let gsel='Alle';
+const bcard=b=>`<article class="card" id="b-${esc(b[0])}"><div class="fig">${ill(b[0])}</div><div class="grp">${esc(b[1])}</div><h3>${esc(b[0])}</h3><dl><dt>Was es macht</dt><dd>${esc(b[2])}</dd><dt>Wenn es defekt ist</dt><dd>${esc(b[3])}</dd></dl><div class="diy"><span class="dots">${dots(b[4])}</span>${lvl[b[4]]}</div></article>`;
+function rb(){
+ $('#bf').innerHTML=groups.map(g=>`<button type="button" aria-pressed="${g===gsel}" data-g="${esc(g)}">${esc(g)}</button>`).join('');
+ $('#bl').innerHTML=B.filter(b=>gsel==='Alle'||b[1]===gsel).map(bcard).join('');
+}
+$('#bf').addEventListener('click',e=>{const g=e.target.closest('button')?.dataset.g;if(g){gsel=g;rb()}});
+rb();
+function goPart(n){gsel='Alle';rb();location.hash='bauteile';show('bauteile');const el=document.getElementById('b-'+n);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),2200)}}
+$('#eng').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)goPart(g.dataset.go)});
+
+/* Codes */
+const crow=c=>`<tr><td><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td><td>${esc(c[2])}</td></tr>`;
+$('#ctb').innerHTML=C.map(crow).join('');
+const SYS={P:'Antrieb (Motor, Getriebe)',B:'Karosserie (Airbag, Komfort, Klima)',C:'Fahrwerk (ABS, ESP, Lenkung)',U:'Netzwerk / Kommunikation der Steuergeräte'};
+const TYP={'0':'generisch, bei allen Herstellern gleich','1':'herstellerspezifisch','2':'generisch','3':'gemischt, teils generisch, teils herstellerspezifisch'};
+const SUB={'0':'Kraftstoff, Luft und Abgasregelung','1':'Kraftstoff und Luft','2':'Kraftstoff und Luft (Einspritzung)','3':'Zündung und Zündaussetzer','4':'Abgasnachbehandlung','5':'Geschwindigkeit, Leerlauf, Zusatzeingänge','6':'Steuergerät und Ausgänge','7':'Getriebe','8':'Getriebe','9':'Getriebe / Steuergeräte','A':'Hybrid- und Elektroantrieb','B':'Hybrid- und Elektroantrieb','C':'Hybrid- und Elektroantrieb'};
+function decode(raw){
+ const c=raw.trim().toUpperCase();
+ if(!/^[PBCU][0-3][0-9A-F]{3}$/.test(c))return `<p>Ein OBD-Code besteht aus einem Buchstaben (P, B, C oder U) und vier Zeichen, zum Beispiel P0301.</p>`;
+ let m=C.find(x=>x[0]===c);
+ const cyl=c.match(/^P030([1-8])$/);
+ let h=`<ul class="parts"><li><b>System:</b> ${SYS[c[0]]}</li><li><b>Art:</b> ${TYP[c[1]]}</li>`;
+ if(c[0]==='P'&&SUB[c[2]])h+=`<li><b>Baugruppe:</b> ${SUB[c[2]]}</li>`;
+ h+='</ul>';
+ if(cyl)h=`<p style="margin:0 0 8px"><b>Zündaussetzer Zylinder ${cyl[1]}.</b> Häufige Ursachen: Zündkerze oder Zündspule dieses Zylinders, Einspritzdüse, Kompression.</p>`+h;
+ else if(m)h=`<p style="margin:0 0 8px"><b>${esc(m[1])}.</b> Häufige Ursachen: ${esc(m[2])}.</p>`+h;
+ else if(c[1]==='1')h+=`<p class="note">Herstellerspezifisch: Die genaue Bedeutung steht in den Unterlagen deines Herstellers.</p>`;
+ else h+=`<p class="note">Dieser Code ist nicht in der Liste. Die genaue Bedeutung findest du in einer OBD-App oder Code-Liste.</p>`;
+ return h;
+}
+$('#cform').addEventListener('submit',e=>{e.preventDefault();$('#cout').innerHTML=decode($('#cin').value)});
+
+/* Leuchten */
+const lc={rot:'#e1251b','rot oder gelb':'#e1251b',gelb:'#f0a400',blau:'#1f6fe0','grün':'#1f9d55'};
+const sym=l=>`<svg class="sym" viewBox="0 0 64 64" style="color:${lc[l[1]]};stroke:${lc[l[1]]}" aria-hidden="true">${SYM[l[0]]||''}</svg>`;
+$('#ll').innerHTML=L.map(l=>`<article class="card" id="l-${esc(l[0])}" style="border-top:6px solid ${lc[l[1]]}"><div class="lh">${sym(l)}<div><div class="grp">${esc(l[1])} · Symbol: ${esc(l[2])}</div><h3>${esc(l[0])}</h3></div></div><p style="margin:8px 0 0">${esc(l[3])}</p></article>`).join('');
+
+/* Wartung */
+$('#wtb').innerHTML=W.map(w=>`<tr><td>${WI[w[0]]?ill(WI[w[0]],'wi'):''} <b>${esc(w[0])}</b></td><td>${esc(w[1])}</td><td>${esc(w[2])}</td><td><span class="dots">${dots(w[3])}</span> ${lvl[w[3]]}</td></tr>`).join('');
+
+/* Suche */
+const norm=s=>String(s).toLowerCase();
+const quick=['Zündkerze','P0420','Öldruck','Zahnriemen','Bremsflüssigkeit','Thermostat'];
+$('#chips').innerHTML=quick.map(q=>`<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('');
+$('#chips').addEventListener('click',e=>{const q=e.target.closest('button')?.dataset.q;if(q){$('#q').value=q;search(q)}});
+function search(q){
+ q=q.trim();if(!q)return;
+ const n=norm(q);
+ const rb_=B.filter(b=>norm(b.join(' ')).includes(n));
+ const rc=C.filter(c=>norm(c.join(' ')).includes(n));
+ const rl=L.filter(l=>norm(l.join(' ')).includes(n));
+ const rw=W.filter(w=>norm(w.join(' ')).includes(n));
+ const rx_=typeof X!=='undefined'?X.filter(x=>norm(x.k+' '+x.p.join(' ')+' '+x.info).includes(n)):[];
+ const rp_=typeof P!=='undefined'?P.filter(p=>norm(p[0]+' '+p[2]).includes(n)):[];
+ const tot=rb_.length+rc.length+rl.length+rw.length+rx_.length+rp_.length;
+ $('#sh').textContent=`Ergebnisse für „${q}“`;
+ $('#sp').textContent=tot?`${tot} Treffer`:'Keine Treffer. Versuch einen anderen Begriff oder einen Fehlercode.';
+ let h='';
+ if(/^[PBCU][0-3][0-9A-F]{3}$/i.test(q))h+=`<div class="card" style="margin-bottom:14px"><h3>${esc(q.toUpperCase())}</h3>${decode(q)}</div>`;
+ if(rb_.length)h+=`<h3 style="font-size:26px;margin:8px 0">Bauteile</h3><div class="grid">${rb_.map(bcard).join('')}</div>`;
+ if(rc.length&&!/^[PBCU][0-3][0-9A-F]{3}$/i.test(q))h+=`<h3 style="font-size:26px;margin:20px 0 8px">Fehlercodes</h3><table class="stack"><thead><tr><th>Code</th><th>Bedeutung</th><th>Häufige Ursachen</th></tr></thead><tbody>${rc.map(crow).join('')}</tbody></table>`;
+ if(rl.length)h+=`<h3 style="font-size:26px;margin:20px 0 8px">Kontrollleuchten</h3><div class="grid">${rl.map(l=>`<article class="card" style="border-top:6px solid ${lc[l[1]]}"><div class="lh">${sym(l)}<div><div class="grp">${esc(l[1])}</div><h3>${esc(l[0])}</h3></div></div><p style="margin:8px 0 0">${esc(l[3])}</p></article>`).join('')}</div>`;
+ if(rw.length)h+=`<h3 style="font-size:26px;margin:20px 0 8px">Wartung</h3><table class="stack"><thead><tr><th>Was</th><th>Warum</th><th>Wann</th></tr></thead><tbody>${rw.map(w=>`<tr><td><b>${esc(w[0])}</b></td><td>${esc(w[1])}</td><td>${esc(w[2])}</td></tr>`).join('')}</tbody></table>`;
+ if(rx_.length)h+=`<h3 style="font-size:26px;margin:20px 0 8px">Explosionszeichnungen</h3><div class="flt">${rx_.map(x=>`<button type="button" data-gox="${X.indexOf(x)}">${esc(x.k)}</button>`).join('')}</div>`;
+ if(rp_.length)h+=`<h3 style="font-size:26px;margin:20px 0 8px">Werkstattinfos der Hersteller</h3><div class="pl">${rp_.map(p=>`<a href="${esc(p[1])}" target="_blank" rel="noopener noreferrer"><b>${esc(p[0])}</b><span>${esc(host(p[1]))}</span></a>`).join('')}</div>`;
+ $('#sres').innerHTML=h;
+ history.replaceState(null,'',location.pathname+location.search);
+ document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-suche'));
+ document.querySelectorAll('#tabs a').forEach(a=>a.removeAttribute('aria-current'));
+ $('#v-suche').scrollIntoView({behavior:'smooth'});
+}
+$('#sres').addEventListener('click',e=>{const i=e.target.closest('[data-gox]')?.dataset.gox;if(i!=null){xs=+i;rx();location.hash='explosion'}});
+$('#sform').addEventListener('submit',e=>{e.preventDefault();search($('#q').value)});
+
+/* Mein Auto: Speicher */
+const KEY='schrauberbuch.v1';
+let S={car:{},log:[],rem:[]};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const fd=s=>{if(!s)return'';const[y,m,d]=s.split('-');return `${d}.${m}.${y}`};
+const eur=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(n||0);
+const km=n=>n||n===0?new Intl.NumberFormat('de-DE').format(n)+' km':'';
+
+const cf=$('#carf');
+for(const el of cf.elements)if(el.name&&S.car[el.name]!=null)el.value=S.car[el.name];
+const carTitle=()=>{const t=[S.car.marke,S.car.modell].filter(Boolean).join(' ');$('#carh').textContent=t?`Mein Auto: ${t}`:'Mein Auto'};
+cf.addEventListener('input',e=>{if(e.target.name){S.car[e.target.name]=e.target.value;save();carTitle()}});
+carTitle();
+
+const lf=$('#logf');lf.elements.d.value=today();
+function lastKm(){return S.log.reduce((m,l)=>l.km>m?l.km:m,0)}
+function rlog(){
+ const L_=[...S.log].sort((a,b)=>(b.d||'').localeCompare(a.d||'')||(b.km||0)-(a.km||0));
+ $('#ltb').innerHTML=L_.length?L_.map(l=>`<tr><td>${esc(fd(l.d))}</td><td>${esc(km(l.km))}</td><td><b style="font-size:17px">${esc(l.a)}</b>${l.w?` · ${esc(l.w)}`:''}${l.n?`<br><span class="grp">${esc(l.n)}</span>`:''}</td><td>${l.k?esc(eur(l.k)):''}</td><td><button class="btn ghost sm" type="button" data-del="${esc(l.id)}">Löschen</button></td></tr>`).join(''):`<tr><td colspan="5" class="grp">Noch keine Einträge. Trag deine erste Arbeit ein, zum Beispiel den letzten Ölwechsel.</td></tr>`;
+ const lk=lastKm();$('#skm').textContent=lk?km(lk):'–';
+ $('#scnt').textContent=S.log.length;
+ $('#ssum').textContent=eur(S.log.reduce((s,l)=>s+(l.k||0),0));
+ rdue();
+}
+lf.addEventListener('submit',e=>{
+ e.preventDefault();const f=lf.elements;
+ S.log.push({id:Date.now().toString(36),d:f.d.value,km:f.km.value?+f.km.value:null,a:f.a.value.trim(),k:f.k.value?+f.k.value:0,w:f.w.value,n:f.n.value.trim()});
+ save();lf.reset();f.d.value=today();rlog();
+});
+let undoFn=null,tt;
+function toast(msg,fn){undoFn=fn;$('#tmsg').textContent=msg;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),6000)}
+$('#undo').addEventListener('click',()=>{if(undoFn)undoFn();undoFn=null;$('#toast').classList.remove('on')});
+$('#ltb').addEventListener('click',e=>{const id=e.target.closest('[data-del]')?.dataset.del;if(!id)return;const i=S.log.findIndex(l=>l.id===id);const it=S.log.splice(i,1)[0];save();rlog();toast('Eintrag gelöscht',()=>{S.log.push(it);save();rlog()})});
+
+const rf=$('#remf');
+function rdue(){
+ const lk=lastKm(),t=today();
+ $('#due').innerHTML=S.rem.length?S.rem.map(r=>{
+  const over=(r.d&&r.d<=t)||(r.km&&lk&&lk>=r.km);
+  const when=[r.d?`am ${fd(r.d)}`:'',r.km?`bei ${km(r.km)}`:''].filter(Boolean).join(' oder ');
+  return `<div class="${over?'over':''}"><span><b>${esc(r.t)}</b><br><span style="font-size:14px">${over?'Überfällig, ':'Fällig '}${esc(when)}</span></span><button class="btn ghost sm" type="button" data-rd="${esc(r.id)}" style="${over?'color:#fff;border-color:#fff':''}">Erledigt</button></div>`}).join(''):'<p class="grp" style="margin:0">Noch keine Erinnerungen.</p>';
+}
+rf.addEventListener('submit',e=>{e.preventDefault();const f=rf.elements;if(!f.d.value&&!f.km.value){f.d.focus();return}S.rem.push({id:Date.now().toString(36),t:f.t.value.trim(),d:f.d.value,km:f.km.value?+f.km.value:null});save();rf.reset();rdue()});
+$('#due').addEventListener('click',e=>{const id=e.target.closest('[data-rd]')?.dataset.rd;if(!id)return;const i=S.rem.findIndex(r=>r.id===id);const it=S.rem.splice(i,1)[0];save();rdue();toast('Erinnerung erledigt',()=>{S.rem.push(it);save();rdue()})});
+rlog();
+
+/* Sichern */
+document.querySelector('details').addEventListener('toggle',e=>{if(e.target.open)$('#io').value=full()});
+$('#cp').addEventListener('click',async()=>{$('#io').value=full();try{await navigator.clipboard.writeText($('#io').value);$('#iomsg').textContent='Kopiert.'}catch(e){$('#io').select();$('#iomsg').textContent='Text ist markiert, bitte selbst kopieren.'}});
+$('#ld').addEventListener('click',()=>{try{const d=JSON.parse($('#io').value);if(!d||typeof d!=='object'||!Array.isArray(d.log))throw 0;S={car:d.car||{},log:d.log,rem:d.rem||[]};save();for(const el of cf.elements)if(el.name)el.value=S.car[el.name]??'';carTitle();rlog();$('#iomsg').textContent='Daten geladen.'}catch(e){$('#iomsg').textContent='Das sieht nicht nach gesicherten Daten aus.'}});
+
+/* Motor-Animation: 720° = ein Arbeitsspiel */
+const R=30,Lr=95,cx=160,cy=250;
+const pis=$('#pis'),rod=$('#rod'),pin=$('#pin'),vin=$('#vin'),vex=$('#vex'),spark=$('#spark'),gas=$('#gas'),takt=$('#takt');
+const names=['Ansaugen','Verdichten','Arbeiten','Ausstoßen'];
+function pose(a){
+ const th=a*Math.PI/180;
+ const px=cx+R*Math.sin(th),py=cy-R*Math.cos(th);
+ const wy=py-Math.sqrt(Lr*Lr-(px-cx)**2);
+ const top=wy-22;
+ pis.setAttribute('transform',`translate(0 ${top})`);
+ rod.setAttribute('x1',cx);rod.setAttribute('y1',wy);rod.setAttribute('x2',px);rod.setAttribute('y2',py);
+ pin.setAttribute('cx',px);pin.setAttribute('cy',py);
+ const ph=Math.floor((a%720)/180),f=(a%180)/180;
+ vin.setAttribute('transform',`translate(0 ${ph===0?Math.sin(f*Math.PI)*12:0})`);
+ vex.setAttribute('transform',`translate(0 ${ph===3?Math.sin(f*Math.PI)*12:0})`);
+ spark.setAttribute('opacity',ph===2&&f<.12?1:0);
+ gas.setAttribute('height',ph===2?Math.max(0,top-47):0);
+ gas.setAttribute('opacity',ph===2?.45*(1-f):0);
+ takt.textContent=`${ph+1}. ${names[ph]}`;
+}
+let ang=0,last=0;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(t){if(last)ang=(ang+(t-last)*0.12)%720;last=t;pose(ang);requestAnimationFrame(tick)}
+if(still)pose(400);else requestAnimationFrame(tick);
+
+
+/* Explosionszeichnungen */
+const nb=(x,y,k)=>`<g class="n"><circle cx="${x}" cy="${y}" r="12"/><text x="${x}" y="${y+4.5}">${k}</text></g>`;
+const X=[
+{k:'Scheibenbremse vorne',vb:'0 0 640 330',
+svg:`<path class="cl" d="M8 165H632"/>
+<path d="M30 70 64 128M30 260l34-58"/><circle cx="70" cy="165" r="42"/><circle cx="70" cy="165" r="14"/><g class="f"><circle cx="70" cy="137" r="4"/><circle cx="96.6" cy="156.3" r="4"/><circle cx="86.5" cy="187.7" r="4"/><circle cx="53.5" cy="187.7" r="4"/><circle cx="43.4" cy="156.3" r="4"/></g>
+<circle cx="205" cy="165" r="80"/><circle cx="205" cy="165" r="34"/><circle cx="205" cy="165" r="13"/><g class="f"><circle cx="205" cy="143" r="4"/><circle cx="225.9" cy="158.2" r="4"/><circle cx="217.9" cy="182.8" r="4"/><circle cx="192.1" cy="182.8" r="4"/><circle cx="184.1" cy="158.2" r="4"/></g><circle class="r" cx="205" cy="165" r="58" stroke-dasharray="2 9"/>
+<path d="M300 108h-30M300 222h-30"/><rect x="262" y="101" width="10" height="14" rx="2"/><rect x="262" y="215" width="10" height="14" rx="2"/>
+<path d="M310 90h72v26h-44v98h44v26h-72z"/><circle cx="324" cy="108" r="6"/><circle cx="324" cy="222" r="6"/>
+<rect x="414" y="110" width="12" height="110" rx="3"/><rect class="a" x="426" y="117" width="10" height="96" rx="3"/><rect class="a" x="456" y="117" width="10" height="96" rx="3"/><rect x="466" y="110" width="12" height="110" rx="3"/>
+<path d="M506 96h92v138h-92z"/><circle class="r" cx="534" cy="165" r="22"/><circle cx="534" cy="165" r="12"/><path d="M598 112h28M598 218h28"/><rect x="612" y="106" width="16" height="12" rx="3"/><rect x="612" y="212" width="16" height="12" rx="3"/><path d="M584 96V76"/><rect x="578" y="66" width="12" height="10"/><path d="M548 96c0-34 30-52 70-60"/>
+${nb(70,103,1)}${nb(205,66,2)}${nb(266,84,3)}${nb(346,74,4)}${nb(446,94,5)}${nb(520,80,6)}${nb(620,250,7)}${nb(564,58,8)}${nb(620,22,9)}`,
+p:['Radnabe am Achsschenkel','Bremsscheibe','Befestigungsschrauben des Bremssattelträgers','Bremssattelträger','Bremsbeläge innen und außen, die Reibschicht zeigt zur Scheibe','Bremssattel mit Kolben','Führungsbolzen mit Schutzkappen','Entlüftungsventil','Bremsschlauch'],
+info:'Gezeigt ist ein Faustsattel mit einem Kolben, wie er bei vielen Pkw verbaut ist. Sportliche Modelle haben oft Festsättel mit mehreren Kolben, die anders aufgebaut sind. Manche Schrauben darf man laut Hersteller nur einmal verwenden.',
+warn:'Die Bremse ist sicherheitsrelevant. Arbeiten daran gehören in eine Fachwerkstatt.'},
+{k:'Federbein',vb:'0 0 400 520',
+svg:`<path class="cl" d="M200 6V514"/>
+<path d="M186 14h28v16h-28z"/>
+<rect x="140" y="50" width="120" height="24" rx="8"/><circle class="r" cx="200" cy="62" r="7"/><circle cx="150" cy="62" r="4"/><circle cx="250" cy="62" r="4"/>
+<path d="M140 116h120l-16 14H156z"/>
+<path d="M186 146h28l-6 8 6 8-6 8 6 8-6 8 6 8h-28l6-8-6-8 6-8-6-8 6-8z"/><rect class="a" x="190" y="150" width="20" height="16" rx="4"/>
+<path class="r" d="M150 222l100 12-100 12 100 12-100 12 100 12-100 12 100 12-100 12"/><path d="M150 222h20M230 330h20"/>
+<path d="M200 350v40"/><rect x="186" y="390" width="28" height="92" rx="4"/><path d="M150 404h100l-10 10h-80z"/><path d="M176 482h48v30h-48z"/><circle cx="190" cy="497" r="4"/><circle cx="210" cy="497" r="4"/>
+${nb(240,22,1)}${nb(290,62,2)}${nb(290,123,3)}${nb(250,170,4)}${nb(290,276,5)}${nb(250,440,6)}${nb(250,497,7)}`,
+p:['Mutter der Kolbenstange','Domlager (Stützlager)','Oberer Federteller','Faltenbalg mit Anschlagpuffer','Schraubenfeder','Stoßdämpfer mit unterem Federteller','Befestigung am Achsschenkel'],
+info:'Gezeigt ist ein McPherson-Federbein, die häufigste Bauart an der Vorderachse. Stoßdämpfer tauscht man achsweise, also links und rechts gleichzeitig.',
+warn:'Die Feder steht unter sehr hoher Spannung. Ohne passenden Federspanner kann sie beim Zerlegen herausschnellen und schwer verletzen. Das ist eine Werkstattarbeit.'},
+{k:'Ölwechsel',vb:'0 0 640 330',
+svg:`<path class="cl" d="M160 150V318M500 24V318"/>
+<path d="M40 50h240l-20 110H60z"/><path d="M60 50v-14h200v14"/><circle cx="160" cy="160" r="6"/>
+<ellipse class="r" cx="160" cy="214" rx="18" ry="6"/>
+<path d="M146 246h28v14h-28z"/><path d="M152 260h16v38h-16z"/><path d="M152 270h16M152 280h16M152 290h16"/>
+<path d="M466 40h68v20l-8 14h-52l-8-14z"/><path d="M490 40v-14h20v14"/>
+<ellipse class="r" cx="500" cy="98" rx="36" ry="6"/>
+<rect x="472" y="122" width="56" height="84" rx="6"/><path class="r" d="M480 132v64M490 132v64M500 132v64M510 132v64M520 132v64"/>
+<path d="M454 228h92v70a10 10 0 0 1-10 10h-72a10 10 0 0 1-10-10z"/><path d="M454 248h92"/>
+${nb(300,100,1)}${nb(200,214,2)}${nb(200,272,3)}${nb(560,50,4)}${nb(560,98,5)}${nb(560,164,6)}${nb(570,268,7)}`,
+p:['Ölwanne','Dichtring der Ablassschraube, in der Regel bei jedem Wechsel neu','Ölablassschraube','Deckel des Filtergehäuses','O-Ring, liegt meist der neuen Patrone bei','Ölfilterpatrone','Filtergehäuse am Motor'],
+info:'Gezeigt ist ein Filtergehäuse mit Patrone. Viele Motoren haben stattdessen einen Anschraubfilter, der als Ganzes gewechselt wird. Ölsorte, Menge und Drehmoment der Ablassschraube stehen im Bordbuch bzw. in den Herstellerunterlagen.',
+warn:'Das Auto immer auf Unterstellböcke oder eine Rampe stellen, nie nur auf den Wagenheber. Vorsicht bei warmem Öl. Wer Motoröl verkauft, muss Altöl zurücknehmen: Bon aufheben und das Altöl dort abgeben.'}
+];
+let xs=0;
+function rx(){
+ $('#xf').innerHTML=X.map((x,i)=>`<button type="button" aria-pressed="${i===xs}" data-x="${i}">${esc(x.k)}</button>`).join('');
+ const x=X[xs];
+ $('#xo').innerHTML=`<div class="xgrid"><div class="xbox"><svg class="xv" viewBox="${x.vb}" role="img" aria-label="Explosionszeichnung ${esc(x.k)}">${x.svg}</svg></div><div class="card"><h3>${esc(x.k)}</h3><p style="margin:6px 0 10px">${esc(x.info)}</p><ol class="plist">${x.p.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><div class="warn">${esc(x.warn)}</div></div></div>`;
+}
+$('#xf').addEventListener('click',e=>{const i=e.target.closest('button')?.dataset.x;if(i!=null){xs=+i;rx()}});
+rx();
+
+/* Herstellerportale (ZDK, Stand Feb. 2026) */
+const P=[
+['Volkswagen','https://volkswagen.erwinstore.com/erwin','vw volkswagen'],
+['Audi','https://audi.erwin-store.com/erwin/showHome.do','audi'],
+['Seat','https://seat.erwin-store.com/erwin/showHome.do','seat'],
+['Škoda','https://skoda.erwin-store.com','skoda škoda'],
+['Porsche','https://pcss-tsi.porsche.com/landing/static/BE/start','porsche'],
+['Bentley','https://bentleymotors.erwinstore.com/erwin/showHome.do','bentley'],
+['Lamborghini','https://serviceinformation.lamborghini.com','lamborghini'],
+['BMW Group (BMW, Mini)','https://aos.bmwgroup.com','bmw mini'],
+['Mercedes-Benz (B2B Connect)','https://service-info.mercedes-benztrucks.com','mercedes benz smart'],
+['Opel','https://tis2web.service.opel.com/tis2web/','opel'],
+['Stellantis (u. a. Peugeot, Citroën, DS, Opel, Fiat, Jeep, Alfa Romeo)','https://www.stellantisiop.com','stellantis peugeot citroen citroën ds opel fiat jeep alfa lancia abarth'],
+['PSA ServiceBox (Peugeot, Citroën, DS)','https://public.servicebox.peugeot.com','peugeot citroen citroën ds psa'],
+['Fiat','https://www.technicalinformation.fiat.com/tech-infoweb/web/easyAccess.do','fiat'],
+['Ford','https://www.fordserviceinfo.com/','ford'],
+['Renault Group (u. a. Renault, Dacia)','https://newdialogys.renault.com','renault dacia alpine'],
+['Toyota (Toyota, Lexus)','https://www.toyota-tech.eu','toyota lexus'],
+['Honda','https://www.techinfo.hondaeu.com','honda'],
+['Hyundai','https://service.hyundai-motor.com','hyundai'],
+['Mitsubishi','https://www.mitsubishitechinfo.eu/','mitsubishi'],
+['Volvo Cars','https://tis.volvocars.biz/','volvo'],
+['Polestar','https://rmi.polestar.com/','polestar'],
+['Jaguar','https://topix.jaguar.jlrext.com','jaguar'],
+['Land Rover','https://topix.landrover.jlrext.com','land rover range rover'],
+['Tesla','https://www.tesla.com/de_de/support/service-portal','tesla'],
+['Ferrari','https://techinfo.ferrari.com','ferrari'],
+['BYD','https://eurmi.byd.com/','byd'],
+['MG Motor','https://rmi.mgmotor.eu/user-client/index','mg'],
+['Maxus (SAIC)','https://xyx.saicmaxus.com/overseaAfterSaleWeb/staticHome.html','maxus saic'],
+['NIO','https://rmi.eu.nio.com/','nio'],
+['Zeekr','https://rmi.zeekr.eu/','zeekr'],
+['Leapmotor','https://rmi-sp.leapmotor-international.com/home','leapmotor leap'],
+['Omoda / Jaecoo (Chery)','https://service.omodajaecoo.com/','omoda jaecoo chery'],
+['Great Wall Motor (Ora, Wey)','https://epctis.gwm.com.cn/#/front','gwm great wall ora wey'],
+['Aion (GAC)','https://globaldms.aionauto.com/login','aion gac'],
+['Changan','https://rmi.changaneurope.com/','changan']
+];
+const host=u=>u.replace(/^https?:\/\//,'').split('/')[0];
+function rp(){const q=norm($('#pq').value.trim());$('#pl').innerHTML=P.filter(p=>!q||norm(p[0]+' '+p[2]).includes(q)).map(p=>`<a href="${esc(p[1])}" target="_blank" rel="noopener noreferrer"><b>${esc(p[0])}</b><span>${esc(host(p[1]))}</span></a>`).join('')||'<p class="grp">Diese Marke steht nicht in der Liste. Schau auf der Service-Seite des Herstellers nach „Reparaturinformationen“ oder „RMI“.</p>'}
+$('#pq').addEventListener('input',rp);rp();
+function myPortal(){
+ const m=norm((S.car.marke||'').trim()),el=$('#myportal');
+ if(!m){el.hidden=true;return}
+ const hit=P.filter(p=>p[2].split(' ').some(w=>w===m||m.startsWith(w+' ')||m===w.replace('ö','o')));
+ el.hidden=false;
+ el.innerHTML=hit.length?`Werkstattinfos für ${esc(S.car.marke)}: `+hit.map(p=>`<a href="${esc(p[1])}" target="_blank" rel="noopener noreferrer">${esc(p[0])}</a>`).join(', '):`Für ${esc(S.car.marke)} habe ich kein Portal in der Liste. Unter „Werkstattinfos“ findest du alle bekannten.`;
+}
+cf.addEventListener('input',e=>{if(e.target.name==='marke')myPortal()});myPortal();
+
+/* Eigene Zeichnungen (IndexedDB) */
+let idb=null,DR=[];
+const store=m=>idb.transaction('z',m).objectStore('z');
+const req=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+async function dbOpen(){try{const r=indexedDB.open('schrauberbuch',1);r.onupgradeneeded=()=>r.result.createObjectStore('z',{keyPath:'id'});idb=await req(r)}catch(e){idb=null}}
+async function dbAll(){if(!idb)return DR;try{return await req(store('readonly').getAll())}catch(e){return DR}}
+async function dbPut(o){if(idb)try{await req(store('readwrite').put(o))}catch(e){$('#drmsg').textContent='Speichern im Browser ist fehlgeschlagen, vielleicht ist der Speicher voll.'}}
+async function dbDel(id){if(idb)try{await req(store('readwrite').delete(id))}catch(e){}}
+$('#drg').innerHTML=['Allgemein',...new Set(B.map(b=>b[1]))].map(g=>`<option>${esc(g)}</option>`).join('');
+const tqRow=(a='',b='',c=false)=>{const d=document.createElement('div');d.className='tq';d.innerHTML=`<input type="text" placeholder="Schraube / Position" value="${esc(a)}" aria-label="Schraube oder Position"><input type="text" placeholder="z. B. 70 Nm + 180°" value="${esc(b)}" aria-label="Drehmoment"><label><input type="checkbox" ${c?'checked':''}> erneuern</label><button class="btn ghost sm" type="button" aria-label="Zeile entfernen">✕</button>`;d.lastElementChild.onclick=()=>d.remove();$('#tqs').append(d)};
+$('#tqadd').addEventListener('click',()=>tqRow());tqRow();tqRow();
+function shrink(file){return new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=no;fr.onload=()=>{const im=new Image();im.onerror=()=>ok(fr.result);im.onload=()=>{const s=Math.min(1,1800/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.85))};im.src=fr.result};fr.readAsDataURL(file)})}
+function rdr(){
+ const L_=[...DR].sort((a,b)=>b.ts-a.ts);
+ $('#dgl').innerHTML=L_.map(d=>`<article class="card"><img src="${esc(d.img)}" alt="${esc(d.t)}" data-big="${esc(d.id)}"><div class="grp" style="margin-top:8px">${esc(d.g)}${d.q?' · '+esc(d.q):''}</div><h3>${esc(d.t)}</h3>${d.tq.length?`<table style="margin-top:6px"><tbody>${d.tq.map(r=>`<tr><td>${esc(r[0])}</td><td><b style="font-size:17px">${esc(r[1])}</b>${r[2]?' <span class="ren">erneuern</span>':''}</td></tr>`).join('')}</tbody></table>`:''}${d.n?`<p style="margin:8px 0 0">${esc(d.n)}</p>`:''}<div class="row"><button class="btn ghost sm" type="button" data-ddel="${esc(d.id)}">Löschen</button></div></article>`).join('')||'<p class="grp" style="margin:0">Noch keine eigenen Zeichnungen.</p>';
+}
+$('#drf').addEventListener('submit',async e=>{
+ e.preventDefault();const f=$('#drf').elements,file=f.img.files[0];if(!file)return;
+ $('#drmsg').textContent='Speichere …';
+ let img;try{img=await shrink(file)}catch(err){$('#drmsg').textContent='Das Bild konnte nicht gelesen werden.';return}
+ const tq=[...$('#tqs').children].map(r=>{const i=r.querySelectorAll('input');return[i[0].value.trim(),i[1].value.trim(),i[2].checked]}).filter(r=>r[0]||r[1]);
+ const o={id:Date.now().toString(36),ts:Date.now(),t:f.t.value.trim(),g:f.g.value,q:f.q.value.trim(),n:f.n.value.trim(),tq,img};
+ DR.push(o);await dbPut(o);rdr();
+ $('#drf').reset();$('#tqs').innerHTML='';tqRow();tqRow();$('#drmsg').textContent='Gespeichert.';
+});
+$('#dgl').addEventListener('click',async e=>{
+ const big=e.target.closest('[data-big]')?.dataset.big;
+ if(big){const d=DR.find(x=>x.id===big);$('#dlgi').src=d.img;$('#dlgi').alt=d.t;try{$('#dlg').showModal()}catch(err){}return}
+ const id=e.target.closest('[data-ddel]')?.dataset.ddel;if(!id)return;
+ const i=DR.findIndex(x=>x.id===id),it=DR.splice(i,1)[0];await dbDel(id);rdr();
+ toast('Zeichnung gelöscht',async()=>{DR.push(it);await dbPut(it);rdr()});
+});
+$('#dlgc').addEventListener('click',()=>$('#dlg').close());
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').close()});
+(async()=>{await dbOpen();DR=await dbAll();rdr()})();
+
+/* Sicherung inkl. Zeichnungen */
+const full=()=>JSON.stringify(Object.assign({},S,{draw:DR}));
+$('#ld').addEventListener('click',async()=>{try{const d=JSON.parse($('#io').value);if(Array.isArray(d.draw)){for(const o of d.draw){if(!DR.some(x=>x.id===o.id)){DR.push(o);await dbPut(o)}}rdr()}myPortal()}catch(e){}});
+
+show(location.hash.slice(1)||'bauteile');
+}
+</script>
+<a id="app-home" href="index.html" aria-label="Zur Startseite der App" style="display:none;position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147483000;width:44px;height:44px;opacity:.92;border-radius:50%;background:#15171b;color:#ffc21a;border:2px solid #ffc21a;box-shadow:0 2px 10px rgba(0,0,0,.35);font:700 21px/40px system-ui,sans-serif;text-align:center;text-decoration:none">⌂</a>
+<script>
+try{if(window.top===window&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone)){document.getElementById('app-home').style.display='block'}}catch(e){}
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+</script>
+</body>
+</html>

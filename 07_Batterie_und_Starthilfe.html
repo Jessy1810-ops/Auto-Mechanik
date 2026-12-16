@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>7 · Batterie &amp; Starthilfe</title><style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#1f2328;--muted:#5b6470;--accent:#1f6feb;--warn:#b42318;--warnbg:#fdecea;--tip:#1a7f37;--tipbg:#e8f5ec;--info:#9a6700;--infobg:#fff8e1;--line:#d0d7de}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+nav{max-width:860px;margin:0 auto;padding:12px 18px 0;font-size:15px}
+nav a{color:var(--accent);text-decoration:none;margin-right:14px}
+h1{font-size:30px;line-height:1.2;margin:10px 0 6px}
+h2{font-size:22px;margin:34px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:22px 0 6px}
+.lead{font-size:19px;color:var(--muted);margin-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.box{border-radius:10px;padding:12px 16px;margin:14px 0;border-left:6px solid}
+.warn{background:var(--warnbg);border-color:var(--warn)}
+.warn strong:first-child{color:var(--warn)}
+.tip{background:var(--tipbg);border-color:var(--tip)}
+.info{background:var(--infobg);border-color:var(--info)}
+figure{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--muted);margin-top:6px;text-align:center}
+table{border-collapse:collapse;width:100%;background:var(--card);margin:12px 0;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef1f4}
+ol.steps{counter-reset:s;list-style:none;padding-left:0}
+ol.steps>li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:10px}
+ol.steps>li::before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;text-align:center;line-height:28px}
+.check li{list-style:none;margin-left:-20px}
+.check li::before{content:"☐ ";font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:20px;background:#eef1f4;color:var(--muted);margin-right:4px}
+footer{margin-top:40px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+@media print{nav{display:none}body{background:#fff}.card,figure{break-inside:avoid}}
+</style><meta name="color-scheme" content="light"><style id="cs-fix">html{color-scheme:light !important}</style><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#15171b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Mechanik">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head><body><nav><a href="00_Lernpfad.html">⌂ Lernpfad</a> · <a href="Videos/07_Batterie_und_Starthilfe_Video.mp4">🎬 Erklärvideo</a></nav><main><h1>7 · Batterie &amp; Starthilfe</h1>
+<p class="lead">Eine leere Batterie ist die häufigste Pannenursache. Hier lernst du, wie die 12-Volt-Batterie funktioniert, wie du sie prüfst, wie du Starthilfe gibst und wie ein Batteriewechsel abläuft.</p>
+
+<h2>So sieht eine Autobatterie aus</h2>
+<figure>
+<svg viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="14">
+  <defs>
+    <linearGradient id="bt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5560"/><stop offset="1" stop-color="#2b333b"/></linearGradient>
+    <linearGradient id="bs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f252b"/><stop offset="1" stop-color="#3a444e"/></linearGradient>
+    <linearGradient id="pb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa4ad"/><stop offset=".5" stop-color="#e6eaee"/><stop offset="1" stop-color="#8a949d"/></linearGradient>
+  </defs>
+  <!-- Körper (Perspektive) -->
+  <path d="M150,110 L560,110 L620,70 L210,70 Z" fill="#59636e" stroke="#1f252b" stroke-width="2"/>
+  <rect x="150" y="110" width="410" height="220" fill="url(#bt)" stroke="#1f252b" stroke-width="2"/>
+  <path d="M560,110 L620,70 L620,290 L560,330 Z" fill="url(#bs)" stroke="#1f252b" stroke-width="2"/>
+  <!-- Griff -->
+  <path d="M300,92 Q385,60 470,92" fill="none" stroke="#1f252b" stroke-width="7"/>
+  <!-- Deckelstreifen -->
+  <rect x="150" y="110" width="410" height="18" fill="#3d4650"/>
+  <!-- Etikett -->
+  <rect x="190" y="160" width="330" height="140" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="355" y="192" text-anchor="middle" font-weight="700" font-size="18">12 V</text>
+  <text x="355" y="218" text-anchor="middle">Kapazität: z. B. 60 Ah</text>
+  <text x="355" y="240" text-anchor="middle">Kälteprüfstrom: z. B. 540 A (EN)</text>
+  <text x="355" y="262" text-anchor="middle" font-size="12" fill="#57606a">Typ: Standard / EFB / AGM</text>
+  <text x="355" y="284" text-anchor="middle" font-size="12" fill="#57606a">(Beispielwerte – dein Auto: siehe Anleitung)</text>
+  <!-- Pole -->
+  <g>
+    <ellipse cx="230" cy="88" rx="18" ry="7" fill="#6e7781"/>
+    <rect x="216" y="58" width="28" height="30" fill="url(#pb)"/><ellipse cx="230" cy="58" rx="14" ry="5" fill="#eef1f4" stroke="#8a949d"/>
+    <path d="M200,70 C190,40 210,25 230,30" fill="none" stroke="#cf222e" stroke-width="10" stroke-linecap="round"/>
+    <rect x="212" y="40" width="36" height="22" rx="4" fill="#cf222e"/>
+    <text x="230" y="56" text-anchor="middle" fill="#fff" font-weight="700" font-size="18">+</text>
+  </g>
+  <g>
+    <ellipse cx="510" cy="88" rx="17" ry="6" fill="#6e7781"/>
+    <rect x="497" y="60" width="26" height="28" fill="url(#pb)"/><ellipse cx="510" cy="60" rx="13" ry="5" fill="#eef1f4" stroke="#8a949d"/>
+    <rect x="493" y="42" width="34" height="22" rx="4" fill="#24292f"/>
+    <text x="510" y="58" text-anchor="middle" fill="#fff" font-weight="700" font-size="20">−</text>
+    <path d="M527,52 C560,40 590,30 620,40" fill="none" stroke="#24292f" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <!-- Beschriftungen -->
+  <g font-size="13">
+    <line x1="198" y1="50" x2="165" y2="50" stroke="#cf222e"/><text x="10" y="26" fill="#cf222e" font-weight="700">Pluspol (+)</text><text x="10" y="44">rot, meist dickerer Pol,</text><text x="10" y="60">oft mit Abdeckkappe</text>
+    <line x1="625" y1="42" x2="645" y2="42" stroke="#24292f"/><text x="650" y="34" font-weight="700">Minuspol (−)</text><text x="650" y="52">schwarz, Kabel geht</text><text x="650" y="68">zur Karosserie (Masse)</text>
+    <line x1="385" y1="76" x2="385" y2="20" stroke="#57606a"/><text x="395" y="22">Tragegriff</text>
+    <text x="400" y="360" text-anchor="middle" fill="#57606a">Pluspol ist am Batteriegehäuse und meist am Pol selbst mit „+“ markiert</text>
+  </g>
+</svg>
+<figcaption>Typische Starterbatterie. Die Angaben auf dem Etikett sind Beispiele. Die passende Batterie für dein Auto steht in der Betriebsanleitung oder auf der eingebauten Batterie.</figcaption>
+</figure>
+
+<h3>Was machen Batterie, Anlasser und Lichtmaschine?</h3>
+<figure>
+<svg viewBox="0 0 800 170" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="14">
+  <defs><marker id="ar7" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12z" fill="#57606a"/></marker></defs>
+  <rect x="20" y="50" width="170" height="70" rx="10" fill="#eef1f4" stroke="#57606a" stroke-width="2"/><text x="105" y="80" text-anchor="middle" font-weight="700">Batterie</text><text x="105" y="100" text-anchor="middle" font-size="12">speichert Strom</text>
+  <rect x="305" y="10" width="190" height="60" rx="10" fill="#fff8e1" stroke="#9a6700" stroke-width="2"/><text x="400" y="36" text-anchor="middle" font-weight="700">Anlasser</text><text x="400" y="55" text-anchor="middle" font-size="12">dreht den Motor zum Start</text>
+  <rect x="305" y="100" width="190" height="60" rx="10" fill="#e8f5ec" stroke="#1a7f37" stroke-width="2"/><text x="400" y="126" text-anchor="middle" font-weight="700">Lichtmaschine</text><text x="400" y="145" text-anchor="middle" font-size="12">erzeugt Strom, wenn Motor läuft</text>
+  <rect x="610" y="50" width="170" height="70" rx="10" fill="#ddf4ff" stroke="#1f6feb" stroke-width="2"/><text x="695" y="80" text-anchor="middle" font-weight="700">Motor</text><text x="695" y="100" text-anchor="middle" font-size="12">treibt per Riemen an</text>
+  <path d="M190,70 L312,42" stroke="#57606a" stroke-width="3" marker-end="url(#ar7)"/><text x="215" y="44" font-size="12">1. Startstrom</text>
+  <path d="M485,40 L607,70" stroke="#57606a" stroke-width="3" marker-end="url(#ar7)"/>
+  <path d="M607,100 L488,128" stroke="#57606a" stroke-width="3" marker-end="url(#ar7)"/><text x="530" y="140" font-size="12">2. Riemen</text>
+  <path d="M312,130 L193,102" stroke="#57606a" stroke-width="3" marker-end="url(#ar7)"/><text x="190" y="140" font-size="12">3. lädt nach</text>
+</svg>
+<figcaption>Die Batterie liefert den Startstrom. Läuft der Motor, versorgt die Lichtmaschine das Auto und lädt die Batterie wieder auf.</figcaption>
+</figure>
+<p>Leuchtet während der Fahrt die <strong>Batterie-Warnleuchte</strong>, lädt die Lichtmaschine meist nicht mehr (z.&nbsp;B. defekter Riemen oder Regler). Das Auto fährt dann nur noch, bis die Batterie leer ist → baldmöglichst in die Werkstatt.</p>
+
+<h2>Batterie prüfen mit dem Multimeter</h2>
+<ol class="steps">
+  <li>Auto mindestens einige Stunden stehen lassen (am besten über Nacht), alle Verbraucher aus. Direkt nach der Fahrt zeigt die Batterie einen zu hohen Wert.</li>
+  <li>Multimeter auf <strong>Gleichspannung (V⎓, Bereich 20 V)</strong> stellen.</li>
+  <li>Rote Messspitze an <strong>Plus</strong>, schwarze an <strong>Minus</strong> halten.</li>
+  <li>Wert ablesen und mit der Tabelle vergleichen.</li>
+</ol>
+<table>
+<tr><th>Ruhespannung (Richtwert)</th><th>Bedeutung</th></tr>
+<tr><td>etwa 12,6 V und mehr</td><td>gut geladen</td></tr>
+<tr><td>etwa 12,4 V</td><td>teilweise entladen – längere Fahrt oder Ladegerät</td></tr>
+<tr><td>etwa 12,2 V und weniger</td><td>deutlich entladen – aufladen; wenn das öfter passiert, Batterie in der Werkstatt testen lassen</td></tr>
+</table>
+<div class="box info">Das sind übliche Richtwerte für Blei-Säure-Batterien. Ob eine Batterie wirklich noch gut ist, zeigt erst ein <strong>Belastungstest</strong> (Batterietester, den Werkstätten und viele Teilehändler haben).</div>
+
+<h2>Starthilfe geben – Schritt für Schritt</h2>
+<div class="box warn"><strong>Vorher:</strong> Schau in die Betriebsanleitung beider Autos. Manche Autos haben eigene <strong>Starthilfe-Stützpunkte</strong> im Motorraum, weil die Batterie im Kofferraum oder unter dem Sitz sitzt. <strong>Elektro- und Hybridautos sind als Spender meist nicht vorgesehen</strong> (Anleitung prüfen). Batterie sichtbar beschädigt, ausgelaufen oder gefroren? → <strong>keine Starthilfe</strong>, Pannendienst rufen. Keine offenen Flammen, nicht rauchen.</div>
+
+<figure>
+<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="14">
+  <!-- Pannenauto -->
+  <rect x="20" y="40" width="330" height="290" rx="18" fill="#f6f8fa" stroke="#8c959f" stroke-width="2"/>
+  <text x="185" y="30" text-anchor="middle" font-weight="700" fill="#b42318">Pannenauto (leere Batterie)</text>
+  <rect x="50" y="200" width="150" height="100" rx="6" fill="#2b333b"/><text x="125" y="258" text-anchor="middle" fill="#fff">Batterie</text>
+  <rect x="68" y="185" width="26" height="18" fill="#cf222e"/><text x="81" y="199" text-anchor="middle" fill="#fff" font-weight="700">+</text>
+  <rect x="156" y="185" width="26" height="18" fill="#24292f"/><text x="169" y="199" text-anchor="middle" fill="#fff" font-weight="700">−</text>
+  <path d="M220,90 L330,90 L330,180 L220,180 Z" fill="#d0d7de" stroke="#57606a" stroke-width="2"/><text x="275" y="125" text-anchor="middle" font-weight="700" fill="#57606a">Motor-</text><text x="275" y="143" text-anchor="middle" font-weight="700" fill="#57606a">block</text>
+  <circle cx="300" cy="170" r="7" fill="#afb8c1" stroke="#57606a" stroke-width="2"/><text x="288" y="205" text-anchor="end" font-size="12">blanke Metallstelle</text><text x="288" y="220" text-anchor="end" font-size="12">(Massepunkt)</text>
+  <!-- Spender -->
+  <rect x="450" y="40" width="330" height="290" rx="18" fill="#f6f8fa" stroke="#8c959f" stroke-width="2"/>
+  <text x="615" y="30" text-anchor="middle" font-weight="700" fill="#1a7f37">Spenderauto (volle Batterie)</text>
+  <rect x="600" y="200" width="150" height="100" rx="6" fill="#2b333b"/><text x="675" y="258" text-anchor="middle" fill="#fff">Batterie</text>
+  <rect x="618" y="185" width="26" height="18" fill="#cf222e"/><text x="631" y="199" text-anchor="middle" fill="#fff" font-weight="700">+</text>
+  <rect x="706" y="185" width="26" height="18" fill="#24292f"/><text x="719" y="199" text-anchor="middle" fill="#fff" font-weight="700">−</text>
+  <!-- Kabel rot -->
+  <path d="M81,185 C90,110 300,60 420,70 C540,80 620,120 631,185" fill="none" stroke="#cf222e" stroke-width="7"/>
+  <!-- Kabel schwarz -->
+  <path d="M719,185 C730,110 600,360 420,365 C330,368 300,260 300,177" fill="none" stroke="#24292f" stroke-width="7"/>
+  <!-- Klemmen -->
+  <g fill="#fff" stroke-width="3">
+    <circle cx="81" cy="172" r="15" stroke="#cf222e"/><circle cx="631" cy="172" r="15" stroke="#cf222e"/>
+    <circle cx="719" cy="172" r="15" stroke="#24292f"/><circle cx="318" cy="160" r="15" stroke="#24292f"/>
+  </g>
+  <g font-weight="700" text-anchor="middle" font-size="16">
+    <text x="81" y="178">1</text><text x="631" y="178">2</text><text x="719" y="178">3</text><text x="318" y="166">4</text>
+  </g>
+</svg>
+<figcaption>Anklemm-Reihenfolge 1 → 2 → 3 → 4. Das schwarze Kabel kommt beim Pannenauto <strong>nicht</strong> an den Minuspol der Batterie, sondern an einen Massepunkt.</figcaption>
+</figure>
+
+<ol class="steps">
+  <li><strong>Autos nah zusammenstellen</strong>, aber sie dürfen sich <strong>nicht berühren</strong>. Bei beiden: Zündung aus, Feststellbremse, Gang raus bzw. „P“.</li>
+  <li><strong>① Rotes Kabel an den Pluspol des Pannenautos.</strong></li>
+  <li><strong>② Anderes Ende des roten Kabels an den Pluspol des Spenderautos.</strong></li>
+  <li><strong>③ Schwarzes Kabel an den Minuspol des Spenderautos</strong> (oder dessen vorgesehenen Massepunkt).</li>
+  <li><strong>④ Anderes Ende des schwarzen Kabels an einen Massepunkt des Pannenautos</strong> – eine blanke Metallstelle am Motorblock oder den vorgesehenen Massepunkt, weg von der Batterie.</li>
+  <li>Kabel so legen, dass sie nicht in Lüfter oder Riemen geraten können.</li>
+  <li><strong>Spenderauto starten</strong> und einige Minuten laufen lassen.</li>
+  <li><strong>Pannenauto starten.</strong> Springt es nicht an: etwa eine Minute warten und erneut versuchen. Nach dem dritten erfolglosen Versuch aufhören und Hilfe holen.</li>
+  <li>Läuft es: im Pannenauto <strong>Gebläse, Lüftung und Licht einschalten</strong> – das fängt Spannungsspitzen beim Abklemmen ab.</li>
+  <li><strong>Abklemmen in umgekehrter Reihenfolge:</strong> zuerst ④ schwarz am Pannenauto, dann ③ schwarz am Spender, dann das rote Kabel (② und ①).</li>
+  <li>Beide Motoren noch einige Minuten laufen lassen, danach unnötige Verbraucher wieder aus. Mit dem Pannenauto eine längere Strecke fahren, damit die Batterie nachlädt.</li>
+</ol>
+<p style="font-size:14px;color:#57606a">Quelle für Reihenfolge und Hinweise: <a href="https://www.adac.de/rund-ums-fahrzeug/unfall-schaden-panne/panne/starthilfe-auto-ueberbruecken/">ADAC – Starthilfe richtig geben</a></p>
+
+<div class="box tip"><strong>Warum zuletzt an Masse statt an den Minuspol?</strong> Beim letzten Anklemmen kann ein Funke entstehen. Batterien können beim Laden Knallgas abgeben. Der Massepunkt liegt weiter weg von der Batterie und ist deshalb sicherer.</div>
+
+<h2>Batterie wechseln – Ablauf</h2>
+<div class="box info"><strong>Vorher klären:</strong> Bei vielen neueren Autos (besonders mit Start-Stopp-System) muss eine neue Batterie <strong>im Steuergerät angemeldet</strong> werden, sonst lädt das Auto sie falsch. Manche Autos brauchen nach dem Abklemmen einen <strong>Radio-Code</strong> oder müssen Fensterheber neu anlernen. Beides steht in der Betriebsanleitung. Gleichen Batterietyp (Standard / EFB / AGM) und passende Größe kaufen.</div>
+<ol class="steps">
+  <li>Zündung aus, Schlüssel weg, alle Verbraucher aus. Schutzbrille und Handschuhe.</li>
+  <li><strong>Zuerst den Minuspol (−) abklemmen</strong> und das Kabel so zur Seite legen, dass es den Pol nicht berühren kann.</li>
+  <li><strong>Dann den Pluspol (+) abklemmen.</strong></li>
+  <li>Halteklammer bzw. Halteleiste am Batteriefuß lösen und Batterie gerade herausheben (sie wiegt oft 15–20 kg oder mehr – rückenschonend heben).</li>
+  <li>Batteriefach säubern, Polklemmen auf Korrosion prüfen und ggf. mit einer Drahtbürste reinigen.</li>
+  <li>Neue Batterie einsetzen und <strong>fest</strong> mit der Halterung sichern. Eine lose Batterie kann beim Bremsen verrutschen.</li>
+  <li><strong>Zuerst Plus (+) anklemmen, dann Minus (−).</strong> Klemmen festziehen, Polkappe wieder aufsetzen.</li>
+  <li>Ggf. Entlüftungsschlauch wieder anschließen (falls vorhanden), Batterie anmelden lassen, Uhr und Radio einstellen.</li>
+  <li>Alte Batterie beim Händler abgeben. In Deutschland zahlst du beim Kauf ein Batteriepfand, wenn du keine Altbatterie abgibst. Bei Rückgabe bekommst du es zurück.</li>
+</ol>
+<div class="box warn"><strong>Merksatz:</strong> <em>Minus zuerst ab, Minus zuletzt dran.</em> Rutscht dir beim Arbeiten am Pluspol der Schlüssel an die Karosserie, passiert so nichts, weil der Stromkreis über Masse schon unterbrochen ist.</div>
+<footer>Teil der Lernreihe „Auto-Mechanik selbst lernen“. Die Skizzen sind vereinfacht und nicht maßstabsgetreu. Fahrzeugspezifische Werte (Ölsorte, Füllmengen, Reifendruck, Drehmomente) stehen in der Betriebsanleitung deines Autos – diese hat immer Vorrang.</footer></main><a id="app-home" href="index.html" aria-label="Zur Startseite der App" style="display:none;position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147483000;width:44px;height:44px;opacity:.92;border-radius:50%;background:#15171b;color:#ffc21a;border:2px solid #ffc21a;box-shadow:0 2px 10px rgba(0,0,0,.35);font:700 21px/40px system-ui,sans-serif;text-align:center;text-decoration:none">⌂</a>
+<script>
+try{if(window.top===window&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone)){document.getElementById('app-home').style.display='block'}}catch(e){}
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+</script>
+</body></html>

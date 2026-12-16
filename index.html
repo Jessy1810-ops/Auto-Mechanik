@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Auto-Mechanik</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#15171b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Mechanik">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+<style>
+html{color-scheme:light !important;background:#15171b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#15171b linear-gradient(180deg,#24282e 0,#15171b 420px);color:#f2f2f2;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 40px}
+.stripe{height:10px;background:repeating-linear-gradient(-45deg,#ffc21a 0 18px,#15171b 18px 36px)}
+header{display:flex;gap:18px;align-items:center;margin:10px 0 26px}
+header img{width:72px;height:72px;border-radius:18px;flex:none}
+h1{margin:0;font-size:30px;line-height:1.15;color:#ffffff;letter-spacing:.3px}
+.sub{margin:4px 0 0;color:#c9ced6}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:1.5px;color:#ffc21a;margin:30px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:760px){.grid.four{grid-template-columns:repeat(4,1fr)}.grid.three{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+a.tile{display:block;text-decoration:none;background:#23272d;color:#f2f2f2;border:1px solid #3a4049;border-radius:14px;padding:18px 18px 16px;position:relative;overflow:hidden}
+a.tile:active{transform:scale(.99)}
+a.tile.big{grid-column:1/-1;background:#2b2a22;border-color:#ffc21a}
+a.tile .ic{font-size:30px;line-height:1}
+a.tile b{display:block;font-size:20px;margin:8px 0 4px;color:#ffffff}
+a.tile.big b{color:#ffc21a;font-size:24px}
+a.tile span{display:block;color:#c9ced6;font-size:15px}
+.box{background:#23272d;border:1px solid #3a4049;border-radius:14px;padding:16px 18px;color:#e6e8eb}
+.box p{margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:inherit;font-weight:600;color:#ffc21a;background:#15171b;border:2px solid #ffc21a;border-radius:10px;padding:10px 16px;cursor:pointer}
+button.sec{background:#2b3038;color:#f2f2f2;border-color:#5a626e}
+button:disabled{opacity:.55;cursor:default}
+.bar{height:10px;background:#3a4049;border-radius:6px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;width:0;background:#ffc21a;transition:width .2s}
+.st{color:#c9ced6;font-size:15px}
+.ok{color:#7ee2a0}.bad{color:#ff9b8f}
+footer{margin-top:30px;color:#8d96a3;font-size:13px}
+</style></head><body>
+<div class="stripe"></div>
+<div class="wrap">
+<header><img src="icons/icon-192.png" alt=""><div><h1>Auto-Mechanik</h1><p class="sub">Dein Lernwerk zum Auto: Aufbau, Wartung, einfache Reparaturen</p></div></header>
+
+<div class="grid four">
+<a class="tile big" href="17_Gesamtwerk.html"><div class="ic">🛠️</div><b>Gesamtwerk</b><span>Alles auf einer Seite: Teile-Atlas mit Fotos, Kapitel, Einzelteile, Animationen „So funktioniert’s“, Videos, Quiz und Suche.</span></a>
+<a class="tile" href="00_Lernpfad.html"><div class="ic">🧭</div><b>Lernpfad</b><span>Alle Einzelblätter 01 bis 17 in der empfohlenen Reihenfolge.</span></a>
+<a class="tile" href="15_Teile_mit_Fotos.html"><div class="ic">📷</div><b>Teile mit Fotos</b><span>Bereich antippen, Teile mit echten Fotos, Einbauort und Aus- und Einbau.</span></a>
+<a class="tile" href="16_Schrauberbuch.html"><div class="ic">📒</div><b>Schrauberbuch</b><span>Kfz-Datenbank zum Nachschlagen.</span></a>
+<a class="tile" href="13_Videos_und_Links.html"><div class="ic">🎬</div><b>Erklärvideos</b><span>11 Videos zu den Blättern 01 bis 11 und weiterführende Links.</span></a>
+</div>
+
+<h2>Einzelblätter</h2>
+<div class="grid three">
+<a class="tile" href="01_Aufbau_des_Autos.html"><b>01 Aufbau des Autos</b></a>
+<a class="tile" href="02_Sicherheit.html"><b>02 Sicherheit</b></a>
+<a class="tile" href="03_Werkzeug.html"><b>03 Werkzeug</b></a>
+<a class="tile" href="04_Fluessigkeiten_pruefen.html"><b>04 Flüssigkeiten prüfen</b></a>
+<a class="tile" href="05_Reifen_und_Radwechsel.html"><b>05 Reifen und Radwechsel</b></a>
+<a class="tile" href="06_Oelwechsel.html"><b>06 Ölwechsel</b></a>
+<a class="tile" href="07_Batterie_und_Starthilfe.html"><b>07 Batterie und Starthilfe</b></a>
+<a class="tile" href="08_Lampen_und_Sicherungen.html"><b>08 Lampen und Sicherungen</b></a>
+<a class="tile" href="09_Wischer_und_Filter.html"><b>09 Wischer und Filter</b></a>
+<a class="tile" href="10_Warnleuchten.html"><b>10 Warnleuchten</b></a>
+<a class="tile" href="11_Bremsen.html"><b>11 Bremsen</b></a>
+<a class="tile" href="12_Glossar.html"><b>12 Glossar</b></a>
+<a class="tile" href="14_Mitreden.html"><b>14 Mitreden bei Autos</b></a>
+</div>
+
+<h2>Offline nutzen</h2>
+<div class="box">
+<p id="offst" class="st">Prüfe Offline-Speicher …</p>
+<p class="st">Die Seiten werden beim ersten Öffnen automatisch gespeichert. Die 11 Erklärvideos (ca. 41 MB) speicherst du nur, wenn du sie ohne Internet sehen willst.</p>
+<div class="row"><button id="vdl">Videos offline speichern</button><button id="vdel" class="sec">Videos wieder löschen</button></div>
+<div class="bar"><i id="vbar"></i></div>
+<p id="vst" class="st"></p>
+</div>
+<footer>Version <span id="ver">–</span> · Lernmaterial zum Selbstlernen. Fahrzeugspezifische Werte (Ölsorte, Drehmomente, Reifendruck) immer in der Betriebsanleitung deines Autos nachsehen.</footer>
+</div>
+<script>
+{
+const VIDEOS=["Videos/01_Aufbau_des_Autos_Video.mp4", "Videos/02_Sicherheit_Video.mp4", "Videos/03_Werkzeug_Video.mp4", "Videos/04_Fluessigkeiten_pruefen_Video.mp4", "Videos/05_Reifen_und_Radwechsel_Video.mp4", "Videos/06_Oelwechsel_Video.mp4", "Videos/07_Batterie_und_Starthilfe_Video.mp4", "Videos/08_Lampen_und_Sicherungen_Video.mp4", "Videos/09_Wischer_und_Filter_Video.mp4", "Videos/10_Warnleuchten_Video.mp4", "Videos/11_Bremsen_Video.mp4"];
+const $=id=>document.getElementById(id);
+const vst=$('vst'),vbar=$('vbar'),vdl=$('vdl'),vdel=$('vdel'),off=$('offst');
+async function countVideos(){
+  if(!('caches' in window))return 0;
+  const c=await caches.open('mechanik-videos');let n=0;
+  for(const v of VIDEOS){if(await c.match(v))n++}
+  return n;
+}
+async function refresh(){
+  if(!('serviceWorker' in navigator)){off.textContent='Dieser Browser unterstützt keinen Offline-Speicher.';off.className='st bad';vdl.disabled=vdel.disabled=true;return}
+  const reg=await navigator.serviceWorker.getRegistration();
+  const ver=await fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>(t.match(/CACHE\s*=\s*'([^']+)'/)||[])[1]).catch(()=>null);
+  if(ver)$('ver').textContent=ver.replace('mechanik-','');
+  if(reg&&reg.active){off.textContent='✔ Offline-Speicher aktiv: alle Seiten funktionieren auch ohne Internet.';off.className='st ok'}
+  else{off.textContent='Offline-Speicher wird eingerichtet … (beim ersten Start kurz online bleiben)';off.className='st'}
+  const n=await countVideos();
+  vst.textContent=n===VIDEOS.length?`✔ Alle ${n} Videos sind offline gespeichert.`:`${n} von ${VIDEOS.length} Videos offline gespeichert.`;
+  vbar.style.width=(100*n/VIDEOS.length)+'%';
+}
+vdl.onclick=async()=>{
+  vdl.disabled=true;const c=await caches.open('mechanik-videos');let n=0,err=0;
+  for(const v of VIDEOS){
+    try{if(!(await c.match(v))){const r=await fetch(v,{cache:'no-store'});if(!r.ok)throw 0;await c.put(v,r)}n++}catch(e){err++}
+    vbar.style.width=(100*(n+err)/VIDEOS.length)+'%';vst.textContent=`Speichere Videos … ${n+err} von ${VIDEOS.length}`;
+  }
+  vdl.disabled=false;await refresh();
+  if(err)vst.textContent+=` ${err} Video(s) konnten nicht geladen werden. Bitte mit Internet erneut tippen.`;
+};
+vdel.onclick=async()=>{await caches.delete('mechanik-videos');refresh()};
+if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(refresh);
+refresh();
+}
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+</script>
+</body></html>

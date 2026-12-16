@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1 · So ist ein Auto aufgebaut</title><style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#1f2328;--muted:#5b6470;--accent:#1f6feb;--warn:#b42318;--warnbg:#fdecea;--tip:#1a7f37;--tipbg:#e8f5ec;--info:#9a6700;--infobg:#fff8e1;--line:#d0d7de}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+nav{max-width:860px;margin:0 auto;padding:12px 18px 0;font-size:15px}
+nav a{color:var(--accent);text-decoration:none;margin-right:14px}
+h1{font-size:30px;line-height:1.2;margin:10px 0 6px}
+h2{font-size:22px;margin:34px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:22px 0 6px}
+.lead{font-size:19px;color:var(--muted);margin-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.box{border-radius:10px;padding:12px 16px;margin:14px 0;border-left:6px solid}
+.warn{background:var(--warnbg);border-color:var(--warn)}
+.warn strong:first-child{color:var(--warn)}
+.tip{background:var(--tipbg);border-color:var(--tip)}
+.info{background:var(--infobg);border-color:var(--info)}
+figure{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--muted);margin-top:6px;text-align:center}
+table{border-collapse:collapse;width:100%;background:var(--card);margin:12px 0;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef1f4}
+ol.steps{counter-reset:s;list-style:none;padding-left:0}
+ol.steps>li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:10px}
+ol.steps>li::before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;text-align:center;line-height:28px}
+.check li{list-style:none;margin-left:-20px}
+.check li::before{content:"☐ ";font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:20px;background:#eef1f4;color:var(--muted);margin-right:4px}
+footer{margin-top:40px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+@media print{nav{display:none}body{background:#fff}.card,figure{break-inside:avoid}}
+</style><meta name="color-scheme" content="light"><style id="cs-fix">html{color-scheme:light !important}</style><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#15171b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Mechanik">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head><body><nav><a href="00_Lernpfad.html">⌂ Lernpfad</a> · <a href="Videos/01_Aufbau_des_Autos_Video.mp4">🎬 Erklärvideo</a></nav><main><h1>1 · So ist ein Auto aufgebaut</h1>
+<p class="lead">Ein Auto besteht aus wenigen großen Baugruppen. Wenn du weißt, wofür jede da ist, verstehst du fast jede Reparatur viel leichter.</p>
+
+<figure>
+<svg viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="14">
+  <!-- Karosserie -->
+  <path d="M60,230 L60,190 Q70,165 140,158 L250,150 Q300,95 360,90 L520,90 Q580,95 630,150 L730,162 Q770,170 770,200 L770,230 Z" fill="#eef1f4" stroke="#57606a" stroke-width="3"/>
+  <path d="M275,150 Q315,105 360,102 L430,102 L430,150 Z M445,102 L515,102 Q565,108 600,150 L445,150 Z" fill="#ddf4ff" stroke="#57606a" stroke-width="2"/>
+  <!-- Motor -->
+  <rect x="90" y="172" width="110" height="50" rx="6" fill="#fff8e1" stroke="#9a6700" stroke-width="2"/>
+  <text x="145" y="202" text-anchor="middle" font-weight="700">Motor</text>
+  <!-- Getriebe -->
+  <rect x="205" y="182" width="55" height="38" rx="6" fill="#fbefff" stroke="#8250df" stroke-width="2"/>
+  <text x="232" y="206" text-anchor="middle" font-size="12">Getriebe</text>
+  <!-- Batterie -->
+  <rect x="215" y="158" width="36" height="20" fill="#d1d9e0" stroke="#24292f"/><text x="233" y="173" text-anchor="middle" font-size="11">12V</text>
+  <!-- Kühler -->
+  <rect x="66" y="172" width="16" height="50" fill="#ddf4ff" stroke="#1f6feb" stroke-width="2"/>
+  <!-- Tank -->
+  <rect x="540" y="200" width="90" height="26" rx="6" fill="#e8f5ec" stroke="#1a7f37" stroke-width="2"/>
+  <text x="585" y="218" text-anchor="middle" font-size="12">Tank</text>
+  <!-- Auspuff -->
+  <path d="M200,232 L300,240 L700,240 L760,236" fill="none" stroke="#6e7781" stroke-width="5"/>
+  <ellipse cx="330" cy="240" rx="22" ry="9" fill="#d0d7de" stroke="#6e7781"/>
+  <ellipse cx="690" cy="240" rx="34" ry="10" fill="#d0d7de" stroke="#6e7781"/>
+  <!-- Räder -->
+  <g><circle cx="175" cy="250" r="45" fill="#24292f"/><circle cx="175" cy="250" r="26" fill="#afb8c1"/><circle cx="175" cy="250" r="20" fill="none" stroke="#b42318" stroke-width="5"/></g>
+  <g><circle cx="645" cy="250" r="45" fill="#24292f"/><circle cx="645" cy="250" r="26" fill="#afb8c1"/><circle cx="645" cy="250" r="20" fill="none" stroke="#b42318" stroke-width="5"/></g>
+  <!-- Feder -->
+  <path d="M645,205 l-10,-5 l20,-6 l-20,-6 l20,-6 l-10,-5" fill="none" stroke="#1a7f37" stroke-width="3"/>
+  <!-- Labels -->
+  <g font-size="13" fill="#24292f">
+    <line x1="74" y1="172" x2="40" y2="60" stroke="#1f6feb"/><text x="10" y="52">Kühler</text>
+    <line x1="233" y1="158" x2="200" y2="40" stroke="#24292f"/><text x="150" y="32">Batterie (12 V)</text>
+    <line x1="232" y1="220" x2="250" y2="330" stroke="#8250df"/><text x="215" y="346">Getriebe + Kupplung</text>
+    <line x1="175" y1="250" x2="90" y2="330" stroke="#b42318"/><text x="20" y="346">Rad + Bremsscheibe</text>
+    <line x1="655" y1="180" x2="400" y2="40" stroke="#1a7f37"/><text x="340" y="32">Feder / Stoßdämpfer</text>
+    <line x1="330" y1="245" x2="420" y2="330" stroke="#6e7781"/><text x="380" y="346">Katalysator</text>
+    <line x1="690" y1="248" x2="700" y2="330" stroke="#6e7781"/><text x="640" y="346">Schalldämpfer</text>
+    <line x1="585" y1="200" x2="620" y2="40" stroke="#1a7f37"/><text x="580" y="32">Kraftstofftank</text>
+  </g>
+</svg>
+<figcaption>Typischer Aufbau eines Autos mit Verbrennungsmotor und Frontantrieb (vereinfacht). Bei deinem Auto kann die Lage einzelner Teile abweichen.</figcaption>
+</figure>
+
+<h2>Die 7 Baugruppen im Überblick</h2>
+<table>
+<tr><th>Baugruppe</th><th>Wofür?</th><th>Wichtige Teile</th></tr>
+<tr><td><strong>Motor</strong></td><td>Wandelt Kraftstoff in Bewegung um</td><td>Zylinder, Kolben, Kurbelwelle, Ventile, Zündkerzen (Benziner) bzw. Glühkerzen (Diesel), Zahnriemen oder Steuerkette</td></tr>
+<tr><td><strong>Antriebsstrang</strong></td><td>Bringt die Kraft vom Motor zu den Rädern</td><td>Kupplung (bei Schaltgetriebe), Getriebe, Differenzial, Antriebswellen</td></tr>
+<tr><td><strong>Fahrwerk &amp; Lenkung</strong></td><td>Hält die Räder auf der Straße, federt, lenkt</td><td>Federn, Stoßdämpfer, Querlenker, Spurstangen, Lenkgetriebe</td></tr>
+<tr><td><strong>Bremsanlage</strong></td><td>Verzögert das Auto</td><td>Bremspedal, Hauptbremszylinder, Bremsleitungen, Bremssättel, Bremsbeläge, Bremsscheiben (hinten teils Trommeln)</td></tr>
+<tr><td><strong>Elektrik</strong></td><td>Strom für Start, Licht, Steuergeräte</td><td>Batterie, Lichtmaschine (lädt die Batterie), Anlasser, Sicherungen, Kabelbaum</td></tr>
+<tr><td><strong>Kühlung</strong></td><td>Hält den Motor auf Betriebstemperatur</td><td>Kühler, Wasserpumpe, Thermostat, Lüfter, Ausgleichsbehälter</td></tr>
+<tr><td><strong>Abgasanlage</strong></td><td>Leitet und reinigt Abgase, dämpft Lärm</td><td>Krümmer, Katalysator, beim Diesel Partikelfilter, Schalldämpfer</td></tr>
+</table>
+
+<h2>Wie arbeitet ein Verbrennungsmotor?</h2>
+<p>Die meisten Automotoren sind <strong>Viertaktmotoren</strong>. In jedem Zylinder läuft immer wieder derselbe Ablauf in vier Schritten ab:</p>
+<figure>
+<svg viewBox="0 0 800 230" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="14">
+  <!-- 1 Ansaugen -->
+  <g transform="translate(20,0)">
+    <rect x="40" y="40" width="100" height="130" fill="none" stroke="#57606a" stroke-width="4"/>
+    <rect x="44" y="120" width="92" height="30" fill="#8c959f"/><line x1="90" y1="150" x2="90" y2="190" stroke="#57606a" stroke-width="6"/>
+    <rect x="44" y="44" width="92" height="76" fill="#ddf4ff"/>
+    <path d="M55,15 L55,40" stroke="#1f6feb" stroke-width="5"/>
+    <text x="90" y="212" text-anchor="middle" font-weight="700">1 Ansaugen</text>
+    <text x="90" y="85" text-anchor="middle" font-size="12">Luft (+Kraft-</text>
+    <text x="90" y="100" text-anchor="middle" font-size="12">stoff) ↓</text>
+  </g>
+  <!-- 2 Verdichten -->
+  <g transform="translate(210,0)">
+    <rect x="40" y="40" width="100" height="130" fill="none" stroke="#57606a" stroke-width="4"/>
+    <rect x="44" y="70" width="92" height="30" fill="#8c959f"/><line x1="90" y1="100" x2="90" y2="190" stroke="#57606a" stroke-width="6"/>
+    <rect x="44" y="44" width="92" height="26" fill="#b6e3ff"/>
+    <text x="90" y="212" text-anchor="middle" font-weight="700">2 Verdichten</text>
+    <text x="90" y="130" text-anchor="middle" font-size="12">Kolben ↑</text>
+  </g>
+  <!-- 3 Arbeiten -->
+  <g transform="translate(400,0)">
+    <rect x="40" y="40" width="100" height="130" fill="none" stroke="#57606a" stroke-width="4"/>
+    <rect x="44" y="120" width="92" height="30" fill="#8c959f"/><line x1="90" y1="150" x2="90" y2="190" stroke="#57606a" stroke-width="6"/>
+    <rect x="44" y="44" width="92" height="76" fill="#ffd8b5"/>
+    <path d="M90,52 l6,14 l-6,0 l6,14" stroke="#bc4c00" stroke-width="3" fill="none"/>
+    <text x="90" y="212" text-anchor="middle" font-weight="700">3 Arbeiten</text>
+    <text x="90" y="105" text-anchor="middle" font-size="12">Verbrennung ↓</text>
+  </g>
+  <!-- 4 Ausstoßen -->
+  <g transform="translate(590,0)">
+    <rect x="40" y="40" width="100" height="130" fill="none" stroke="#57606a" stroke-width="4"/>
+    <rect x="44" y="70" width="92" height="30" fill="#8c959f"/><line x1="90" y1="100" x2="90" y2="190" stroke="#57606a" stroke-width="6"/>
+    <rect x="44" y="44" width="92" height="26" fill="#d0d7de"/>
+    <path d="M125,40 L125,12" stroke="#6e7781" stroke-width="5"/>
+    <text x="90" y="212" text-anchor="middle" font-weight="700">4 Ausstoßen</text>
+    <text x="90" y="130" text-anchor="middle" font-size="12">Abgas ↑</text>
+  </g>
+</svg>
+<figcaption>Die vier Takte. Die Auf-und-ab-Bewegung des Kolbens wird über die Kurbelwelle in eine Drehung umgewandelt.</figcaption>
+</figure>
+<p><strong>Benziner</strong> zünden das Gemisch mit einer Zündkerze. <strong>Diesel</strong> verdichten die Luft so stark, dass sie sehr heiß wird und der eingespritzte Kraftstoff sich von selbst entzündet.</p>
+<p>Damit das alles im richtigen Moment passiert, steuert die <strong>Nockenwelle</strong> die Ventile. Sie wird über einen <strong>Zahnriemen</strong> oder eine <strong>Steuerkette</strong> angetrieben. Ein Zahnriemen hat ein Wechselintervall, das der Hersteller vorgibt. Reißt er, kann der Motor schwer beschädigt werden. Das Intervall steht im Wartungsplan deines Autos.</p>
+
+<h2>Blick in einen Zylinder</h2>
+<figure>
+<svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="13">
+  <defs>
+    <linearGradient id="blk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8c959f"/><stop offset=".5" stop-color="#c3cad1"/><stop offset="1" stop-color="#8c959f"/></linearGradient>
+    <linearGradient id="pst" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa4ad"/><stop offset=".5" stop-color="#eef1f4"/><stop offset="1" stop-color="#9aa4ad"/></linearGradient>
+  </defs>
+  <!-- Zylinderkopf -->
+  <path d="M190,60 L470,60 L470,170 L190,170 Z" fill="url(#blk)" stroke="#57606a" stroke-width="2"/>
+  <!-- Nockenwellen -->
+  <ellipse cx="260" cy="85" rx="22" ry="18" fill="#6e7781" stroke="#24292f" stroke-width="2"/><circle cx="260" cy="82" r="10" fill="#24292f"/>
+  <ellipse cx="400" cy="85" rx="22" ry="18" fill="#6e7781" stroke="#24292f" stroke-width="2"/><circle cx="400" cy="82" r="10" fill="#24292f"/>
+  <!-- Kanäle -->
+  <path d="M110,140 L240,140 L270,175 L250,175 L230,155 L110,155 Z" fill="#ddf4ff" stroke="#1f6feb" stroke-width="2"/>
+  <path d="M550,140 L420,140 L390,175 L410,175 L430,155 L550,155 Z" fill="#eaeef2" stroke="#6e7781" stroke-width="2"/>
+  <!-- Ventile -->
+  <line x1="260" y1="103" x2="260" y2="172" stroke="#24292f" stroke-width="6"/><path d="M240,178 L280,178 L268,170 L252,170 Z" fill="#24292f"/>
+  <line x1="400" y1="103" x2="400" y2="172" stroke="#24292f" stroke-width="6"/><path d="M380,178 L420,178 L408,170 L392,170 Z" fill="#24292f"/>
+  <path d="M252,118 l16,6 l-16,6 l16,6 l-16,6" fill="none" stroke="#1a7f37" stroke-width="2.5"/>
+  <path d="M392,118 l16,6 l-16,6 l16,6 l-16,6" fill="none" stroke="#1a7f37" stroke-width="2.5"/>
+  <!-- Zündkerze -->
+  <rect x="322" y="30" width="16" height="40" fill="#f6f8fa" stroke="#57606a"/><rect x="318" y="70" width="24" height="20" fill="#8c959f" stroke="#57606a"/><rect x="326" y="90" width="8" height="82" fill="#afb8c1" stroke="#57606a"/>
+  <!-- Zylinderblock -->
+  <rect x="190" y="178" width="60" height="200" fill="url(#blk)" stroke="#57606a" stroke-width="2"/>
+  <rect x="410" y="178" width="60" height="200" fill="url(#blk)" stroke="#57606a" stroke-width="2"/>
+  <rect x="250" y="178" width="160" height="80" fill="#fff8e1"/>
+  <!-- Kolben -->
+  <rect x="252" y="258" width="156" height="70" rx="4" fill="url(#pst)" stroke="#57606a" stroke-width="2"/>
+  <g stroke="#57606a" stroke-width="2"><line x1="252" y1="270" x2="408" y2="270"/><line x1="252" y1="280" x2="408" y2="280"/><line x1="252" y1="290" x2="408" y2="290"/></g>
+  <circle cx="330" cy="305" r="9" fill="#57606a"/>
+  <!-- Pleuel -->
+  <path d="M322,305 L310,440 L350,440 L338,305 Z" fill="#8c959f" stroke="#57606a" stroke-width="2"/>
+  <!-- Kurbelwelle -->
+  <circle cx="330" cy="460" r="42" fill="none" stroke="#6e7781" stroke-width="3" stroke-dasharray="6 5"/>
+  <path d="M300,470 L360,470 L345,435 L315,435 Z" fill="#57606a"/>
+  <circle cx="330" cy="470" r="12" fill="#24292f"/>
+  <!-- Ölwanne -->
+  <path d="M190,378 L470,378 L455,505 L205,505 Z" fill="none" stroke="#57606a" stroke-width="2"/>
+  <rect x="207" y="488" width="246" height="15" fill="#c69026" opacity=".7"/>
+  <!-- Labels -->
+  <g>
+    <line x1="238" y1="85" x2="120" y2="60" stroke="#57606a"/><text x="20" y="55" font-weight="700">Nockenwelle</text><text x="20" y="72">öffnet die Ventile</text>
+    <line x1="150" y1="148" x2="110" y2="120" stroke="#1f6feb"/><text x="20" y="108" font-weight="700" fill="#1f6feb">Einlass</text><text x="20" y="125">Luft/Gemisch rein</text>
+    <line x1="260" y1="130" x2="130" y2="200" stroke="#1a7f37"/><text x="20" y="205" font-weight="700">Ventilfeder</text><text x="20" y="222">schließt das Ventil</text>
+    <line x1="262" y1="175" x2="130" y2="265" stroke="#57606a"/><text x="20" y="270" font-weight="700">Einlassventil</text>
+    <line x1="338" y1="40" x2="500" y2="30" stroke="#57606a"/><text x="505" y="28" font-weight="700">Zündkerze</text><text x="505" y="45">(Benziner; Diesel: Einspritzdüse)</text>
+    <line x1="520" y1="148" x2="560" y2="120" stroke="#6e7781"/><text x="565" y="108" font-weight="700">Auslass</text><text x="565" y="125">Abgas raus</text>
+    <line x1="330" y1="215" x2="560" y2="200" stroke="#9a6700"/><text x="565" y="196" font-weight="700">Brennraum</text><text x="565" y="213">hier verbrennt das Gemisch</text>
+    <line x1="408" y1="275" x2="560" y2="265" stroke="#57606a"/><text x="565" y="262" font-weight="700">Kolben mit Kolbenringen</text><text x="565" y="279">dichten zur Zylinderwand ab</text>
+    <line x1="345" y1="380" x2="560" y2="345" stroke="#57606a"/><text x="565" y="342" font-weight="700">Pleuel</text><text x="565" y="359">verbindet Kolben und Kurbelwelle</text>
+    <line x1="372" y1="460" x2="560" y2="420" stroke="#57606a"/><text x="565" y="418" font-weight="700">Kurbelwelle</text><text x="565" y="435">macht aus Auf-und-ab eine Drehung</text>
+    <line x1="453" y1="495" x2="560" y2="485" stroke="#9a6700"/><text x="565" y="482" font-weight="700">Ölwanne mit Motoröl</text>
+  </g>
+</svg>
+<figcaption>Schnitt durch einen Zylinder eines Viertakt-Benziners mit zwei obenliegenden Nockenwellen (vereinfacht). Ein typischer Pkw-Motor hat 3 oder 4 solcher Zylinder nebeneinander.</figcaption>
+</figure>
+
+<h2>Antriebsarten: Welche Räder werden angetrieben?</h2>
+<figure>
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="13" text-anchor="middle">
+  <g id="frm">
+  </g>
+  <!-- Front -->
+  <g transform="translate(30,30)">
+    <rect x="40" y="10" width="140" height="220" rx="30" fill="#f6f8fa" stroke="#8c959f" stroke-width="2"/>
+    <rect x="15" y="40" width="22" height="45" rx="5" fill="#24292f"/><rect x="183" y="40" width="22" height="45" rx="5" fill="#24292f"/>
+    <rect x="15" y="160" width="22" height="45" rx="5" fill="#24292f"/><rect x="183" y="160" width="22" height="45" rx="5" fill="#24292f"/>
+    <rect x="75" y="30" width="70" height="40" rx="5" fill="#fff8e1" stroke="#9a6700"/><text x="110" y="55">Motor</text>
+    <line x1="37" y1="62" x2="183" y2="62" stroke="#cf222e" stroke-width="5"/>
+    <line x1="37" y1="182" x2="183" y2="182" stroke="#8c959f" stroke-width="3"/>
+    <text x="110" y="260" font-weight="700" font-size="15">Frontantrieb</text>
+  </g>
+  <!-- Heck -->
+  <g transform="translate(290,30)">
+    <rect x="40" y="10" width="140" height="220" rx="30" fill="#f6f8fa" stroke="#8c959f" stroke-width="2"/>
+    <rect x="15" y="40" width="22" height="45" rx="5" fill="#24292f"/><rect x="183" y="40" width="22" height="45" rx="5" fill="#24292f"/>
+    <rect x="15" y="160" width="22" height="45" rx="5" fill="#24292f"/><rect x="183" y="160" width="22" height="45" rx="5" fill="#24292f"/>
+    <rect x="85" y="25" width="50" height="60" rx="5" fill="#fff8e1" stroke="#9a6700"/><text x="110" y="60">Motor</text>
+    <line x1="110" y1="85" x2="110" y2="175" stroke="#cf222e" stroke-width="5"/><circle cx="110" cy="182" r="10" fill="#cf222e"/>
+    <line x1="37" y1="182" x2="183" y2="182" stroke="#cf222e" stroke-width="5"/>
+    <line x1="37" y1="62" x2="85" y2="62" stroke="#8c959f" stroke-width="3"/><line x1="135" y1="62" x2="183" y2="62" stroke="#8c959f" stroke-width="3"/>
+    <text x="110" y="260" font-weight="700" font-size="15">Heckantrieb</text>
+  </g>
+  <!-- Allrad -->
+  <g transform="translate(550,30)">
+    <rect x="40" y="10" width="140" height="220" rx="30" fill="#f6f8fa" stroke="#8c959f" stroke-width="2"/>
+    <rect x="15" y="40" width="22" height="45" rx="5" fill="#24292f"/><rect x="183" y="40" width="22" height="45" rx="5" fill="#24292f"/>
+    <rect x="15" y="160" width="22" height="45" rx="5" fill="#24292f"/><rect x="183" y="160" width="22" height="45" rx="5" fill="#24292f"/>
+    <rect x="75" y="30" width="70" height="40" rx="5" fill="#fff8e1" stroke="#9a6700"/><text x="110" y="55">Motor</text>
+    <line x1="37" y1="62" x2="183" y2="62" stroke="#cf222e" stroke-width="5"/>
+    <line x1="110" y1="70" x2="110" y2="175" stroke="#cf222e" stroke-width="5"/><circle cx="110" cy="182" r="10" fill="#cf222e"/>
+    <line x1="37" y1="182" x2="183" y2="182" stroke="#cf222e" stroke-width="5"/>
+    <text x="110" y="260" font-weight="700" font-size="15">Allradantrieb</text>
+  </g>
+</svg>
+<figcaption>Von oben gesehen, Fahrtrichtung nach oben. Rot = angetriebene Achse. Die meisten Kleinwagen und Kompaktautos haben Frontantrieb.</figcaption>
+</figure>
+<p>Warum ist das wichtig? Die angetriebenen Räder verschleißen meist schneller. Beim Anheben, Abschleppen und bei Schneeketten (auf die Antriebsachse) musst du wissen, welche Achse angetrieben wird. Das steht in der Betriebsanleitung.</p>
+
+<h2>Der Kühlkreislauf</h2>
+<figure>
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="13">
+  <defs><marker id="ak" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12z" fill="#57606a"/></marker></defs>
+  <!-- Kühler -->
+  <rect x="40" y="50" width="120" height="170" rx="6" fill="#ddf4ff" stroke="#1f6feb" stroke-width="2"/>
+  <g stroke="#1f6feb" stroke-width="1.5"><line x1="50" y1="70" x2="150" y2="70"/><line x1="50" y1="90" x2="150" y2="90"/><line x1="50" y1="110" x2="150" y2="110"/><line x1="50" y1="130" x2="150" y2="130"/><line x1="50" y1="150" x2="150" y2="150"/><line x1="50" y1="170" x2="150" y2="170"/><line x1="50" y1="190" x2="150" y2="190"/></g>
+  <text x="100" y="245" text-anchor="middle" font-weight="700">Kühler</text><text x="100" y="262" text-anchor="middle">Fahrtwind + Lüfter kühlen</text>
+  <!-- Lüfter -->
+  <circle cx="195" cy="135" r="28" fill="none" stroke="#57606a" stroke-width="2"/><path d="M195,135 L195,110 Q210,118 195,135 L218,142 Q210,155 195,135 L180,152 Q172,140 195,135" fill="#8c959f"/>
+  <!-- Motor -->
+  <rect x="470" y="60" width="200" height="150" rx="10" fill="#fff8e1" stroke="#9a6700" stroke-width="2"/><text x="570" y="130" text-anchor="middle" font-weight="700">Motor</text><text x="570" y="148" text-anchor="middle">gibt Wärme ab</text>
+  <!-- Wasserpumpe -->
+  <circle cx="440" cy="200" r="22" fill="#e8f5ec" stroke="#1a7f37" stroke-width="2"/><text x="440" y="245" text-anchor="middle" font-weight="700">Wasserpumpe</text>
+  <!-- Thermostat -->
+  <rect x="380" y="45" width="50" height="30" rx="5" fill="#fbefff" stroke="#8250df" stroke-width="2"/><text x="405" y="35" text-anchor="middle" font-weight="700">Thermostat</text>
+  <!-- Ausgleichsbehälter -->
+  <rect x="270" y="10" width="70" height="40" rx="6" fill="#ffd1e0" stroke="#bf3989" stroke-width="2"/><text x="305" y="35" text-anchor="middle" font-size="11">Ausgleichs-</text><text x="305" y="47" text-anchor="middle" font-size="11">behälter</text>
+  <!-- Leitungen -->
+  <path d="M470,80 L430,70" stroke="#cf222e" stroke-width="5" marker-end="url(#ak)"/>
+  <path d="M380,60 L160,70" stroke="#cf222e" stroke-width="5" marker-end="url(#ak)"/><text x="270" y="85" text-anchor="middle" fill="#cf222e">heiß</text>
+  <path d="M160,200 L415,200" stroke="#1f6feb" stroke-width="5" marker-end="url(#ak)"/><text x="290" y="190" text-anchor="middle" fill="#1f6feb">abgekühlt</text>
+  <path d="M462,195 L470,185" stroke="#1f6feb" stroke-width="5" marker-end="url(#ak)"/>
+  <path d="M305,50 L305,63" stroke="#bf3989" stroke-width="3"/>
+</svg>
+<figcaption>Die Wasserpumpe drückt Kühlmittel durch den Motor. Ist es warm genug, öffnet das Thermostat den Weg zum Kühler. Der Ausgleichsbehälter fängt die Ausdehnung des warmen Kühlmittels auf.</figcaption>
+</figure>
+
+<h2>Und beim Elektroauto?</h2>
+<p>Statt Motor, Tank und Auspuff gibt es einen <strong>Elektromotor</strong>, eine große <strong>Hochvolt-Batterie</strong> (meist im Wagenboden) und Leistungselektronik. Ölwechsel am Motor entfällt. Reifen, Bremsen, Fahrwerk, Wischwasser, Licht und die zusätzliche 12-V-Batterie gibt es aber auch hier.</p>
+<div class="box warn"><strong>Achtung Hochvolt:</strong> Orange Kabel und mit Warnzeichen markierte Bauteile führen gefährlich hohe Spannung. Nie anfassen, nie öffnen. Arbeiten daran dürfen nur speziell geschulte Fachkräfte machen.</div>
+
+<h2>Übung: Motorraum-Safari</h2>
+<p>Motor aus, Motor kalt, Haube auf. Suche diese Teile (die Betriebsanleitung hat meist ein Bild vom Motorraum):</p>
+<ul class="check">
+  <li>Ölmessstab (Griff oft gelb oder orange)</li>
+  <li>Öleinfülldeckel (meist mit Ölkannen-Symbol)</li>
+  <li>Ausgleichsbehälter Kühlmittel</li>
+  <li>Behälter Bremsflüssigkeit</li>
+  <li>Behälter Scheibenwaschwasser (Symbol: Scheibe mit Wasserstrahl)</li>
+  <li>Batterie (manchmal im Kofferraum oder unter einer Abdeckung)</li>
+  <li>Sicherungskasten</li>
+  <li>Luftfiltergehäuse</li>
+</ul>
+
+<h2>Schritt für Schritt: Die Daten deines Autos herausfinden</h2>
+<p>Für Ersatzteile, Öl und Anleitungen brauchst du die genauen Daten deines Autos. Die meisten stehen in der <strong>Zulassungsbescheinigung Teil I</strong> (Fahrzeugschein).</p>
+<figure>
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="13">
+  <rect x="20" y="20" width="440" height="260" rx="10" fill="#f0f7e8" stroke="#6a8f3c" stroke-width="2"/>
+  <text x="240" y="48" text-anchor="middle" font-weight="700" fill="#3d5a1e">Zulassungsbescheinigung Teil I (Ausschnitt, schematisch)</text>
+  <g font-family="ui-monospace,monospace" font-size="13">
+    <rect x="40" y="70" width="190" height="34" fill="#fff" stroke="#9fbf7a"/><text x="48" y="92">E   W0X1234… (17 Zeichen)</text>
+    <rect x="240" y="70" width="100" height="34" fill="#fff" stroke="#9fbf7a"/><text x="248" y="92">2.1  1234</text>
+    <rect x="350" y="70" width="90" height="34" fill="#fff" stroke="#9fbf7a"/><text x="358" y="92">2.2  ABC</text>
+    <rect x="40" y="120" width="130" height="34" fill="#fff" stroke="#9fbf7a"/><text x="48" y="142">P.1  1598</text>
+    <rect x="180" y="120" width="130" height="34" fill="#fff" stroke="#9fbf7a"/><text x="188" y="142">P.2  85</text>
+    <rect x="320" y="120" width="120" height="34" fill="#fff" stroke="#9fbf7a"/><text x="328" y="142">P.3  Diesel</text>
+    <rect x="40" y="170" width="190" height="34" fill="#fff" stroke="#9fbf7a"/><text x="48" y="192">15.1  205/55 R16 91V</text>
+    <rect x="240" y="170" width="200" height="34" fill="#fff" stroke="#9fbf7a"/><text x="248" y="192">B   01.03.2019</text>
+  </g>
+  <text x="240" y="240" text-anchor="middle" fill="#57606a" font-size="12">Alle Werte sind Platzhalter, nur zur Orientierung.</text>
+  <g font-size="14">
+    <text x="490" y="60"><tspan font-weight="700">E</tspan> = Fahrzeug-Ident.-Nr. (FIN)</text>
+    <text x="490" y="88"><tspan font-weight="700">2.1 / 2.2</tspan> = Hersteller- und</text>
+    <text x="510" y="106">Typschlüsselnummer (HSN/TSN)</text>
+    <text x="490" y="134"><tspan font-weight="700">P.1</tspan> = Hubraum in cm³</text>
+    <text x="490" y="160"><tspan font-weight="700">P.2</tspan> = Leistung in kW</text>
+    <text x="490" y="186"><tspan font-weight="700">P.3</tspan> = Kraftstoffart</text>
+    <text x="490" y="212"><tspan font-weight="700">15.1 / 15.2</tspan> = Reifen Achse 1 / 2</text>
+    <text x="490" y="238"><tspan font-weight="700">B</tspan> = Datum der Erstzulassung</text>
+  </g>
+</svg>
+<figcaption>Die wichtigsten Felder im Fahrzeugschein</figcaption>
+</figure>
+<ol class="steps">
+  <li><strong>Fahrzeugschein nehmen</strong> und Marke, Modell, Erstzulassung (Feld B), Kraftstoff (P.3), Hubraum (P.1) und Leistung (P.2) notieren.</li>
+  <li><strong>HSN und TSN</strong> (Felder 2.1 und 2.2) notieren. Mit diesen Nummern findest du bei Teilehändlern online meist genau dein Modell.</li>
+  <li><strong>FIN</strong> (Feld E) notieren. Mit ihr kann ein Händler oder eine Markenwerkstatt die Ausstattung ab Werk eindeutig bestimmen – sicherer als HSN/TSN, wenn es mehrere Varianten gibt.</li>
+  <li><strong>Motorkennbuchstaben</strong> suchen: oft im Serviceheft, auf einem Aufkleber (z.&nbsp;B. im Kofferraum oder Reserveradmulde) oder am Motor selbst. Nicht jedes Auto hat sie sichtbar angegeben.</li>
+  <li><strong>Betriebsanleitung</strong> bereitlegen (im Handschuhfach oder als PDF auf der Herstellerseite). Dort stehen Ölsorte, Füllmengen, Reifendruck und Lampentypen.</li>
+  <li>Alles auf einem Zettel oder im Handy speichern – du brauchst es bei jedem Teilekauf.</li>
+</ol>
+<footer>Teil der Lernreihe „Auto-Mechanik selbst lernen“. Die Skizzen sind vereinfacht und nicht maßstabsgetreu. Fahrzeugspezifische Werte (Ölsorte, Füllmengen, Reifendruck, Drehmomente) stehen in der Betriebsanleitung deines Autos – diese hat immer Vorrang.</footer></main><a id="app-home" href="index.html" aria-label="Zur Startseite der App" style="display:none;position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147483000;width:44px;height:44px;opacity:.92;border-radius:50%;background:#15171b;color:#ffc21a;border:2px solid #ffc21a;box-shadow:0 2px 10px rgba(0,0,0,.35);font:700 21px/40px system-ui,sans-serif;text-align:center;text-decoration:none">⌂</a>
+<script>
+try{if(window.top===window&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone)){document.getElementById('app-home').style.display='block'}}catch(e){}
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+</script>
+</body></html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>8 · Lampen &amp; Sicherungen wechseln</title><style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#1f2328;--muted:#5b6470;--accent:#1f6feb;--warn:#b42318;--warnbg:#fdecea;--tip:#1a7f37;--tipbg:#e8f5ec;--info:#9a6700;--infobg:#fff8e1;--line:#d0d7de}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+nav{max-width:860px;margin:0 auto;padding:12px 18px 0;font-size:15px}
+nav a{color:var(--accent);text-decoration:none;margin-right:14px}
+h1{font-size:30px;line-height:1.2;margin:10px 0 6px}
+h2{font-size:22px;margin:34px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:22px 0 6px}
+.lead{font-size:19px;color:var(--muted);margin-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.box{border-radius:10px;padding:12px 16px;margin:14px 0;border-left:6px solid}
+.warn{background:var(--warnbg);border-color:var(--warn)}
+.warn strong:first-child{color:var(--warn)}
+.tip{background:var(--tipbg);border-color:var(--tip)}
+.info{background:var(--infobg);border-color:var(--info)}
+figure{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--muted);margin-top:6px;text-align:center}
+table{border-collapse:collapse;width:100%;background:var(--card);margin:12px 0;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef1f4}
+ol.steps{counter-reset:s;list-style:none;padding-left:0}
+ol.steps>li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:10px}
+ol.steps>li::before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;text-align:center;line-height:28px}
+.check li{list-style:none;margin-left:-20px}
+.check li::before{content:"☐ ";font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:20px;background:#eef1f4;color:var(--muted);margin-right:4px}
+footer{margin-top:40px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+@media print{nav{display:none}body{background:#fff}.card,figure{break-inside:avoid}}
+</style><meta name="color-scheme" content="light"><style id="cs-fix">html{color-scheme:light !important}</style><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#15171b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Mechanik">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head><body><nav><a href="00_Lernpfad.html">⌂ Lernpfad</a> · <a href="Videos/08_Lampen_und_Sicherungen_Video.mp4">🎬 Erklärvideo</a></nav><main><h1>8 · Lampen &amp; Sicherungen wechseln</h1>
+<p class="lead">Eine kaputte Glühlampe oder eine durchgebrannte Sicherung ist oft in wenigen Minuten behoben – wenn du weißt, worauf du achten musst.</p>
+
+<h2>Welches Licht hat dein Auto?</h2>
+<table>
+<tr><th>Lichttyp</th><th>Erkennst du an</th><th>Selbst tauschen?</th></tr>
+<tr><td><strong>Halogen</strong></td><td>gelblich-weißes Licht, einzelne Lampe hinter einer Abdeckkappe</td><td>✓ meist ja</td></tr>
+<tr><td><strong>Xenon</strong></td><td>sehr helles, leicht bläuliches Licht; beim Einschalten kurzer Anlauf</td><td>✗ besser nicht: Zündgerät arbeitet mit sehr hoher Spannung</td></tr>
+<tr><td><strong>LED</strong></td><td>reinweißes Licht, sofort voll hell, viele kleine Leuchtpunkte</td><td>✗ meist fest verbaut, oft nur als ganzes Modul tauschbar</td></tr>
+</table>
+<p>Welche Lampe wo sitzt (z.&nbsp;B. H7, H4, P21W, W5W), steht in der Betriebsanleitung im Kapitel „Lampen wechseln“ oder auf der alten Lampe selbst.</p>
+
+<h2>Eine Halogenlampe (z. B. H7)</h2>
+<figure>
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="13">
+  <defs>
+    <radialGradient id="gl" cx=".4" cy=".4" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#e6f0f7"/><stop offset="1" stop-color="#b7c7d3"/></radialGradient>
+    <linearGradient id="met" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8dde2"/><stop offset=".5" stop-color="#9aa4ad"/><stop offset="1" stop-color="#c3cad1"/></linearGradient>
+  </defs>
+  <!-- Glaskolben -->
+  <path d="M260,120 L430,120 Q470,120 475,150 Q470,180 430,180 L260,180 Z" fill="url(#gl)" stroke="#8c959f" stroke-width="2"/>
+  <path d="M470,138 L478,138 L478,162 L470,162" fill="#24292f"/>
+  <!-- Glühwendel -->
+  <path d="M330,150 l8,-8 l8,16 l8,-16 l8,16 l8,-16 l8,16 l8,-16 l8,8" fill="none" stroke="#bf8700" stroke-width="2.5"/>
+  <line x1="260" y1="142" x2="330" y2="150" stroke="#6e7781" stroke-width="2"/><line x1="260" y1="158" x2="402" y2="150" stroke="#6e7781" stroke-width="2"/>
+  <!-- Sockel -->
+  <rect x="200" y="105" width="60" height="90" fill="url(#met)" stroke="#57606a" stroke-width="2"/>
+  <path d="M200,95 L215,95 L215,205 L200,205 Z" fill="#8c959f" stroke="#57606a"/>
+  <rect x="150" y="125" width="50" height="50" fill="#1f252b"/>
+  <!-- Kontakte -->
+  <rect x="105" y="133" width="45" height="9" fill="#c69026"/><rect x="105" y="158" width="45" height="9" fill="#c69026"/>
+  <!-- Labels -->
+  <line x1="420" y1="125" x2="520" y2="60" stroke="#57606a"/><text x="525" y="55" font-weight="700">Glaskolben</text><text x="525" y="72">nie mit bloßen Fingern anfassen</text>
+  <line x1="370" y1="148" x2="520" y2="115" stroke="#57606a"/><text x="525" y="118" font-weight="700">Glühwendel</text><text x="525" y="135">bei defekter Lampe oft sichtbar gerissen</text>
+  <line x1="208" y1="95" x2="208" y2="64" stroke="#57606a"/><text x="140" y="42" font-weight="700">Haltekragen</text><text x="140" y="58" fill="#57606a">passt nur in einer Stellung</text>
+  <line x1="120" y1="168" x2="90" y2="230" stroke="#57606a"/><text x="30" y="245" font-weight="700">Kontakte</text><text x="30" y="262">hier kommt der Stecker drauf</text>
+  <text x="420" y="240" font-size="14" fill="#b42318" font-weight="700">Warum nicht anfassen?</text>
+  <text x="420" y="258">Hautfett auf dem Glas wird im Betrieb sehr heiß</text>
+  <text x="420" y="275">und kann die Lampe vorzeitig zerstören.</text>
+</svg>
+<figcaption>H7-Halogenlampe (schematisch). Am Sockel anfassen oder Handschuh/Tuch benutzen.</figcaption>
+</figure>
+
+<h2>Scheinwerferlampe wechseln – Schritt für Schritt</h2>
+<div class="box info">Bei manchen Autos ist es im Motorraum sehr eng, und man muss Teile (z.&nbsp;B. Luftfilterkasten, Radhausverkleidung oder sogar den Scheinwerfer) ausbauen. Schau zuerst in die Betriebsanleitung. Ist das bei dir der Fall, lohnt sich ein Video speziell für dein Modell.</div>
+<figure>
+<svg viewBox="0 0 800 260" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="13">
+  <!-- Scheinwerfergehäuse Rückseite -->
+  <path d="M40,40 L460,40 Q500,40 500,80 L500,200 Q500,230 470,230 L70,230 Q40,230 40,200 Z" fill="#3a444e" stroke="#1f252b" stroke-width="2"/>
+  <!-- Abdeckkappe -->
+  <circle cx="170" cy="135" r="62" fill="#24292f" stroke="#59636e" stroke-width="4"/>
+  <g stroke="#59636e" stroke-width="5"><line x1="170" y1="73" x2="170" y2="88"/><line x1="232" y1="135" x2="217" y2="135"/><line x1="170" y1="197" x2="170" y2="182"/><line x1="108" y1="135" x2="123" y2="135"/></g>
+  <text x="170" y="140" text-anchor="middle" fill="#afb8c1" font-size="12">Abdeckkappe</text>
+  <path d="M215,70 A75,75 0 0,1 245,110" fill="none" stroke="#2da44e" stroke-width="4"/><path d="M240,100 l8,12 l-14,0 z" fill="#2da44e"/>
+  <!-- Kleinere Kappe -->
+  <circle cx="360" cy="135" r="40" fill="#24292f" stroke="#59636e" stroke-width="3"/><text x="360" y="139" text-anchor="middle" fill="#afb8c1" font-size="11">Standlicht</text>
+  <!-- Stecker -->
+  <rect x="440" y="115" width="40" height="22" rx="4" fill="#8c959f"/><text x="460" y="110" text-anchor="middle" fill="#d0d7de" font-size="11">Stecker</text>
+  <!-- Schritte rechts -->
+  <g font-size="14">
+    <text x="530" y="60" font-weight="700">Rückseite des Scheinwerfers</text>
+    <text x="530" y="85">① Kappe gegen den Uhrzeigersinn</text>
+    <text x="548" y="102">drehen oder abziehen</text>
+    <text x="530" y="127">② Stecker von der Lampe abziehen</text>
+    <text x="530" y="152">③ Haltefeder/Drahtbügel lösen</text>
+    <text x="548" y="169">(oder Lampe herausdrehen)</text>
+    <text x="530" y="194">④ Lampe gerade herausziehen</text>
+    <text x="530" y="219">⑤ Neue Lampe in gleicher Lage</text>
+    <text x="548" y="236">einsetzen, alles zurück</text>
+  </g>
+</svg>
+<figcaption>Rückseite eines Halogen-Scheinwerfers (Beispiel). Aufbau und Befestigung unterscheiden sich je nach Modell.</figcaption>
+</figure>
+<ol class="steps">
+  <li><strong>Licht und Zündung aus</strong>, Lampe abkühlen lassen (Halogenlampen werden sehr heiß).</li>
+  <li><strong>Ersatzlampe bereitlegen</strong> – gleicher Typ wie die alte (z.&nbsp;B. H7 bleibt H7). Tipp: Lampen paarweise wechseln, weil die andere Seite meist bald auch ausfällt.</li>
+  <li><strong>Abdeckkappe</strong> an der Rückseite des Scheinwerfers abnehmen.</li>
+  <li><strong>Stecker</strong> von der Lampe abziehen – am Stecker ziehen, nicht am Kabel.</li>
+  <li><strong>Halterung lösen:</strong> Je nach Auto ein Drahtbügel (zusammendrücken und zur Seite klappen) oder ein Bajonett (Lampe etwas drehen).</li>
+  <li><strong>Alte Lampe herausnehmen</strong> und dir merken, wie sie saß – der Haltekragen passt nur in einer Stellung.</li>
+  <li><strong>Neue Lampe einsetzen</strong>, ohne das Glas zu berühren. Halterung schließen, Stecker drauf.</li>
+  <li><strong>Testen</strong>, bevor du die Kappe wieder aufsetzt: Licht an, alle Stufen (Abblend-, Fernlicht) prüfen.</li>
+  <li><strong>Kappe dicht aufsetzen</strong> – sonst kann Feuchtigkeit in den Scheinwerfer gelangen.</li>
+  <li><strong>Leuchtweite prüfen lassen</strong>, wenn das Licht danach komisch steht (z.&nbsp;B. bei vielen Werkstätten und beim jährlichen Licht-Test im Herbst).</li>
+</ol>
+
+<h3>Rück-, Brems- und Blinkerlampen</h3>
+<p>Die sind meist einfacher: Im Kofferraum eine Klappe oder Verkleidung öffnen, den Lampenträger herausnehmen, Lampe tauschen. Kugellampen mit Bajonett: <strong>leicht hineindrücken, nach links drehen, herausziehen</strong>. Die Stifte am Sockel sind oft versetzt, damit sie nur in einer Stellung passen.</p>
+
+<h2>Sicherungen</h2>
+<p>Eine Sicherung schützt einen Stromkreis. Fließt zu viel Strom (z.&nbsp;B. bei einem Kurzschluss), schmilzt der Metallsteg darin, und der Stromkreis ist unterbrochen. So brennt kein Kabel durch.</p>
+<figure>
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="13">
+  <!-- Intakte Sicherung -->
+  <g transform="translate(60,30)">
+    <rect x="0" y="0" width="110" height="110" rx="10" fill="#1f6feb" fill-opacity=".55" stroke="#0a3069" stroke-width="2"/>
+    <rect x="15" y="10" width="80" height="22" rx="4" fill="#0a3069" fill-opacity=".35"/><text x="55" y="27" text-anchor="middle" fill="#fff" font-weight="700" font-size="16">15</text>
+    <path d="M30,110 L30,55 Q30,45 40,45 L70,45 Q80,45 80,55 L80,110" fill="none" stroke="#c8ced4" stroke-width="5"/>
+    <rect x="22" y="110" width="18" height="60" fill="#c8ced4" stroke="#8c959f"/><rect x="70" y="110" width="18" height="60" fill="#c8ced4" stroke="#8c959f"/>
+    <text x="55" y="200" text-anchor="middle" font-weight="700" fill="#1a7f37">✓ intakt</text>
+    <text x="55" y="218" text-anchor="middle">Steg durchgehend</text>
+  </g>
+  <!-- Defekte -->
+  <g transform="translate(250,30)">
+    <rect x="0" y="0" width="110" height="110" rx="10" fill="#1f6feb" fill-opacity=".55" stroke="#0a3069" stroke-width="2"/>
+    <rect x="15" y="10" width="80" height="22" rx="4" fill="#0a3069" fill-opacity=".35"/><text x="55" y="27" text-anchor="middle" fill="#fff" font-weight="700" font-size="16">15</text>
+    <path d="M30,110 L30,55 Q30,45 40,45 L50,45" fill="none" stroke="#c8ced4" stroke-width="5"/>
+    <path d="M62,45 L70,45 Q80,45 80,55 L80,110" fill="none" stroke="#c8ced4" stroke-width="5"/>
+    <circle cx="56" cy="45" r="7" fill="#6e7781" opacity=".7"/>
+    <rect x="22" y="110" width="18" height="60" fill="#c8ced4" stroke="#8c959f"/><rect x="70" y="110" width="18" height="60" fill="#c8ced4" stroke="#8c959f"/>
+    <text x="55" y="200" text-anchor="middle" font-weight="700" fill="#b42318">✗ durchgebrannt</text>
+    <text x="55" y="218" text-anchor="middle">Steg unterbrochen, oft</text>
+    <text x="55" y="234" text-anchor="middle">dunkel verfärbt</text>
+  </g>
+  <!-- Farbtabelle -->
+  <g transform="translate(450,20)" font-size="13">
+    <text x="0" y="10" font-weight="700" font-size="14">Farbcode Flachsicherungen</text>
+    <g transform="translate(0,25)">
+      <rect width="34" height="22" rx="4" fill="#d2b48c"/><text x="44" y="16">5 A – hellbraun</text>
+      <rect y="30" width="34" height="22" rx="4" fill="#8b5a2b"/><text x="44" y="46">7,5 A – braun</text>
+      <rect y="60" width="34" height="22" rx="4" fill="#cf222e"/><text x="44" y="76">10 A – rot</text>
+      <rect y="90" width="34" height="22" rx="4" fill="#1f6feb"/><text x="44" y="106">15 A – blau</text>
+      <rect y="120" width="34" height="22" rx="4" fill="#f2cc0c"/><text x="44" y="136">20 A – gelb</text>
+      <rect y="150" width="34" height="22" rx="4" fill="#ffffff" stroke="#8c959f"/><text x="44" y="166">25 A – weiß/klar</text>
+      <rect y="180" width="34" height="22" rx="4" fill="#2da44e"/><text x="44" y="196">30 A – grün</text>
+    </g>
+    <text x="0" y="250" fill="#57606a" font-size="12">Die Zahl auf der Sicherung (Ampere) ist</text>
+    <text x="0" y="266" fill="#57606a" font-size="12">maßgeblich, nicht nur die Farbe.</text>
+  </g>
+</svg>
+<figcaption>Flachstecksicherung, schräg von der Seite gegen das Licht gesehen. Rechts der übliche Farbcode.</figcaption>
+</figure>
+
+<h3>Sicherung tauschen – Schritt für Schritt</h3>
+<ol class="steps">
+  <li><strong>Verbraucher und Zündung aus.</strong></li>
+  <li><strong>Sicherungskasten finden:</strong> oft im Innenraum (seitlich am Armaturenbrett, im Fußraum oder hinter dem Handschuhfach) und ein zweiter im Motorraum. Die Betriebsanleitung zeigt, wo.</li>
+  <li><strong>Belegungsplan lesen:</strong> Er steht in der Betriebsanleitung oder auf der Innenseite des Deckels. Dort siehst du, welche Sicherung z.&nbsp;B. zum Radio oder zur Zigarettenanzünder-Steckdose gehört.</li>
+  <li><strong>Sicherung herausziehen</strong> – mit der kleinen Kunststoffzange, die meist im Sicherungskasten steckt.</li>
+  <li><strong>Gegen das Licht prüfen:</strong> Ist der Steg unterbrochen, ist sie durchgebrannt.</li>
+  <li><strong>Neue Sicherung mit genau derselben Amperezahl</strong> einstecken. Ersatzsicherungen stecken oft schon im Kasten.</li>
+  <li><strong>Funktion prüfen.</strong></li>
+</ol>
+<div class="box warn"><strong>Niemals</strong> eine stärkere Sicherung einsetzen oder eine Sicherung mit Draht, Alufolie o.&nbsp;Ä. überbrücken. Dann schützt nichts mehr das Kabel – es kann schmoren und einen Fahrzeugbrand auslösen. <strong>Brennt die neue Sicherung sofort wieder durch</strong>, gibt es einen Kurzschluss → Werkstatt.</div>
+<footer>Teil der Lernreihe „Auto-Mechanik selbst lernen“. Die Skizzen sind vereinfacht und nicht maßstabsgetreu. Fahrzeugspezifische Werte (Ölsorte, Füllmengen, Reifendruck, Drehmomente) stehen in der Betriebsanleitung deines Autos – diese hat immer Vorrang.</footer></main><a id="app-home" href="index.html" aria-label="Zur Startseite der App" style="display:none;position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147483000;width:44px;height:44px;opacity:.92;border-radius:50%;background:#15171b;color:#ffc21a;border:2px solid #ffc21a;box-shadow:0 2px 10px rgba(0,0,0,.35);font:700 21px/40px system-ui,sans-serif;text-align:center;text-decoration:none">⌂</a>
+<script>
+try{if(window.top===window&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone)){document.getElementById('app-home').style.display='block'}}catch(e){}
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+</script>
+</body></html>

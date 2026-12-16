@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10 · Warnleuchten verstehen</title><style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#1f2328;--muted:#5b6470;--accent:#1f6feb;--warn:#b42318;--warnbg:#fdecea;--tip:#1a7f37;--tipbg:#e8f5ec;--info:#9a6700;--infobg:#fff8e1;--line:#d0d7de}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+nav{max-width:860px;margin:0 auto;padding:12px 18px 0;font-size:15px}
+nav a{color:var(--accent);text-decoration:none;margin-right:14px}
+h1{font-size:30px;line-height:1.2;margin:10px 0 6px}
+h2{font-size:22px;margin:34px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:22px 0 6px}
+.lead{font-size:19px;color:var(--muted);margin-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.box{border-radius:10px;padding:12px 16px;margin:14px 0;border-left:6px solid}
+.warn{background:var(--warnbg);border-color:var(--warn)}
+.warn strong:first-child{color:var(--warn)}
+.tip{background:var(--tipbg);border-color:var(--tip)}
+.info{background:var(--infobg);border-color:var(--info)}
+figure{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--muted);margin-top:6px;text-align:center}
+table{border-collapse:collapse;width:100%;background:var(--card);margin:12px 0;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef1f4}
+ol.steps{counter-reset:s;list-style:none;padding-left:0}
+ol.steps>li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:10px}
+ol.steps>li::before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;text-align:center;line-height:28px}
+.check li{list-style:none;margin-left:-20px}
+.check li::before{content:"☐ ";font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:20px;background:#eef1f4;color:var(--muted);margin-right:4px}
+footer{margin-top:40px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+@media print{nav{display:none}body{background:#fff}.card,figure{break-inside:avoid}}
+</style><meta name="color-scheme" content="light"><style id="cs-fix">html{color-scheme:light !important}</style><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#15171b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Mechanik">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head><body><nav><a href="00_Lernpfad.html">⌂ Lernpfad</a> · <a href="Videos/10_Warnleuchten_Video.mp4">🎬 Erklärvideo</a></nav><main><h1>10 · Warnleuchten verstehen</h1>
+<p class="lead">Die Leuchten im Cockpit sind die Sprache deines Autos. Die Farbe sagt dir sofort, wie dringend es ist.</p>
+
+<div class="grid">
+  <div class="box warn" style="margin:0"><strong>Rot = Gefahr.</strong> Sobald es sicher geht anhalten, Motor aus, Betriebsanleitung lesen. Nicht einfach weiterfahren.</div>
+  <div class="box info" style="margin:0"><strong>Gelb/Orange = Störung.</strong> Weiterfahren meist möglich, aber bald prüfen bzw. in die Werkstatt.</div>
+  <div class="box tip" style="margin:0"><strong>Grün/Blau = Information.</strong> Etwas ist eingeschaltet (z.&nbsp;B. Fernlicht, Blinker).</div>
+</div>
+
+<div class="box info"><strong>Wichtig:</strong> Beim Einschalten der Zündung leuchten viele Lampen kurz zur Selbstkontrolle auf. Das ist normal. Die Symbole unten sind die gebräuchlichsten Formen – bei deinem Auto können sie leicht anders aussehen. Verbindlich ist die Übersicht in deiner Betriebsanleitung.</div>
+
+<h2>Die wichtigsten roten Leuchten</h2>
+<figure>
+<svg viewBox="0 0 800 210" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="13" text-anchor="middle">
+  <g fill="none" stroke="#cf222e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Öldruck: Ölkanne -->
+    <g transform="translate(30,30)">
+      <path d="M20,70 L95,70 L130,40 L95,48 L80,40 L35,40 Q20,40 20,52 Z"/>
+      <path d="M50,40 L50,28 M40,28 L60,28"/>
+      <path d="M135,52 q4,10 0,16" stroke-width="4"/>
+      <path d="M5,45 L20,52"/>
+    </g>
+    <!-- Kühlmittel: Thermometer in Wellen -->
+    <g transform="translate(225,25)">
+      <path d="M70,15 L70,60"/><circle cx="70" cy="70" r="10"/>
+      <path d="M70,25 L88,25 M70,38 L84,38 M70,51 L88,51"/>
+      <path d="M25,90 q11,-8 22,0 t22,0 t22,0 t22,0" stroke-width="4"/>
+    </g>
+    <!-- Batterie -->
+    <g transform="translate(410,30)">
+      <rect x="15" y="25" width="110" height="55" rx="5"/>
+      <path d="M35,25 L35,14 L55,14 L55,25 M85,25 L85,14 L105,14 L105,25"/>
+      <path d="M35,52 L55,52 M45,42 L45,62 M85,52 L105,52"/>
+    </g>
+    <!-- Bremse -->
+    <g transform="translate(610,30)">
+      <circle cx="70" cy="50" r="32"/>
+      <path d="M25,20 Q10,50 25,80 M115,20 Q130,50 115,80"/>
+      <path d="M70,32 L70,56"/>
+    </g>
+  </g>
+  <circle cx="680" cy="94" r="4" fill="#cf222e"/>
+  <g fill="#24292f" font-weight="700">
+    <text x="100" y="150">Öldruck</text><text x="295" y="150">Kühlmitteltemperatur</text><text x="480" y="150">Batterie / Ladestrom</text><text x="680" y="150">Bremsanlage</text>
+  </g>
+  <g fill="#57606a">
+    <text x="100" y="170">zu wenig Öldruck</text><text x="295" y="170">Motor zu heiß oder</text><text x="480" y="170">Lichtmaschine lädt nicht</text><text x="680" y="170">Feststellbremse angezogen</text>
+    <text x="295" y="187">Kühlmittel zu wenig</text><text x="680" y="187">oder Bremsflüssigkeit niedrig</text>
+  </g>
+</svg>
+<figcaption>Gebräuchliche Formen der roten Warnsymbole (vereinfacht nachgezeichnet)</figcaption>
+</figure>
+
+<table>
+<tr><th>Leuchte</th><th>Was tun?</th></tr>
+<tr><td><strong>Öldruck</strong> (rote Ölkanne)</td><td>Sofort sicher anhalten, Motor aus. Ölstand prüfen (Blatt 4). Ist Öl drin und die Leuchte geht trotzdem nicht aus: <strong>nicht weiterfahren</strong>, Pannenhilfe. Ohne Öldruck kann der Motor in kurzer Zeit kaputtgehen.</td></tr>
+<tr><td><strong>Kühlmitteltemperatur</strong></td><td>Sicher anhalten, Motor aus. <strong>Kühlmitteldeckel nicht öffnen, solange der Motor heiß ist</strong> (Verbrühungsgefahr). Abkühlen lassen, Stand prüfen. Bei Verlust oder wiederholter Überhitzung → Werkstatt.</td></tr>
+<tr><td><strong>Batterie</strong></td><td>Lichtmaschine oder Antriebsriemen kann defekt sein. Unnötige Verbraucher aus, direkt zur Werkstatt – das Auto fährt nur noch mit der Restladung der Batterie. Bei manchen Autos treibt derselbe Riemen auch die Wasserpumpe an; dann zusätzlich auf die Temperatur achten.</td></tr>
+<tr><td><strong>Bremsanlage</strong> (Ausrufezeichen im Kreis)</td><td>Ist die Feststellbremse ganz gelöst? Wenn ja: Bremsflüssigkeitsstand prüfen. Leuchte bleibt an oder Bremse fühlt sich anders an → <strong>nicht weiterfahren</strong>, Pannenhilfe.</td></tr>
+<tr><td><strong>Airbag / Gurtstraffer</strong> (bei manchen Autos rot)</td><td>Das Rückhaltesystem könnte bei einem Unfall nicht richtig auslösen. Zeitnah in die Werkstatt.</td></tr>
+</table>
+
+<h2>Die wichtigsten gelben Leuchten</h2>
+<figure>
+<svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial" font-size="13" text-anchor="middle">
+  <g fill="none" stroke="#d4a72c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Motorkontroll -->
+    <g transform="translate(25,30)">
+      <path d="M30,30 L60,30 L60,22 L85,22 L85,30 L100,30 L110,40 L125,40 L125,30 L132,30 L132,75 L125,75 L125,65 L110,65 L100,80 L45,80 L30,65 L20,65 L20,75 L12,75 L12,40 L20,40 L20,50 L30,50 Z"/>
+    </g>
+    <!-- ABS -->
+    <g transform="translate(215,25)">
+      <circle cx="70" cy="55" r="34"/><path d="M25,25 Q10,55 25,85 M115,25 Q130,55 115,85"/>
+    </g>
+    <!-- Reifendruck -->
+    <g transform="translate(405,25)">
+      <path d="M30,30 Q20,60 30,85 L110,85 Q120,60 110,30"/>
+      <path d="M30,85 L30,95 M50,85 L50,95 M70,85 L70,95 M90,85 L90,95 M110,85 L110,95"/>
+      <path d="M70,40 L70,64"/>
+    </g>
+    <!-- Glühen Diesel -->
+    <g transform="translate(600,30)">
+      <path d="M20,30 Q40,10 60,30 Q80,10 100,30 Q120,10 135,30" stroke-width="4"/>
+      <path d="M20,70 Q40,90 60,70 Q80,90 100,70 Q120,90 135,70" stroke-width="4"/>
+      <path d="M20,30 L20,70 M135,30 L135,70"/>
+    </g>
+  </g>
+  <text x="285" y="88" fill="#d4a72c" font-weight="700" font-size="20" stroke="none">ABS</text>
+  <circle cx="475" cy="102" r="4" fill="#d4a72c"/>
+  <g fill="#24292f" font-weight="700">
+    <text x="97" y="150">Motorkontrollleuchte</text><text x="285" y="150">ABS</text><text x="475" y="150">Reifendruck (RDKS)</text><text x="680" y="150">Vorglühen (Diesel)</text>
+  </g>
+  <g fill="#57606a">
+    <text x="97" y="170">Fehler in Motorsteuerung</text><text x="285" y="170">Antiblockiersystem gestört</text><text x="475" y="170">Druckverlust erkannt</text><text x="680" y="170">vor dem Start warten,</text>
+    <text x="97" y="187">oder Abgasreinigung</text><text x="285" y="187">– Bremse wirkt normal</text><text x="475" y="187">an einem Reifen</text><text x="680" y="187">bis sie ausgeht</text>
+  </g>
+</svg>
+<figcaption>Gebräuchliche Formen der gelben Warnsymbole (vereinfacht nachgezeichnet)</figcaption>
+</figure>
+
+<table>
+<tr><th>Leuchte</th><th>Was tun?</th></tr>
+<tr><td><strong>Motorkontrollleuchte leuchtet</strong></td><td>Weiterfahren meist möglich, aber bald in die Werkstatt zum Fehlerspeicher-Auslesen (oder selbst mit OBD2-Gerät, Blatt 3). Manchmal ist es nur ein nicht richtig geschlossener Tankdeckel.</td></tr>
+<tr><td><strong>Motorkontrollleuchte blinkt</strong></td><td>Oft ein Hinweis auf Zündaussetzer, die den Katalysator beschädigen können. Langsam und ohne Vollgas weiter bis zum nächsten sicheren Halt bzw. zur Werkstatt – Betriebsanleitung beachten.</td></tr>
+<tr><td><strong>ABS / ESP</strong></td><td>Normale Bremswirkung bleibt meist erhalten, aber ohne Blockierschutz bzw. Schleuderschutz. Vorsichtig fahren, Werkstatt. Leuchten ABS und Bremswarnleuchte <em>gemeinsam</em>: nicht weiterfahren.</td></tr>
+<tr><td><strong>Reifendruck</strong></td><td>Anhalten und alle Reifen prüfen (Sichtprüfung, Druck messen). Nach dem Korrigieren muss das System bei vielen Autos neu angelernt werden (Betriebsanleitung).</td></tr>
+<tr><td><strong>Vorglühen</strong> (Diesel)</td><td>Beim Starten normal – warten, bis sie ausgeht. Blinkt sie während der Fahrt, meldet sie bei vielen Autos eine Motorstörung → Werkstatt.</td></tr>
+<tr><td><strong>Partikelfilter</strong> (Diesel)</td><td>Der Filter ist voll und muss sich freibrennen. Oft hilft eine längere Fahrt mit gleichmäßiger Geschwindigkeit; genaue Vorgabe steht in der Betriebsanleitung.</td></tr>
+</table>
+
+<h2>Schritt für Schritt: Eine Leuchte geht an – was nun?</h2>
+<ol class="steps">
+  <li><strong>Farbe erkennen:</strong> Rot → so bald es sicher geht anhalten. Gelb → ruhig weiterfahren und den nächsten Halt nutzen.</li>
+  <li><strong>Sicher anhalten:</strong> Warnblinker, möglichst weit weg vom fließenden Verkehr, Warnweste, Warndreieck.</li>
+  <li><strong>Symbol in der Betriebsanleitung nachschlagen.</strong> Viele Autos zeigen zusätzlich einen Text im Display.</li>
+  <li><strong>Einfache Ursachen prüfen:</strong> Feststellbremse, Tankdeckel, Ölstand, Kühlmittel (nur kalt!), Reifen.</li>
+  <li><strong>Entscheiden:</strong> Ist die Ursache klar und behoben, weiterfahren. Sonst Pannenhilfe oder Werkstatt.</li>
+  <li><strong>Notieren</strong>, wann und unter welchen Bedingungen die Leuchte kam (kalt/warm, Geschwindigkeit, Geräusche). Das hilft der Werkstatt enorm.</li>
+</ol>
+<footer>Teil der Lernreihe „Auto-Mechanik selbst lernen“. Die Skizzen sind vereinfacht und nicht maßstabsgetreu. Fahrzeugspezifische Werte (Ölsorte, Füllmengen, Reifendruck, Drehmomente) stehen in der Betriebsanleitung deines Autos – diese hat immer Vorrang.</footer></main><a id="app-home" href="index.html" aria-label="Zur Startseite der App" style="display:none;position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147483000;width:44px;height:44px;opacity:.92;border-radius:50%;background:#15171b;color:#ffc21a;border:2px solid #ffc21a;box-shadow:0 2px 10px rgba(0,0,0,.35);font:700 21px/40px system-ui,sans-serif;text-align:center;text-decoration:none">⌂</a>
+<script>
+try{if(window.top===window&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone)){document.getElementById('app-home').style.display='block'}}catch(e){}
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+</script>
+</body></html>
